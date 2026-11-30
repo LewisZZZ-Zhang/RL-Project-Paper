@@ -44,8 +44,14 @@ Bands and error bars are sample standard deviations across independent training 
 \subsection{The two sanity checks}
 Let $\ell_t=\log\pi_\theta(u_t\mid o_t)-\log\pi_{\mathrm{old}}(u_t\mid o_t)$. We record
 \begin{equation}
- \widehat D_{\mathrm{KL}}=\operatorname{mean}_t[(e^{\ell_t}-1)-\ell_t],\qquad
- f_{\mathrm{clip}}=\operatorname{mean}_t\mathbb 1\{|e^{\ell_t}-1|>\epsilon\}.
+    \widehat{D}_{\mathrm{KL}}
+    = \operatorname{mean}_{t}
+    \left[(e^{\ell_t}-1)-\ell_t\right],
+    \qquad
+    f_{\mathrm{clip}}
+    = \operatorname{mean}_{t}
+    \left[\mathbbm{1}
+    \left\{|e^{\ell_t}-1|>\epsilon\right\}\right].
 \end{equation}
 These implementation diagnostics accompany reward, rather than replacing task performance. In SB3 2.4.1, the logged KL is the mean of minibatch estimates in the last executed epoch, measured before each minibatch update. It is not an exact KL evaluated once between the fully updated and old policies. Clip fraction averages minibatches across all epochs. It counts ratios outside the clipping interval, not the fraction of samples with zero policy gradient. Since the interval itself changes across A/B/C, a lower clipping fraction is not automatically better.
 
