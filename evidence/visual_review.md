@@ -15,4 +15,6 @@ Merged concurrent remote commit `07f9920` (abstract and indicator-function forma
 
 ## Five-clip extension review (2026-11-30)
 
-Updated paper19pages and slides12pages. Reviewed page contact sheets, first-page five-clip teaser, ten-condition result and seed tables, Z/D reward/KL/clip panels, architecture, and slides. Corrected old evaluation/panel counts and qualified the former closing-across-clips claim. Numeric/import/PDF checks pass in verification.json. Figures use real rollout frames and saved statistics; no generated experimental imagery. Hub rendered50/50,30figures,80fixedvideo entries; all110figure/video URLs returned200 with nonempty content.
+Updated paper18pages and slides12pages. Reviewed page contact sheets, first-page five-clip teaser, ten-condition result and seed tables, Z/D reward/KL/clip panels, architecture, and slides. Corrected old evaluation/panel counts and qualified the former closing-across-clips claim. Numeric/import/PDF checks pass in verification.json. Figures use real rollout frames and saved statistics; no generated experimental imagery. Hub rendered50/50,30figures,80fixedvideo entries; all110figure/video URLs returned200 with nonempty content.
+
+Final layout pass shortened repetitive provenance wording so the last three lines no longer occupy a separate page; all implementation/AI attribution remains. Final PDF is18pages; slides12pages.
