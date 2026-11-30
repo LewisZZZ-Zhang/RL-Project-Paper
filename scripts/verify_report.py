@@ -91,6 +91,17 @@ def main():
     citations = {v for match in re.findall(r'\\cite\{([^}]+)\}', tex) for v in match.split(',')}
     assert citations <= set(re.findall(r'\\bibitem\{([^}]+)\}', tex))
     assert len(list((ROOT / 'figures/individual').rglob('*.pdf'))) == 18
+    illustrations = read_json('evidence/overview_figures.json')
+    for path, expected_hash in illustrations['outputs_sha256'].items():
+        assert sha(path) == expected_hash, path
+    with pymupdf.open(ROOT / 'figures/teaser.pdf') as teaser:
+        teaser_text = teaser[0].get_text()
+        for group in groups:
+            assert f"{100*float(group['success_rate_mean']):.1f}" in teaser_text
+    with pymupdf.open(ROOT / 'figures/actor_critic_architecture.pdf') as diagram:
+        diagram_text = diagram[0].get_text()
+        for token in ['264', '2048', '256', '0.135M', '0.134M', '11.177M', '0.794M']:
+            assert token in diagram_text, token
     pdf_results = {}
     for path in ['main.pdf', 'slides/slides.pdf']:
         with pymupdf.open(ROOT / path) as document:
@@ -100,6 +111,8 @@ def main():
             assert not any(re.search(r'\b(?:TODO|TBD|PLACEHOLDER)\b', t) for t in contents)
             if path == 'main.pdf':
                 assert all(word in '\n'.join(contents) for word in ['Algorithm 1', 'Conclusion', 'References', '91.6', '70.8'])
+                assert 'How much should PPO clip?' in contents[0]
+                assert 'Visual PPO actor' in '\n'.join(contents)
             else:
                 assert len(document) == 12
             pdf_results[path] = dict(pages=len(document), sha256=sha(path))
@@ -112,7 +125,7 @@ def main():
                   training_runs=30, checkpoint_evaluations=120, evaluation_episodes=6000,
                   group_summaries_recomputed=6, aggregate_curve_points_recomputed=checked_points,
                   heldout_test_verified_as_subset=True, original_individual_panels=18,
-                  real_video_frames_verified=4, pdfs=pdf_results,
+                  real_video_frames_verified=4, overview_figures_verified=2, pdfs=pdf_results,
                   scope='Integrity, arithmetic, source references, and readable PDF checks; visual review recorded separately; no statistical significance or actual presentation completion asserted.')
     (ROOT / 'evidence/verification.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps(result, indent=2))

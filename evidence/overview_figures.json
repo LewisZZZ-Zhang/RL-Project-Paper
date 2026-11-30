@@ -1,0 +1,22 @@
+{
+  "generator": "scripts/make_overview_figures.py",
+  "source_results": "data/final_groups.csv",
+  "source_frames": [
+    "figures/close-start.png",
+    "figures/open-start.png"
+  ],
+  "architecture_sources": [
+    "sections/method.tex",
+    "evidence/implementation_check.json"
+  ],
+  "teaser_statistic": "Final success mean across five seeds, 50 official initial states per seed; no uncertainty bands in teaser.",
+  "training_changes": false,
+  "outputs_sha256": {
+    "figures/teaser.pdf": "8797d12f091c74308f54f448be8efe297282e6f8c53344a679e616582f0de68c",
+    "figures/teaser.svg": "35d73106cabbaf0066793b48b152ba5bb6a531d3c7f2c90d308728da3eb7a12a",
+    "figures/teaser.png": "e184669004e540d2c0a3a6e0004fa3862ab4870b3777a303ff22096eec206219",
+    "figures/actor_critic_architecture.pdf": "6947f27346c96dd762a34c7e92d59025a29a0142f99d78d38ef8a61b0f250d19",
+    "figures/actor_critic_architecture.svg": "401177e6005e9523488ddd08af79c0a1d09029a851ad7579a6bdb30d83324646",
+    "figures/actor_critic_architecture.png": "77b76158f5deee89c3ba301d0a5e54338e3fdd3b2e899616a086488f7e1d694f"
+  }
+}

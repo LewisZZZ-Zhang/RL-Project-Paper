@@ -54,21 +54,8 @@
 \end{itemize}
 \medskip\textcolor{accent}{Positive shaped return does not guarantee official success.}
 \end{frame}
-\begin{frame}{Small visual actor--critic; no BC}
-\begin{center}
-Two RGB views $\longrightarrow$ shared frozen ImageNet ResNet-18\\[5pt]
-$2\times2$ pooling $\longrightarrow$ 2,048 features per camera\\[5pt]
-Two trainable $2048\to128$ projections + state8 $\longrightarrow$ 264 features\\[8pt]
-\begin{tabular}{ll}
-Actor: & $264\to256\to256\to7$ + learned log standard deviations\\
-Critic: & $264\to256\to256\to1$\\
-\end{tabular}
-\end{center}
-\begin{itemize}
-\item Tanh hidden layers; both losses update shared projections.
-\item 0.794M trainable parameters; 11.177M frozen backbone.
-\item Random policy initialization; no demonstrations, BC, language, or VFE.
-\end{itemize}
+\begin{frame}{Visual actor--critic: the implemented architecture}
+\centering\includegraphics[width=.94\linewidth]{actor_critic_architecture.pdf}
 \end{frame}
 \begin{frame}{PPO: sample, estimate advantages, update}
 \[

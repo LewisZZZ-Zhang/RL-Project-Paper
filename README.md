@@ -4,6 +4,7 @@
 
 - **[论文 PDF](main.pdf)** · [LaTeX 入口](main.tex)
 - **[展示 PDF](slides/slides.pdf)** · [10 分钟讲稿提纲](slides/speaker_notes.md)
+- **[首页概览图](figures/teaser.pdf)** · **[Actor–Critic 架构图](figures/actor_critic_architecture.pdf)**（另有 SVG 和 PNG）
 - [课程要求逐项核对](REQUIREMENTS_CHECK.md)
 - [来源与验证记录](evidence/verification.json)
 
@@ -47,6 +48,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements-report.txt
 .venv/bin/python scripts/make_tables.py
 .venv/bin/python scripts/make_figures.py
+.venv/bin/python scripts/make_overview_figures.py
 # 重新编译并复制两个 PDF 后：
 .venv/bin/python scripts/verify_report.py
 ```

@@ -1,5 +1,11 @@
 \section{Model and PPO algorithm}
 \subsection{Visual actor--critic}
+Figure~\ref{fig:architecture} summarizes the implemented model and its trainable components.
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/actor_critic_architecture.pdf}
+\caption{The implemented visual actor--critic. Both cameras use the same frozen ResNet-18 weights but separate trainable projections. The 264-dimensional representation feeds independent actor and critic MLPs; both losses update the projections. The actor additionally learns seven state-independent log standard deviations (included in its parameter count). Training samples the Gaussian; evaluation uses its mean. Only executed commands are clipped.}
+\label{fig:architecture}
+\end{figure}
 A shared ImageNet-pretrained ResNet-18 \cite{resnet} encodes both cameras. We remove its classification layer and global pooling, keep the last $7\times7\times512$ convolutional output, and apply $2\times2$ adaptive average pooling. Each camera yields 2,048 frozen features. The backbone, including BatchNorm statistics, remains in evaluation mode and receives no gradients. Two separate trainable Linear$(2048,128)$--Tanh projections compress the views. Concatenating these projections with normalized $z_t$ produces a 264-dimensional vector.
 
 The actor is $264\!\rightarrow\!256\!\rightarrow\!256\!\rightarrow\!7$ and the critic is $264\!\rightarrow\!256\!\rightarrow\!256\!\rightarrow\!1$, with Tanh hidden activations. Their hidden layers are separate; both losses update the shared visual projections. The actor parameterizes a diagonal Gaussian with state-dependent mean and seven learned, state-independent log standard deviations, initialized to zero. Training samples an unconstrained Gaussian command, stores its log probability, and clips the executed command to the controller bounds. Evaluation uses the clipped mean. This is the standard SB3 Gaussian-policy convention, not a tanh-squashed Gaussian.
