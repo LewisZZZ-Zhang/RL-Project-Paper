@@ -1,0 +1,16 @@
+# LaTeX intermediate files; keep final PDFs and figure PDFs versioned
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.nav
+*.snm
+build/
+.DS_Store
