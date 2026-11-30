@@ -12,11 +12,11 @@
   "teaser_statistic": "Final success mean across five seeds, 50 official initial states per seed; no uncertainty bands in teaser.",
   "training_changes": false,
   "outputs_sha256": {
-    "figures/teaser.pdf": "8797d12f091c74308f54f448be8efe297282e6f8c53344a679e616582f0de68c",
-    "figures/teaser.svg": "35d73106cabbaf0066793b48b152ba5bb6a531d3c7f2c90d308728da3eb7a12a",
-    "figures/teaser.png": "e184669004e540d2c0a3a6e0004fa3862ab4870b3777a303ff22096eec206219",
+    "figures/teaser.pdf": "749a9595bacf938932b7d446a426769d1e2122872338bdc828804e9b3f35a7e6",
+    "figures/teaser.svg": "cf38a069ad3ff68ccb54d441e4edc454c4c4af1659a31c34e104278b990b5f8e",
+    "figures/teaser.png": "8a67ec8d0fc5f32522b0f3b5b14fefb9350ec502fb52740b12b43811fd12bd94",
     "figures/actor_critic_architecture.pdf": "6947f27346c96dd762a34c7e92d59025a29a0142f99d78d38ef8a61b0f250d19",
-    "figures/actor_critic_architecture.svg": "401177e6005e9523488ddd08af79c0a1d09029a851ad7579a6bdb30d83324646",
+    "figures/actor_critic_architecture.svg": "93289a7f1e332e08c0e918fbedc195a215fc4052839f8acad14f2d2aacc04bfd",
     "figures/actor_critic_architecture.png": "77b76158f5deee89c3ba301d0a5e54338e3fdd3b2e899616a086488f7e1d694f"
   }
 }

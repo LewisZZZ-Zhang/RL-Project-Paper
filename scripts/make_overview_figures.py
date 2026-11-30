@@ -80,22 +80,23 @@ def teaser():
     text(ax, 6.08, 3.01, 'Frozen ResNet-18 + robot state', size=14, weight='bold')
     text(ax, 6.08, 2.68, 'Actor–critic MLPs  ·  pure PPO', size=13)
     text(ax, 6.08, 2.10, 'Only the clipping range changes*', size=13, color=MUTED)
-    for x, group, eps, col in [(4.28,'A','0.1',BLUE),(5.53,'B','0.2',ORANGE),(6.78,'C','0.3',TEAL)]:
-        box(ax,x,1.14,1.10,.72,fill=col,edge=col)
-        text(ax,x+.55,1.50,f'{group}  {eps}',size=18,color='white',weight='bold')
-    text(ax, 6.08, .78, '2 tasks × 3 clips × 5 seeds = 30 runs', size=13, weight='bold')
+    for i,(group,eps,col) in enumerate([('Z','0.01','#735797'),('A','0.1',BLUE),('B','0.2',ORANGE),('C','0.3',TEAL),('D','1.0','#994C4C')]):
+        x=4.28+i*.73
+        box(ax,x,1.14,.66,.72,fill=col,edge=col)
+        text(ax,x+.33,1.50,f'{group}\n{eps}',size=10.5,color='white',weight='bold')
+    text(ax, 6.08, .78, '2 tasks × 5 clips × 5 seeds = 50 runs', size=13, weight='bold')
     text(ax, 4.28, .28, '*Model, reward and budget fixed within each task.', size=10.5, color=MUTED, ha='left')
     # A compact outcome plot shows measured means; uncertainty is in the result figures.
     chart = fig.add_axes([8.95/12.6, .89/4.5, 3.15/12.6, 2.24/4.5])
     rows = list(csv.DictReader((ROOT / 'data/final_groups.csv').open()))
     for task, color, marker, offset in [('close',BLUE,'o',8),('open',ORANGE,'s',-11)]:
-        values=[100*float(next(r for r in rows if r['condition']==f'{g}-{task}')['success_rate_mean']) for g in 'ABC']
-        chart.plot(range(3), values, color=color, marker=marker, markersize=7, lw=2)
+        values=[100*float(next(r for r in rows if r['condition']==f'{g}-{task}')['success_rate_mean']) for g in 'ZABCD']
+        chart.plot(range(5), values, color=color, marker=marker, markersize=7, lw=2)
         for x,y in enumerate(values):
-            chart.annotate(f'{y:.1f}',(x,y),xytext=(0,offset),textcoords='offset points',ha='center',va='bottom' if offset>0 else 'top',fontsize=12,color=color,weight='bold')
-    chart.set(xlim=(-.35,2.35),ylim=(0,115),xticks=range(3),xticklabels=['A · 0.1','B · 0.2','C · 0.3'],yticks=[0,50,100])
+            chart.annotate(f'{y:.1f}',(x,y),xytext=(0,offset),textcoords='offset points',ha='center',va='bottom' if offset>0 else 'top',fontsize=9,color=color,weight='bold')
+    chart.set(xlim=(-.35,4.35),ylim=(-12,115),xticks=range(5),xticklabels=['Z\n0.01','A\n0.1','B\n0.2','C\n0.3','D\n1.0'],yticks=[0,50,100])
     chart.set_ylabel('Success (%)',fontsize=12,color=MUTED,labelpad=2)
-    chart.tick_params(axis='both',labelsize=11,length=0,pad=5,colors=MUTED)
+    chart.tick_params(axis='both',labelsize=9,length=0,pad=5,colors=MUTED)
     chart.spines[['top','right','left']].set_visible(False);chart.spines['bottom'].set_color(LINE)
     chart.grid(axis='y',color=LINE,alpha=.6,lw=.7);chart.set_axisbelow(True)
     text(ax, 8.49, 3.30, '● Close', size=12, color=BLUE, ha='left')

@@ -69,24 +69,26 @@ def panels(conditions, stem):
 
 
 def main():
-    """Generate all 18 required panels and the descriptive final-performance comparison."""
+    """Generate all 30 required panels and the descriptive final-performance comparison."""
     panels(['A-open', 'B-open'], 'open_ab')
     panels(['A-close', 'B-close'], 'close_ab')
     panels(['C-close', 'C-open'], 'extension_c')
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.7), sharey=True, layout='constrained')
+    panels(['Z-close', 'Z-open'], 'extension_z')
+    panels(['D-close', 'D-open'], 'extension_d')
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 2.9), sharey=True, layout='constrained')
     for ax, task in zip(axes, ['close', 'open']):
-        for i, group in enumerate(['A', 'B', 'C']):
+        for i, group in enumerate(['Z', 'A', 'B', 'C', 'D']):
             run = data(f'{group}-{task}')
             vals = np.array([r['success_rate'] * 100 for r in run['evaluation'] if r['steps'] == run['endpoint']])
             ax.scatter(np.full(5, i) + np.linspace(-.10, .10, 5), vals, s=17, color='#2673a6', alpha=.6)
             ax.errorbar(i, vals.mean(), yerr=vals.std(ddof=1), fmt='D', markersize=5, color='#b64d24', capsize=5, lw=1.4)
-        ax.set(xticks=[0, 1, 2], xticklabels=['A: 0.1', 'B: 0.2', 'C: 0.3'], xlabel='PPO clip range', title=task.capitalize() + ' drawer')
+        ax.set(xticks=list(range(5)), xticklabels=['Z: 0.01','A: 0.1', 'B: 0.2', 'C: 0.3','D: 1.0'], xlabel='PPO clip range', title=task.capitalize() + ' drawer')
         ax.grid(axis='y', alpha=.2);ax.spines[['top', 'right']].set_visible(False)
     axes[0].set_ylabel('Official success rate (%)')
     for ext in ['pdf', 'png']:
         fig.savefig(ROOT / 'figures' / f'final_success.{ext}', dpi=180, metadata={'CreationDate': None} if ext == 'pdf' else None)
     plt.close(fig)
-    print('Generated 18 metric panels and final success comparison; no training or evaluation executed.')
+    print('Generated 30 metric panels and final success comparison; no training or evaluation executed.')
 
 
 if __name__ == '__main__':

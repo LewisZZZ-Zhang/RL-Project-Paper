@@ -8,7 +8,7 @@
 - [课程要求逐项核对](REQUIREMENTS_CHECK.md)
 - [来源与验证记录](evidence/verification.json)
 
-正式结果：两任务分别训练，A/B/C 的 clip 为 0.1/0.2/0.3，各 5 个 seed，共 30 次训练。每次训练在 4 个固定 checkpoint 各评测 50 个官方初态。关抽屉三组成功率为 94.0%、95.6%、94.0%；开抽屉为 91.6%、70.8%、70.8%。论文同时给出 sample SD、全部 seed、失败分析、训练/测试回报与 PPO sanity checks，不声称统计显著性或通用最优值。
+正式结果：两任务分别训练，Z/A/B/C/D 的 clip 为 0.01/0.1/0.2/0.3/1.0，各 5 个 seed，共 50 次训练。每次训练在 4 个固定 checkpoint 各评测 50 个官方初态。关抽屉为66.4%、94.0%、95.6%、94.0%、75.2%；开抽屉为3.2%、91.6%、70.8%、70.8%、0.4%。Z/D按教师建议在ABC之后追加。论文同时给出 sample SD、全部 seed、失败分析、训练/测试回报与 PPO sanity checks，不声称统计显著性或通用最优值。
 
 ## 文件与来源
 
@@ -16,7 +16,7 @@
 main.tex / sections/     英文论文正文与附录
 main.pdf                已编译论文
 references.tex          一手文献与实现引用
-figures/                论文图、实际 rollout 截帧；individual/ 为原始 18 张图
+figures/                论文图、实际 rollout 截帧；individual/ 为30 张图
 tables/                 从已保存数据生成的 LaTeX 表格
 data/                   固定版本的结果、曲线、协议、审计和要求原文/翻译
 scripts/                导入、画图、生成表格与验证脚本
@@ -25,7 +25,7 @@ evidence/               来源 SHA256 清单、截帧记录、验证结果
 EXPERIMENT_SOURCE.json  实验仓库与固定 commit
 ```
 
-实验来源：[LewisZZZ-Zhang/rl_project](https://github.com/LewisZZZ-Zhang/rl_project)，`report-clean-start`，固定提交 `4cb518ffd68c16169690354be506b4ebf498b76d`。`evidence/import_manifest.json` 逐文件记录 Git 来源和 SHA256。原始模型、视频和 traces 保留在实验仓库/145 存储中，不上传论文 Git。新增的绿色测试曲线是原来 50 次评测中 IDs 30–49 的子集，不是新实验。
+实验来源：[LewisZZZ-Zhang/rl_project](https://github.com/LewisZZZ-Zhang/rl_project)，`report-clean-start`，固定提交 `f89bfb4e64b71c016b6613f58ce8f360741879d5`。`evidence/import_manifest.json` 逐文件记录 Git 来源和 SHA256。原始模型、视频和 traces 保留在实验仓库/145 存储中，不上传论文 Git。新增的绿色测试曲线是原来 50 次评测中 IDs 30–49 的子集，不是新实验。
 
 ## 构建
 

@@ -29,7 +29,7 @@ def main():
     for r in groups:
         name = r['condition']; task = name.split('-')[1].capitalize(); group = name[0]
         val = lambda k: float(r[k])
-        main_rows.append(f"{task} & {group} & {val('clip'):.1f} & ${val('success_rate_mean')*100:.1f} \\pm {val('success_rate_sample_std')*100:.1f}$ & ${val('mean_return_mean'):.3f} \\pm {val('mean_return_sample_std'):.3f}$ \\\\")
+        main_rows.append(f"{task} & {group} & {val('clip'):g} & ${val('success_rate_mean')*100:.1f} \\pm {val('success_rate_sample_std')*100:.1f}$ & ${val('mean_return_mean'):.3f} \\pm {val('mean_return_sample_std'):.3f}$ \\\\")
         split_rows.append(f"{name} & ${val('train_success_rate_mean')*100:.1f} \\pm {val('train_success_rate_sample_std')*100:.1f}$ & ${val('heldout_success_rate_mean')*100:.1f} \\pm {val('heldout_success_rate_sample_std')*100:.1f}$ \\\\")
         duration_rows.append(f"{name} & ${val('all_episode_steps_mean'):.1f} \\pm {val('all_episode_steps_sample_std'):.1f}$ & ${val('timeout_rate_mean')*100:.1f} \\pm {val('timeout_rate_sample_std')*100:.1f}$ \\\\")
         rows = sorted([x for x in seeds if x['condition'] == name], key=lambda x:int(x['seed']))

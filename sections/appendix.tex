@@ -16,7 +16,7 @@
 \end{table}
 
 \section{Complete learning and sanity-check panels}
-The three following figures contain all 18 planned panels, with no seed filtering. The curve data are imported from the frozen experiment commit. Reward includes task-specific shaping and is not success probability. Solid blue is stochastic training; dashed orange is deterministic evaluation on all 50 states; dotted green is the held-out 20-state test subset. All shading denotes sample SD across five training seeds. Negative lower bounds or values above a physical range are not truncated because the bands are descriptive SDs, not bounded confidence intervals. For same-task A/B comparisons, both columns use a common vertical scale per metric.
+The five following figures contain all 30 planned panels, with no seed filtering. The curve data are imported from the frozen experiment commit. Reward includes task-specific shaping and is not success probability. Solid blue is stochastic training; dashed orange is deterministic evaluation on all 50 states; dotted green is the held-out 20-state test subset. All shading denotes sample SD across five training seeds. Negative lower bounds or values above a physical range are not truncated because the bands are descriptive SDs, not bounded confidence intervals. For same-task A/B comparisons, both columns use a common vertical scale per metric.
 
 \begin{landscape}
 \begin{figure}[p]\centering
@@ -40,19 +40,31 @@ The three following figures contain all 18 planned panels, with no seed filterin
 \end{figure}
 \end{landscape}
 
+
+\begin{figure}[p]
+\centering\includegraphics[width=\textwidth]{figures/extension_z.pdf}
+\caption{Z ($\epsilon=0.01$), closing and opening. All five seeds, fixed budgets, and the same aggregation as the original comparison. High clip fraction is measured against this narrow interval.}
+\label{fig:extremez}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\textwidth]{figures/extension_d.pdf}
+\caption{D ($\epsilon=1.0$), closing and opening. Low clip fraction accompanies large approximate KL; it does not establish stable learning. Upper ratio clipping remains at 2.}
+\label{fig:extremed}
+\end{figure}
+\clearpage
 \section{Reproducibility and implementation provenance}\label{app:reproduce}
 The experiment source is \url{https://github.com/LewisZZZ-Zhang/rl_project}, branch \texttt{report-clean-start}, with final evidence pinned to commit
-\begin{center}\small\texttt{4cb518ffd68c16169690354be506b4ebf498b76d}.\end{center}
-The report repository contains \texttt{EXPERIMENT\_SOURCE.json}, a content-hash import inventory, all per-seed and group tables, curve data, the original 18 individual plots, and the plotting/table-generation scripts. Its task IDs are:
+\begin{center}\small\texttt{f89bfb4e64b71c016b6613f58ce8f360741879d5}.\end{center}
+The report repository contains \texttt{EXPERIMENT\_SOURCE.json}, a content-hash import inventory, all per-seed and group tables, curve data, the 30 individual plots, and the plotting/table-generation scripts. Its task IDs are:
 \begin{itemize}
 \item \path{libero_90/KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet}.
 \item \path{libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet}.
 \end{itemize}
-These are two individual LIBERO-90 tasks; the project does not evaluate the entire suite. LIBERO is pinned to \texttt{f78abd68ee283de9f9be3c8f7e2a9ad60246e95c}. The recorded environment uses Python 3.10, PyTorch 2.7.1+cu126, torchvision 0.22.1+cu126, SB3 2.4.1, NumPy 1.23.5, MuJoCo 2.3.7, and robosuite 1.4.0. Training ran on NYUSH145 RTX 6000 Ada 48\,GB GPUs, expanding from GPUs 6/7 to 4/5/6/7, with at most three independent runs per card. A normal Conda environment was used; copied temporary environments and older exploratory results are excluded.
+These are two individual LIBERO-90 tasks; the project does not evaluate the entire suite. LIBERO is pinned to \texttt{f78abd68ee283de9f9be3c8f7e2a9ad60246e95c}. The recorded environment uses Python 3.10, PyTorch 2.7.1+cu126, torchvision 0.22.1+cu126, SB3 2.4.1, NumPy 1.23.5, MuJoCo 2.3.7, and robosuite 1.4.0. Training ran on NYUSH145 RTX 6000 Ada 48\,GB GPUs, expanding from GPUs 6/7 to 4/5/6/7, with at most three independent runs per card. All Z/D runs used GPUs 4--7. The audit records the earlier launcher authorization change and the new protocol-validation path separately from unchanged algorithm code. A normal Conda environment was used; copied temporary environments and older exploratory results are excluded.
 
 Additional fixed defaults are Adam $\beta_1=0.9$, $\beta_2=0.999$, numerical $\varepsilon=10^{-5}$, and zero weight decay; no gSDE; Gaussian log standard deviation initially zero; orthogonal policy initialization; observation-normalization $\varepsilon=10^{-8}$ and clipping at $\pm10$ for robot features only; and no reward normalization. The controller uses fixed impedance, $k_p=150$, damping ratio 1, decoupled position/orientation control, and no interpolation. Frozen encoder weights are \texttt{ResNet18\_Weights.IMAGENET1K\_V1}, and inference batch size is 32 images. These settings and the unchanged trained parameter count were checked against a saved formal checkpoint.
 
-The queue contains all 30 frozen configuration files. To reproduce a run in the configured experiment repository, select an available GPU and a fresh output directory, for example:
+The original and supplementary queues together contain all 50 frozen configuration files. To reproduce a run in the configured experiment repository, select an available GPU and a fresh output directory, for example:
 \begin{quote}\small
 \begin{verbatim}
 RL_PHYSICAL_GPU=7 bash scripts/on_145.sh python scripts/train.py
@@ -62,7 +74,7 @@ RL_PHYSICAL_GPU=7 bash scripts/on_145.sh python scripts/train.py
 \end{quote}
 The three displayed lines form one command; use a fresh output directory. Seeds do not guarantee bitwise replay across CUDA kernels, simulators, and hardware. Task/initial-state assets have saved hashes.
 
-Every run's audit checks official termination, rewards reconstructed from traces, frozen evaluation parameters and normalization, all 50 IDs, video frame counts, and all optimizer updates. The campaign audit verifies 30 runs, 120 evaluations, 6,000 videos, 15,544,320 training environment steps, matching source trees, and paired initial-policy hashes. Audits validate this recorded protocol, not general correctness or statistical significance. Models, videos, and traces remain in experiment storage, indexed by task, seed, checkpoint, and initial state.
+Every run's audit checks official termination, rewards reconstructed from traces, frozen evaluation parameters and normalization, all 50 IDs, video frame counts, and all optimizer updates. The campaign audit verifies 50 runs, 200 evaluations, 10,000 videos, 25,907,200 training environment steps, byte-identical training core files, and paired initial-policy hashes. Audits validate this recorded protocol, not general correctness or statistical significance. Models, videos, and traces remain in experiment storage, indexed by task, seed, checkpoint, and initial state.
 
 \subsection{Use of existing code and generative AI}
-We build on LIBERO, MuJoCo/robosuite, PyTorch/torchvision, and SB3. PPO's core rollout/update machinery is reused from SB3, not claimed as a new from-scratch algorithm. Project-specific code implements the reward and observation wrapper, frozen visual encoder and trainable projections, fixed-checkpoint protocol, run scheduling, logs, audits, and report aggregation. Codex assisted implementation, experiment operation, verification scripts, figure generation, reference checking, and report drafting. The reported numerical results come from saved experimental artifacts; no language-model-generated scores or simulated illustrations substitute for measurements. 
+We build on LIBERO, MuJoCo/robosuite, PyTorch/torchvision, and SB3. PPO's core rollout/update machinery is reused from SB3, not claimed as a new from-scratch algorithm. Project-specific code implements the reward and observation wrapper, frozen visual encoder and trainable projections, fixed-checkpoint protocol, run scheduling, logs, audits, and report aggregation. Codex assisted implementation, experiment operation, verification scripts, figure generation, reference checking, and report drafting. The reported numerical results come from saved experimental artifacts; no language-model-generated scores or simulated illustrations substitute for measurements.
