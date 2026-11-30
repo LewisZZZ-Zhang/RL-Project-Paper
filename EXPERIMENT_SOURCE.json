@@ -10,5 +10,6 @@
   "group_table": "doc/final_report/evidence/final_groups.csv",
   "audit": "doc/final_report/evidence/campaign_audit.json",
   "course_requirements_manifest": "doc/course_requirements/manifest.json",
-  "artifacts_imported": false
+  "artifacts_imported": true,
+  "import_manifest": "evidence/import_manifest.json"
 }

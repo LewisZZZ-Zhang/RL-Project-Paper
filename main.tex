@@ -1,14 +1,35 @@
-\documentclass{article}
-\usepackage{graphicx} % Required for inserting images
-
-\title{RL Project}
-\author{tz2668 }
-\date{November 2026}
-
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,booktabs,graphicx,array,tabularx}
+\usepackage{enumitem,float,pdflscape}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{xurl}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\sd}{\operatorname{SD}}
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{2em}
+\title{Clipping Range, Learning Dynamics, and Seed Sensitivity\\in Visual PPO for Drawer Manipulation}
+\author{Lewis Zhang\\\small New York University Shanghai\\\small \texttt{tz2668@nyu.edu}}
+\date{CSCI-SHU 375 Reinforcement Learning\\Final Project --- November 2026}
 \begin{document}
-
 \maketitle
-
-\section{Introduction}
-
+\begin{abstract}
+We study how the clipping range of proximal policy optimization (PPO) affects visual robot manipulation when the policy architecture, reward, and training budget are fixed. A Panda arm learns two separate LIBERO tasks: closing and opening a cabinet's top drawer. The policy combines two camera views encoded by a frozen ImageNet ResNet-18 with eight proprioceptive features, followed by separate actor and critic multilayer perceptrons. Policies are randomly initialized and trained without demonstrations or behavior cloning. We compare clipping ranges 0.1, 0.2, and 0.3 using five independent training seeds per task and configuration, yielding 30 runs. Each run is evaluated at four predetermined checkpoints on 50 official initial states. Closing succeeds at 94.0--95.6\% across configuration means. Opening is more sensitive: clipping range 0.1 reaches $91.6\%\pm14.5$ percentage points, whereas 0.2 and 0.3 both average 70.8\% with standard deviations above 40 percentage points. Reward, approximate KL, and clipping-fraction curves reveal different early and final rankings. We document failures and distinguish task success from shaped reward. The results favor a smaller clipping range for this opening setup, but do not establish a universally optimal value.
+\end{abstract}
+\input{sections/introduction}
+\input{sections/environment}
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/results}
+\input{sections/conclusion}
+\input{references}
+\clearpage
+\appendix
+\input{sections/appendix}
 \end{document}

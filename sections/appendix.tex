@@ -1,0 +1,68 @@
+\section{Seed-level results and initial-state splits}\label{app:split}
+\begin{table}[H]
+\centering\small
+\caption{All final success counts out of 50. No seed is removed, replaced, or selected for a higher checkpoint score.}
+\input{tables/seeds}
+\end{table}
+\begin{table}[H]
+\centering\small
+\caption{Final success rates (percent), five-seed mean $\pm$ sample SD, split by initial-state exposure. Each seed has 30 training-pool and 20 held-out evaluations. These are subsets of the same 50 trials, not extra runs.}
+\input{tables/initial_state_split}
+\end{table}
+\begin{table}[H]
+\centering\small
+\caption{Final evaluation length and timeout rate, averaged within seed and then across five seeds. Length includes failed trials (400 actions), preventing success-only duration from hiding failures. One action is 0.05\,s of nominal control time; these lengths exclude settling.}
+\input{tables/durations}
+\end{table}
+
+\section{Complete learning and sanity-check panels}
+The three following figures contain all 18 planned panels, with no seed filtering. The curve data are imported from the frozen experiment commit. Reward includes task-specific shaping and is not success probability. Solid blue is stochastic training; dashed orange is deterministic evaluation on all 50 states; dotted green is the held-out 20-state test subset. All shading denotes sample SD across five training seeds. Negative lower bounds or values above a physical range are not truncated because the bands are descriptive SDs, not bounded confidence intervals. For same-task A/B comparisons, both columns use a common vertical scale per metric.
+
+\begin{landscape}
+\begin{figure}[p]\centering
+\includegraphics[width=.86\linewidth]{figures/open_ab.pdf}
+\caption{Opening, primary A/B comparison: reward (a,b), approximate KL (c,d), and clip fraction (e,f). Training returns use 16,384-step bins; evaluation/test markers are the four measured checkpoints. KL averages the last epoch's minibatch estimates; clip fraction averages all epochs/minibatches. Diagnostic values are aligned to actual post-rollout update steps, including the final update, without smoothing. All curves use $n=5$; bands are sample SD, not confidence intervals.}
+\label{fig:openab}
+\end{figure}
+\end{landscape}
+\begin{landscape}
+\begin{figure}[p]\centering
+\includegraphics[width=.86\linewidth]{figures/close_ab.pdf}
+\caption{Closing, primary A/B comparison: reward (a,b), approximate KL (c,d), and clip fraction (e,f), using the same definitions as Fig.~\ref{fig:openab}. The final training-return bin is shorter than 16,384 steps. The closing budget is 249,856 steps; its curve is not rescaled to match the opening budget. All five seeds contribute to each mean and SD.}
+\label{fig:closeab}
+\end{figure}
+\end{landscape}
+\begin{landscape}
+\begin{figure}[p]\centering
+\includegraphics[width=.86\linewidth]{figures/extension_c.pdf}
+\caption{Extension C ($\epsilon=0.3$) on closing (left) and opening (right), with three panels per task and the same aggregation as Fig.~\ref{fig:openab}. The axes retain each task's budget. The two scenes and reward definitions differ; this is not an isolated comparison of opening versus closing direction. No low-performing seed has been omitted.}
+\label{fig:c}
+\end{figure}
+\end{landscape}
+
+\section{Reproducibility and implementation provenance}\label{app:reproduce}
+The experiment source is \url{https://github.com/LewisZZZ-Zhang/rl_project}, branch \texttt{report-clean-start}, with final evidence pinned to commit
+\begin{center}\small\texttt{4cb518ffd68c16169690354be506b4ebf498b76d}.\end{center}
+The report repository contains \texttt{EXPERIMENT\_SOURCE.json}, a content-hash import inventory, all per-seed and group tables, curve data, the original 18 individual plots, and the plotting/table-generation scripts. Its task IDs are:
+\begin{itemize}
+\item \path{libero_90/KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet}.
+\item \path{libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet}.
+\end{itemize}
+These are two individual LIBERO-90 tasks; the project does not evaluate the entire suite. LIBERO is pinned to \texttt{f78abd68ee283de9f9be3c8f7e2a9ad60246e95c}. The recorded environment uses Python 3.10, PyTorch 2.7.1+cu126, torchvision 0.22.1+cu126, SB3 2.4.1, NumPy 1.23.5, MuJoCo 2.3.7, and robosuite 1.4.0. Training ran on NYUSH145 RTX 6000 Ada 48\,GB GPUs, expanding from GPUs 6/7 to 4/5/6/7, with at most three independent runs per card. A normal Conda environment was used; copied temporary environments and older exploratory results are excluded.
+
+Additional fixed defaults are Adam $\beta_1=0.9$, $\beta_2=0.999$, numerical $\varepsilon=10^{-5}$, and zero weight decay; no gSDE; Gaussian log standard deviation initially zero; orthogonal policy initialization; observation-normalization $\varepsilon=10^{-8}$ and clipping at $\pm10$ for robot features only; and no reward normalization. The controller uses fixed impedance, $k_p=150$, damping ratio 1, decoupled position/orientation control, and no interpolation. Frozen encoder weights are \texttt{ResNet18\_Weights.IMAGENET1K\_V1}, and inference batch size is 32 images. These settings and the unchanged trained parameter count were checked against a saved formal checkpoint.
+
+The queue contains all 30 frozen configuration files. To reproduce a run in the configured experiment repository, select an available GPU and a fresh output directory, for example:
+\begin{quote}\small
+\begin{verbatim}
+RL_PHYSICAL_GPU=7 bash scripts/on_145.sh python scripts/train.py
+  --config configs/formal/a_close_seed2201.json
+  --output outputs/reproduction/a_close_seed2201
+\end{verbatim}
+\end{quote}
+The three displayed lines form one command; use a fresh output directory. Seeds do not guarantee bitwise replay across CUDA kernels, simulators, and hardware. Task/initial-state assets have saved hashes.
+
+Every run's audit checks official termination, rewards reconstructed from traces, frozen evaluation parameters and normalization, all 50 IDs, video frame counts, and all optimizer updates. The campaign audit verifies 30 runs, 120 evaluations, 6,000 videos, 15,544,320 training environment steps, matching source trees, and paired initial-policy hashes. Audits validate this recorded protocol, not general correctness or statistical significance. Models, videos, and traces remain in experiment storage, indexed by task, seed, checkpoint, and initial state.
+
+\subsection{Use of existing code and generative AI}
+We build on LIBERO, MuJoCo/robosuite, PyTorch/torchvision, and SB3. PPO's core rollout/update machinery is reused from SB3, not claimed as a new from-scratch algorithm. Project-specific code implements the reward and observation wrapper, frozen visual encoder and trainable projections, fixed-checkpoint protocol, run scheduling, logs, audits, and report aggregation. Codex assisted implementation, experiment operation, verification scripts, figure generation, reference checking, and report drafting. The reported numerical results come from saved experimental artifacts; no language-model-generated scores or simulated illustrations substitute for measurements. 

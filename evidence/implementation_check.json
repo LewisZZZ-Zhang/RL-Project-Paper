@@ -1,0 +1,46 @@
+{
+  "method": "Read-only inspection of a saved formal PPO checkpoint and its normalizer, plus installed OSC_POSE controller configuration; no retraining",
+  "checkpoint": "outputs/formal_v1/a_open_seed2201/step786432/model.zip",
+  "machine": "nyush145",
+  "ppo": {
+    "normalize_advantage": true,
+    "clip_range_vf": null,
+    "target_kl": null,
+    "use_sde": false,
+    "ortho_init": true,
+    "optimizer": "Adam",
+    "learning_rate": 0.0003,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-05,
+    "weight_decay": 0
+  },
+  "normalizer": {
+    "clip_obs": 10,
+    "epsilon": 1e-08,
+    "norm_reward": false,
+    "norm_obs_keys": [
+      "state"
+    ]
+  },
+  "action_space": {
+    "dimensions": 7,
+    "lower_bound": -1,
+    "upper_bound": 1
+  },
+  "controller": {
+    "type": "OSC_POSE",
+    "kp": 150,
+    "damping_ratio": 1,
+    "control_delta": true,
+    "uncouple_pos_ori": true,
+    "interpolation": null,
+    "position_output_limit_m": 0.05,
+    "orientation_output_limit_rad": 0.5
+  },
+  "trainable_parameters": 793871,
+  "frozen_parameters": 11176512,
+  "checkpoint_sha256": "d834132c2250e8c9aed557d1db3461f502d48070a48f3b9e7bfd77e7610b1e3d"
+}

@@ -1,41 +1,62 @@
-# RL Project — Final Report
+# Visual PPO — Final Report
 
-本仓库用于课程最终论文与展示材料。保留 Overleaf 导入的 `main.tex` 作为论文入口，正文尚待撰写。
+最终报告研究：在固定模型、奖励和任务内训练预算下，PPO clip range 如何影响学习过程、最终成功率和 seed 稳定性。
 
-## 文件安排
+- **[论文 PDF](main.pdf)** · [LaTeX 入口](main.tex)
+- **[展示 PDF](slides/slides.pdf)** · [10 分钟讲稿提纲](slides/speaker_notes.md)
+- [课程要求逐项核对](REQUIREMENTS_CHECK.md)
+- [来源与验证记录](evidence/verification.json)
 
-```text
-main.tex                 论文入口（保留现有 Overleaf 文件）
-figures/                 论文采用的图，优先 PDF，另可放 PNG
-tables/                  论文采用的表格与 CSV
-slides/                  展示材料
-EXPERIMENT_SOURCE.json   实验来源、固定提交与结果文件路径
-```
+正式结果：两任务分别训练，A/B/C 的 clip 为 0.1/0.2/0.3，各 5 个 seed，共 30 次训练。每次训练在 4 个固定 checkpoint 各评测 50 个官方初态。关抽屉三组成功率为 94.0%、95.6%、94.0%；开抽屉为 91.6%、70.8%、70.8%。论文同时给出 sample SD、全部 seed、失败分析、训练/测试回报与 PPO sanity checks，不声称统计显著性或通用最优值。
 
-目前 figures、tables、slides 仅建立目录；尚未复制实验产物或改写论文。训练代码、环境、模型权重和 rollout 视频保留在实验仓库/145，不放进论文仓库。
-
-## 实验来源
-
-- 实验仓库：[LewisZZZ-Zhang/rl_project](https://github.com/LewisZZZ-Zhang/rl_project)，分支 `report-clean-start`。
-- 本轮正式结果固定提交：`4cb518ffd68c16169690354be506b4ebf498b76d`。
-- [结果与讨论](https://github.com/LewisZZZ-Zhang/rl_project/tree/4cb518ffd68c16169690354be506b4ebf498b76d/doc/final_report/ANALYSIS.md)、[逐 seed 矩阵](https://github.com/LewisZZZ-Zhang/rl_project/tree/4cb518ffd68c16169690354be506b4ebf498b76d/doc/final_report/RESULTS.md)、[18 张图及数据](https://github.com/LewisZZZ-Zhang/rl_project/tree/4cb518ffd68c16169690354be506b4ebf498b76d/doc/final_report/evidence/figures)。
-- [课程要求原文与翻译清单](https://github.com/LewisZZZ-Zhang/rl_project/tree/4cb518ffd68c16169690354be506b4ebf498b76d/doc/course_requirements/manifest.json)。
-- 30 次训练：2 任务 × 3 个 clip × 5 seed；120 次 checkpoint 评测，6,000 回合。范围和局限以实验记录为准。
-
-后续导入图表时，以 `EXPERIMENT_SOURCE.json` 中固定提交为依据，记录导入来源；不要直接追随实验分支的最新 HEAD 覆盖论文图表。当前文件只登记来源，没有声称已经导入图表。
-
-## 两个仓库如何协作
-
-本机放置为并列独立仓库：
+## 文件与来源
 
 ```text
-/home/lewis/projects/RL/
-├── ppo-report-clean/     实验代码与证据（report-clean-start）
-└── RL-Project-Paper/     论文（main）
+main.tex / sections/     英文论文正文与附录
+main.pdf                已编译论文
+references.tex          一手文献与实现引用
+figures/                论文图、实际 rollout 截帧；individual/ 为原始 18 张图
+tables/                 从已保存数据生成的 LaTeX 表格
+data/                   固定版本的结果、曲线、协议、审计和要求原文/翻译
+scripts/                导入、画图、生成表格与验证脚本
+slides/                 展示源码、PDF 与讲稿提纲
+evidence/               来源 SHA256 清单、截帧记录、验证结果
+EXPERIMENT_SOURCE.json  实验仓库与固定 commit
 ```
 
-论文和代码分别 commit/push；论文不作为实验仓库的 submodule，也不放在 `third_party/`。这样论文可以独立协作，不需要每次修改论文后再更新代码仓库的 gitlink。实验版本通过固定 commit 明确记录。
+实验来源：[LewisZZZ-Zhang/rl_project](https://github.com/LewisZZZ-Zhang/rl_project)，`report-clean-start`，固定提交 `4cb518ffd68c16169690354be506b4ebf498b76d`。`evidence/import_manifest.json` 逐文件记录 Git 来源和 SHA256。原始模型、视频和 traces 保留在实验仓库/145 存储中，不上传论文 Git。新增的绿色测试曲线是原来 50 次评测中 IDs 30–49 的子集，不是新实验。
 
-通常在编辑前先 `git pull --ff-only`，提交后 `git push origin main`。如同时通过 Overleaf 编辑，先同步远端并检查差异；本仓库不自动配置 Overleaf 与 GitHub 的同步，也不覆盖他人的修改。
+## 构建
 
-如未来需要一个顶层仓库同时锁定代码和论文的完整版本，可以在单独的交付仓库里把两者都作为 submodule；当前不需要这一层。
+Overleaf 入口为 `main.tex`，可使用 pdfLaTeX；本次交付使用 Tectonic 0.17.0 编译并检查 PDF。源文件和图表均在仓库中，不需要训练环境即可编译。
+
+```bash
+mkdir -p build
+tectonic --keep-logs --outdir build main.tex
+tectonic --keep-logs --outdir build slides/slides.tex
+cp build/main.pdf main.pdf
+cp build/slides.pdf slides/slides.pdf
+```
+
+若使用 TeX Live，可在仓库根目录运行 `latexmk -pdf main.tex`；展示可在 `slides/` 中运行 `latexmk -pdf slides.tex`。需要正常安装所引用的 LaTeX 包。Overleaf/GitHub 的自动同步没有由本仓库配置。
+
+重新生成图表与核对：
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-report.txt
+.venv/bin/python scripts/make_tables.py
+.venv/bin/python scripts/make_figures.py
+# 重新编译并复制两个 PDF 后：
+.venv/bin/python scripts/verify_report.py
+```
+
+如需重新导入证据，先执行 `python3 scripts/import_results.py --experiment-repo ../ppo-report-clean`。该脚本使用固定 commit 的 Git blobs，不读取移动中的分支最新结果。重新导入和生成图表不会启动训练。
+
+## 仓库组织
+
+本机两个独立仓库并列：`/home/lewis/projects/RL/ppo-report-clean` 保存实验，`/home/lewis/projects/RL/RL-Project-Paper` 保存论文。无需 submodule，也不把论文放在 `third_party/`；论文通过 commit 锁定实验来源。分别 commit/push，编辑前同步远端，避免覆盖 Overleaf 合作者的修改。
+
+作者栏按已知信息填写 Lewis Zhang。课程另有 3–4 人分组、全员参加实际展示的要求；团队名单和分工应由组员按真实情况补齐，生成 PDF 并不代表已经完成口头展示。现有 12 页 slides 和总计 10 分钟的讲稿提纲可用于准备。
+
+Codex 参与代码、验证、图表和正文制作；具体外部代码与生成式 AI 使用在论文附录中披露。

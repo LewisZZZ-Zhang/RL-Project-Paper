@@ -1,0 +1,155 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{graphicx,booktabs,amsmath}
+\definecolor{ink}{RGB}{24,56,79}
+\definecolor{accent}{RGB}{180,79,35}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=ink}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\insertframenumber\hspace{1em}\vspace{.6em}}
+\graphicspath{{figures/}{../figures/}}
+\title{How much should PPO clip?}
+\subtitle{Learning dynamics and seed sensitivity in visual drawer manipulation}
+\author{Lewis Zhang}
+\institute{NYU Shanghai · CSCI-SHU 375 Reinforcement Learning}
+\date{November 2026}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Question and controlled comparison}
+\large Does the clipping range change learning speed, reliability, and final success?
+\medskip
+\begin{itemize}
+\item One PPO implementation; two LIBERO drawer tasks, trained separately.
+\item A: $\epsilon=0.1$; B: $0.2$; extension C: $0.3$.
+\item Fixed architecture, reward, and budget within each task.
+\item Five training seeds per condition; retain every failure.
+\end{itemize}
+\medskip\normalsize
+\textcolor{accent}{Finding: closing is reliable across clips; opening favors 0.1 in this study.}
+\end{frame}
+\begin{frame}{Task and policy observation}
+\begin{columns}
+\column{.50\textwidth}\includegraphics[width=.90\linewidth]{close-start.png}\\\small Closing, initial state 0
+\medskip\includegraphics[width=.90\linewidth]{open-start.png}\\\small Opening, initial state 30
+\column{.47\textwidth}
+\begin{itemize}
+\item Two cameras + 8 robot features: EEF position (3), axis-angle (3), fingers (2).
+\item Seven EEF-delta/gripper commands; 20 Hz; at most 400 actions.
+\item Native success stops immediately.
+\item Full simulator is Markov; the policy observation is partial and memoryless.
+\end{itemize}
+\end{columns}
+\end{frame}
+\begin{frame}{Reward: progress, time, and handle proximity}
+\[
+ p_t=\operatorname{clip}\!\left(\frac{q_t-q_0}{q_{\rm goal}-q_0},0,1\right),\qquad
+ r_t^{\rm base}=p_{t+1}-p_t-10^{-4}.
+\]
+\begin{itemize}
+\item Closing: base reward. Opening adds $0.25(0.99\Phi_{t+1}-\Phi_t)$,
+ $\Phi(d)=1/(1+d/0.10)$.
+\item Success sets successor potential to zero; timeout bootstraps.
+\item Drawer and handle truth are used only for reward, not actor/critic inputs.
+\item Task-specific shaping replaces the native sparse training reward.
+\end{itemize}
+\medskip\textcolor{accent}{Positive shaped return does not guarantee official success.}
+\end{frame}
+\begin{frame}{Small visual actor--critic; no BC}
+\begin{center}
+Two RGB views $\longrightarrow$ shared frozen ImageNet ResNet-18\\[5pt]
+$2\times2$ pooling $\longrightarrow$ 2,048 features per camera\\[5pt]
+Two trainable $2048\to128$ projections + state8 $\longrightarrow$ 264 features\\[8pt]
+\begin{tabular}{ll}
+Actor: & $264\to256\to256\to7$ + learned log standard deviations\\
+Critic: & $264\to256\to256\to1$\\
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Tanh hidden layers; both losses update shared projections.
+\item 0.794M trainable parameters; 11.177M frozen backbone.
+\item Random policy initialization; no demonstrations, BC, language, or VFE.
+\end{itemize}
+\end{frame}
+\begin{frame}{PPO: sample, estimate advantages, update}
+\[
+ L^{\rm clip}=\mathbb E\big[\min(\rho_t\widehat A_t,
+ \operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)\widehat A_t)\big].
+\]
+\begin{enumerate}
+\item Collect 8 environments $\times$ 512 steps; compute GAE ($\gamma=.99$, $\lambda=.95$).
+\item Optimize actor + $0.5\times$ critic MSE: 10 epochs, minibatches of 512.
+\item Repeat with fresh interaction; save four fixed checkpoints.
+\end{enumerate}
+\begin{itemize}
+\item Adam $3\times10^{-4}$; gradient norm at most 0.5; entropy coefficient 0.
+\item No KL early stopping; no value clipping.
+\item Probability-ratio clipping is not action clipping or a hard KL bound.
+\end{itemize}
+\tiny Source: Schulman et al. (2017); actual update: Stable-Baselines3 2.4.1.
+\end{frame}
+\begin{frame}{Evaluation and the correct statistical unit}
+\begin{itemize}
+\item $2$ tasks $\times3$ clips $\times5$ seeds = 30 independent training runs.
+\item Closing: 249,856 steps; opening: 786,432 steps. Equal within each task.
+\item Train only on initial IDs 0--29; evaluate each checkpoint on all 50 IDs.
+\item IDs 30--49 are held out. Evaluation freezes policy and state normalization.
+\item Four predetermined checkpoints per run: 120 evaluations, 6,000 trials.
+\item Mean $\pm$ sample SD is across \textbf{five trained policies}, not 250 trials.
+\end{itemize}
+\medskip\textcolor{accent}{No best-checkpoint selection, seed replacement, or test-based budget extension.}
+\end{frame}
+\begin{frame}{Final success: a task-dependent pattern}
+\centering\includegraphics[width=.91\linewidth]{final_success.pdf}
+\small
+Closing A/B/C: 94.0/95.6/94.0\%. Opening: 91.6/70.8/70.8\%.\\
+Points: five seeds. Diamonds: mean $\pm$ sample SD; not confidence intervals.
+\end{frame}
+\begin{frame}{Learning curves and sanity checks}
+\begin{columns}
+\column{.49\textwidth}
+\textbf{Opening reward: ranking changes}\\\small
+At 589,824 steps, A/B/C evaluation returns are 0.126/0.198/0.375.\\[5pt]
+At the endpoint: 0.768/0.490/0.579.\\[8pt]
+An earlier reward advantage is not a guaranteed final advantage.
+\column{.49\textwidth}
+\textbf{Two optimizer checks}\\\small
+Final opening approximate KL: 0.069/0.169/0.277.\\[5pt]
+Final clipping fraction: 66.0/60.4/55.9\%.\\[8pt]
+Intervals differ between groups. Neither metric alone defines policy quality.
+\end{columns}
+\medskip\small All 18 reward/KL/clip panels are in the paper and accompanying data.
+\end{frame}
+\begin{frame}{A failure can still receive positive reward}
+\begin{columns}
+\column{.49\textwidth}\includegraphics[width=\linewidth]{open-a-end.png}\\\small A: success, 34 actions; return $+0.896$.
+\column{.49\textwidth}\includegraphics[width=\linewidth]{open-c-end.png}\\\small C: timeout, 400 actions; return $+0.557$.
+\end{columns}
+\medskip\small
+Same final opening checkpoint, seed2201, held-out initial state30. C reaches about 88.9\% progress but misses the official success threshold. These cases illustrate a failure; all five seeds remain in the statistics.
+\end{frame}
+\begin{frame}{Limitations and conclusion}
+\begin{itemize}
+\item Five seeds and two tasks: no claim of significance or universally optimal clip.
+\item Task-specific rewards; no formal reward/encoder/BC ablation in this matrix.
+\item Partial observation, frozen vision, and no memory constrain what the policy can learn.
+\item Only 20 initial states are strictly held out; no real-robot or cross-task transfer test.
+\item Parallelism changed during execution; compare environment steps, not wall-time rankings.
+\end{itemize}
+\medskip\large
+\textcolor{ink}{Inspect reward, official success, diagnostics, and repeated seeds together.}
+\end{frame}
+\begin{frame}{Evidence and sources}
+\small
+\begin{itemize}
+\item PPO: Schulman et al., arXiv:1707.06347 (2017).
+\item GAE: Schulman et al., arXiv:1506.02438 (2015).
+\item LIBERO: Liu et al., NeurIPS Datasets and Benchmarks (2023).
+\item ResNet: He et al., CVPR (2016).
+\item Potential shaping: Ng, Harada, and Russell, ICML (1999).
+\item Stable-Baselines3: Raffin et al., JMLR (2021); version 2.4.1.
+\end{itemize}
+\medskip
+Experiment commit: \texttt{4cb518f}; 30 run audits, 6,000 recorded trials.\\
+Core PPO reused from SB3; Codex assisted implementation, execution, verification, and writing. Numerical results are derived from saved experiment artifacts.
+\end{frame}
+\end{document}

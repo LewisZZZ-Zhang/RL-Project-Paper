@@ -1,0 +1,47 @@
+\section{Model and PPO algorithm}
+\subsection{Visual actor--critic}
+A shared ImageNet-pretrained ResNet-18 \cite{resnet} encodes both cameras. We remove its classification layer and global pooling, keep the last $7\times7\times512$ convolutional output, and apply $2\times2$ adaptive average pooling. Each camera yields 2,048 frozen features. The backbone, including BatchNorm statistics, remains in evaluation mode and receives no gradients. Two separate trainable Linear$(2048,128)$--Tanh projections compress the views. Concatenating these projections with normalized $z_t$ produces a 264-dimensional vector.
+
+The actor is $264\!\rightarrow\!256\!\rightarrow\!256\!\rightarrow\!7$ and the critic is $264\!\rightarrow\!256\!\rightarrow\!256\!\rightarrow\!1$, with Tanh hidden activations. Their hidden layers are separate; both losses update the shared visual projections. The actor parameterizes a diagonal Gaussian with state-dependent mean and seven learned, state-independent log standard deviations, initialized to zero. Training samples an unconstrained Gaussian command, stores its log probability, and clips the executed command to the controller bounds. Evaluation uses the clipped mean. This is the standard SB3 Gaussian-policy convention, not a tanh-squashed Gaussian.
+
+There are 0.794M trainable parameters: 0.525M in the shared projections, 0.135M in the actor including log standard deviations, and 0.134M in the critic. The frozen backbone contains 11.177M parameters, for 11.970M total. Frozen image features are encoded once during collection and cached before the trainable projections, so PPO epochs still update those projections. The actor and critic start randomly with SB3's orthogonal initialization. ImageNet pretraining is not behavior cloning: no demonstrations, BC initialization, auxiliary imitation loss, or learned external reward/value model are used.
+
+\subsection{Advantage estimates and the objective}
+We use PPO-Clip \cite{ppo} with generalized advantage estimation (GAE) \cite{gae}. For an old-policy rollout, the temporal-difference residual and recursive advantage are
+\begin{align}
+ \delta_t&=r_t+\gamma b_tV_{\mathrm{old}}(o_{t+1})-V_{\mathrm{old}}(o_t),\\
+ \widehat A_t&=\delta_t+\gamma\lambda c_t\widehat A_{t+1},\qquad\lambda=0.95.
+\end{align}
+The bootstrap mask $b_t$ is zero for true success and one for an ordinary transition or time-limit truncation. The continuation mask $c_t$ is zero across an episode boundary; recursion also ends at the rollout boundary after using its successor value. Thus a timeout bootstraps its terminal observation but does not link advantages into the reset episode. SB3 implements the timeout case by adding the terminal bootstrap to the stored reward; monitored episode returns exclude this adjustment. The value target is $\widehat R_t=\widehat A_t+V_{\mathrm{old}}(o_t)$. Advantages are normalized within each training minibatch.
+
+With $\rho_t(\theta)=\pi_\theta(u_t\mid o_t)/\pi_{\mathrm{old}}(u_t\mid o_t)$ for the stored, unclipped Gaussian sample $u_t$, we minimize
+\begin{equation}
+ \mathcal L= -\E_t\!\left[\min\{\rho_t\widehat A_t,
+ \clip(\rho_t,1-\epsilon,1+\epsilon)\widehat A_t\}\right]
+ +c_V\E_t[(V_\theta(o_t)-\widehat R_t)^2]-c_H\E_t[\mathcal H(\pi_\theta)].
+ \label{eq:ppo}
+\end{equation}
+We set $c_V=0.5$ and $c_H=0$. Exploration still occurs through Gaussian sampling despite the absence of an entropy bonus. Value predictions are not clipped. Adam uses a constant learning rate $3\times10^{-4}$ and global gradient-norm clipping at 0.5.
+
+Clipping removes incentives for some probability-ratio changes in the surrogate objective; it is neither action clipping nor gradient-norm clipping. Shared parameters, multiple epochs, and the critic term can still change the policy beyond the interval. We do not treat $\epsilon$ as a hard KL bound and do not use KL early stopping. Our implementation reuses SB3 2.4.1's PPO update \cite{sb3,sb3code}; the custom subclass adds post-update logging without modifying the loss.
+
+\begin{figure}[htbp]
+\centering
+\fbox{\begin{minipage}{.94\linewidth}\small
+\textbf{Algorithm 1: One formal PPO run}\par\medskip
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em]
+\item Fix task, clipping range, seed, budget, and four evaluation checkpoints. Initialize policy, critic, projections, and observation statistics; freeze the pretrained encoder.
+\item Repeat until the fixed environment-step budget is reached:
+\begin{enumerate}[label=\alph*.,leftmargin=1.5em]
+\item Collect 512 transitions from each of 8 environments with the current stochastic policy. Reset from IDs 0--29; record raw rewards, Gaussian samples, old log probabilities, and values. Cache frozen visual features.
+\item Compute timeout-aware GAE and value targets over the 4,096-transition rollout.
+\item For 10 epochs, shuffle and split the rollout into minibatches of 512; normalize advantages, minimize Eq.~\eqref{eq:ppo}, and clip the global gradient norm.
+\item Record optimizer diagnostics. At a registered checkpoint, save post-update weights and observation-normalization statistics.
+\end{enumerate}
+\item After the entire training budget, close training environments. For each of the four saved checkpoints, freeze policy and normalization; run deterministic evaluations on IDs 0--49 once each.
+\item Save all outcomes, videos, and traces. Report the fixed final checkpoint, retaining failed seeds. Do not retrain or select a checkpoint from evaluation scores.
+\end{enumerate}
+\end{minipage}}
+\caption{The implemented training and evaluation procedure. Each rollout has $4,096/512\times10=80$ minibatch optimizer steps.}
+\label{alg:ppo}
+\end{figure}

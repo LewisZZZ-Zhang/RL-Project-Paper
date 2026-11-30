@@ -1,0 +1,51 @@
+\section{Environment and problem formulation}
+\subsection{Tasks and observations}
+Both tasks use the Panda arm, a parallel gripper, and the MuJoCo/robosuite-based LIBERO environment. The exact task identifiers are listed in Appendix~\ref{app:reproduce}. An external camera and a wrist camera each render $256\times256$ RGB. Both images are rotated by $180^\circ$, bilinearly resized to $224\times224$, and normalized by the ImageNet channel statistics. The same pipeline is used for training, evaluation, and the images recorded in videos. There is no center crop, language input, temporal stacking, or recurrent state.
+
+The robot observation is
+\begin{equation}
+ o_t=(I_t^{\mathrm{external}},I_t^{\mathrm{wrist}},z_t),\qquad
+ z_t=[x_t^{\mathrm{eef}},\omega_t^{\mathrm{eef}},g_t]\in\mathbb R^8,
+\end{equation}
+where the end-effector position $x_t^{\mathrm{eef}}$ and axis-angle orientation $\omega_t^{\mathrm{eef}}$ each have three entries, and the two gripper finger positions $g_t$ have two. These are not eight arm-joint angles. Drawer position, object poses, and handle-distance measurements are excluded from both actor and critic observations. State normalization uses running training statistics; these statistics are frozen for evaluation.
+
+The seven-dimensional command contains three end-effector position increments, three orientation increments, and a gripper command. It is clipped componentwise to $[-1,1]$ before execution by the \texttt{OSC\_POSE} controller. Controller scaling maps the first six components to maximum magnitudes of 0.05\,m and 0.5\,rad; these are commanded increments, not guaranteed achieved displacements. Control runs at 20\,Hz. A trial ends on official success or after 400 policy actions. Ten initial settling actions are excluded from reward and completion length.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{.48\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/close-start.png}\\[-1pt]
+\small Closing: initial state 0
+\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/open-start.png}\\[-1pt]
+\small Opening: initial state 30
+\end{minipage}
+\caption{Recorded policy-input images from the two tasks. Each pair shows the external view on the left and wrist view on the right. These are simulator frames from saved evaluations, not generated illustrations. The two tasks have different scene contents.}
+\label{fig:tasks}
+\end{figure}
+
+\subsection{Underlying MDP and partial observation}
+The simulator defines a discounted Markov decision process $(\mathcal S,\mathcal A,P,r,\rho_0,\gamma)$ with $\gamma=0.99$. Its full state contains robot and object configurations and velocities, together with the episode's initial drawer coordinate $q_0$ needed by the reward. The transition kernel includes controller execution and physical simulation. The initial-state distribution $\rho_0$ is uniform over the 30 training state IDs, sampled with replacement. Success is a terminal state; the 400-action data-collection limit is treated as a truncation with value bootstrapping.
+
+The policy does not observe this full state. Cameras and $z_t$ omit velocities and can hide contact or object information, so the agent solves a partially observed control problem using a memoryless approximation $\pi_\theta(a\mid o)$. Writing the simulator as an MDP does not make the eight-dimensional robot vector Markov. This restriction is deliberate: the policy cannot rely on privileged object coordinates.
+
+\subsection{Continuous reward and official success}
+Let $q_t$ be the top drawer joint coordinate and $q_0$ its value after settling. Progress is
+\begin{equation}
+ p_t=\clip\left(\frac{q_t-q_0}{q_{\mathrm{goal}}-q_0},0,1\right),\qquad
+ r_t^{\mathrm{base}}=\alpha(p_{t+1}-p_t)-c,
+ \label{eq:progress}
+\end{equation}
+with $\alpha=1$ and $c=10^{-4}$ per action. The goal boundary is $q_{\mathrm{goal}}=0$ for closing and $-0.14$\,m for opening. The official predicates use strict inequalities: closing requires $q>0$, and opening $q<-0.14$. The implementation checks the native predicate, rather than declaring success from a rounded progress value. Initial states must not already be successful, and nearly zero normalization denominators are rejected.
+
+Closing uses $r_t^{\mathrm{base}}$. Opening additionally uses a distance potential to address the lack of progress feedback before handle interaction:
+\begin{align}
+ \Phi_t&=\frac{1}{1+d_t/\ell},\quad \ell=0.10\,\mathrm m,\\
+ r_t^{\mathrm{open}}&=r_t^{\mathrm{base}}+\beta(\gamma\widetilde\Phi_{t+1}-\Phi_t),
+ \quad\beta=0.25.
+ \label{eq:shaping}
+\end{align}
+Here $d_t$ is the world-frame distance from the gripper grasp center to the moving handle bar's center. On true success, $\widetilde\Phi_{t+1}=0$; on truncation it retains the physical successor potential and the critic bootstraps. This added term follows the potential-difference construction \cite{shaping}. However, the base reward in Eq.~\eqref{eq:progress} is an undiscounted progress difference, not $\gamma p_{t+1}-p_t$. We therefore do not claim that the entire reward preserves the optimal policy of LIBERO's sparse task reward.
+
+No native success bonus is added to the training reward. For closing, the raw undiscounted episode return telescopes to $p_T-cT$; opening includes the additional potential terms. Moving backward incurs a negative progress change, and standing still incurs the time cost. Continuous progress still gives no progress signal before the drawer moves. Moreover, a positive return need not imply success. We use these task-specific rewards to train, and the unchanged official predicate to assess completion. Simulator truth used to compute reward is a supervision assumption, even though it is absent from the policy input.

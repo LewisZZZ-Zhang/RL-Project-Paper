@@ -1,0 +1,94 @@
+[
+  {
+    "image": "figures/close-start.png",
+    "image_sha256": "82a690226a24703508a54b35f79d79364cd4da1b313d2808dd95e1997adb29fb",
+    "storage": "nyush145:/data1/tz2668/projects/RL/ppo-report-clean",
+    "video": "outputs/formal_v1/a_close_seed2201/step249856/evaluation/state00.mp4",
+    "summary": "outputs/formal_v1/a_close_seed2201/step249856/evaluation/summary.json",
+    "summary_sha256": "355a6d603f6a99435c629259b1c106a8750a9ef5fe08711596b4c23dd0c68e90",
+    "policy_sha256": "7c397c0a759744d9949a49c344a3e2c492821c9c6b7eb975e2902e616002079f",
+    "frame": "first",
+    "extraction": "ffmpeg decoded source video; first or final recorded frame, no overlays or synthetic edits",
+    "episode": {
+      "initial_state_id": 0,
+      "steps": 18,
+      "success": true,
+      "timeout": false,
+      "return_value": 0.9982000000000001,
+      "final_progress": 1.0,
+      "video": "state00.mp4",
+      "trace": "state00.npz",
+      "base_return": 0.9982000000000001,
+      "reach_return": 0.0
+    }
+  },
+  {
+    "image": "figures/open-start.png",
+    "image_sha256": "6e1bab99844dc921b78e39c6338e41f2ed58ac915b9ced832b6af447f937118a",
+    "storage": "nyush145:/data1/tz2668/projects/RL/ppo-report-clean",
+    "video": "outputs/formal_v1/a_open_seed2201/step786432/evaluation/state30.mp4",
+    "summary": "outputs/formal_v1/a_open_seed2201/step786432/evaluation/summary.json",
+    "summary_sha256": "4f64182e18d5e1f4aa84fbc6e92e4ffe5e5dbef8703050ee72b70e3887d4e69c",
+    "policy_sha256": "d834132c2250e8c9aed557d1db3461f502d48070a48f3b9e7bfd77e7610b1e3d",
+    "frame": "first",
+    "extraction": "ffmpeg decoded source video; first or final recorded frame, no overlays or synthetic edits",
+    "episode": {
+      "initial_state_id": 30,
+      "steps": 34,
+      "success": true,
+      "timeout": false,
+      "return_value": 0.8957655133478707,
+      "final_progress": 1.0,
+      "video": "state30.mp4",
+      "trace": "state30.npz",
+      "base_return": 0.9966,
+      "reach_return": -0.10083448665212925
+    }
+  },
+  {
+    "image": "figures/open-a-end.png",
+    "image_sha256": "47e6d452755a8fbf422ec602c5c72efbd85ba58f641476fb82721db1de599a24",
+    "storage": "nyush145:/data1/tz2668/projects/RL/ppo-report-clean",
+    "video": "outputs/formal_v1/a_open_seed2201/step786432/evaluation/state30.mp4",
+    "summary": "outputs/formal_v1/a_open_seed2201/step786432/evaluation/summary.json",
+    "summary_sha256": "4f64182e18d5e1f4aa84fbc6e92e4ffe5e5dbef8703050ee72b70e3887d4e69c",
+    "policy_sha256": "d834132c2250e8c9aed557d1db3461f502d48070a48f3b9e7bfd77e7610b1e3d",
+    "frame": "last",
+    "extraction": "ffmpeg decoded source video; first or final recorded frame, no overlays or synthetic edits",
+    "episode": {
+      "initial_state_id": 30,
+      "steps": 34,
+      "success": true,
+      "timeout": false,
+      "return_value": 0.8957655133478707,
+      "final_progress": 1.0,
+      "video": "state30.mp4",
+      "trace": "state30.npz",
+      "base_return": 0.9966,
+      "reach_return": -0.10083448665212925
+    }
+  },
+  {
+    "image": "figures/open-c-end.png",
+    "image_sha256": "cf3b6f2fbba968b4bd22acc9185292f50d2892d51d65bc5d92fcb3315162ba49",
+    "storage": "nyush145:/data1/tz2668/projects/RL/ppo-report-clean",
+    "video": "outputs/formal_v1/c_open_seed2201/step786432/evaluation/state30.mp4",
+    "summary": "outputs/formal_v1/c_open_seed2201/step786432/evaluation/summary.json",
+    "summary_sha256": "34cbba48f00004498924986c1627bbbac065d97b0f6c9fdf8af40b99e0e83162",
+    "policy_sha256": "5a09bc315eb626d5fdc8cbbb297be3382f967bca661b06313998e7422be8478a",
+    "frame": "last",
+    "extraction": "ffmpeg decoded source video; first or final recorded frame, no overlays or synthetic edits",
+    "episode": {
+      "initial_state_id": 30,
+      "steps": 400,
+      "success": false,
+      "timeout": true,
+      "return_value": 0.557419504870074,
+      "final_progress": 0.8888754933260835,
+      "video": "state30.mp4",
+      "trace": "state30.npz",
+      "base_return": 0.8488754933260875,
+      "reach_return": -0.2914559884560094
+    }
+  }
+]

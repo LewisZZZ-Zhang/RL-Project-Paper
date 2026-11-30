@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "experiment_commit": "4cb518ffd68c16169690354be506b4ebf498b76d",
+  "imported_files_verified": 157,
+  "training_runs": 30,
+  "checkpoint_evaluations": 120,
+  "evaluation_episodes": 6000,
+  "group_summaries_recomputed": 6,
+  "aggregate_curve_points_recomputed": 1734,
+  "heldout_test_verified_as_subset": true,
+  "original_individual_panels": 18,
+  "real_video_frames_verified": 4,
+  "pdfs": {
+    "main.pdf": {
+      "pages": 15,
+      "sha256": "0f3bf5b6a1a825cfc0a2d898f036bb1bdaabbceecbe60ecaa7e8a755c3f9368c"
+    },
+    "slides/slides.pdf": {
+      "pages": 12,
+      "sha256": "7126c7619ed804365de6fa64c344c3ad3cec0d228e32d3f76ec53a463d4732df"
+    }
+  },
+  "scope": "Integrity, arithmetic, source references, and readable PDF checks; visual review recorded separately; no statistical significance or actual presentation completion asserted."
+}

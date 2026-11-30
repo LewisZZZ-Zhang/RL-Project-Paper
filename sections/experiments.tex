@@ -1,0 +1,52 @@
+\section{Experimental design}
+\subsection{Controlled configurations and budgets}
+Table~\ref{tab:settings} lists the fixed environment and algorithm settings. For each task, A, B, and C differ only in $\epsilon\in\{0.1,0.2,0.3\}$. Seeds 2201--2205 define five independent training repetitions per condition. Within a task and seed, the three runs have matching initial-policy hashes and use the same initial-state pool; their subsequent state trajectories can diverge because their policies differ. Across all 30 runs, audits verify the same training-source tree, task assets within each task, and software versions. The encoder is pretrained, but each actor--critic and its projections start anew.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Fixed settings. Only PPO's probability-ratio clipping range varies within a task. Additional implementation defaults are in Appendix~\ref{app:reproduce}.}
+\label{tab:settings}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Item & Value / meaning\\\midrule
+Robot and controller & Panda; \texttt{OSC\_POSE}; 20\,Hz; 7 bounded action components\\
+Observations & Two RGB views; eight robot features; no object state or language\\
+Episode protocol & 10 settling actions; at most 400 policy actions; native success termination\\
+Training/evaluation IDs & Training 0--29; evaluation 0--49, with 30--49 held out\\
+Reward & $\alpha=1$, $c=10^{-4}$; opening adds $\beta=0.25$, $\ell=0.10$\,m\\
+Rollout & 8 environments $\times$ 512 steps = 4,096 transitions\\
+Minibatch / epochs & 512 / 10; 80 minibatch updates per rollout\\
+Learning rate / optimizer & $3\times10^{-4}$, constant; Adam\\
+Discount / GAE & $\gamma=0.99$, $\lambda=0.95$\\
+Value / entropy coefficient & 0.5 / 0; value clipping disabled\\
+Gradient norm / target KL & Maximum norm 0.5; no target-KL early stop\\
+Clip configurations & A: 0.1; B: 0.2; C: 0.3\\
+Training budget & Closing: 249,856; opening: 786,432 environment steps\\
+Repetitions & 5 seeds per condition; 6 conditions; 30 independent policies\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Budgets and rewards were selected during separate, single-seed preliminary development using only the 30 training initial states. The chosen preliminary sources were PV01 for closing and PV04A for opening; their 27/30 and 13/30 development outcomes are not formal five-seed results. They supplied hyperparameters, not weights. We froze the formal protocol before launching it and retained the initially chosen budgets even when formal outcomes were poor. This study does not isolate the causal benefit of the shaping reward or encoder, because those components are not ablated in the formal matrix.
+
+Closing uses 61 rollouts and opening 192, giving 4,880 and 15,360 minibatch updates per run. Different budgets make cross-task sample-efficiency claims inappropriate; within each task the budget is identical across A/B/C. Checkpoints are saved after complete PPO updates at closing steps 61,440/122,880/184,320/249,856, and opening steps 196,608/393,216/589,824/786,432. These counts follow the 4,096-transition rollout grid rather than round decimal step counts.
+
+\subsection{Evaluation and statistical unit}
+All four checkpoints are evaluated only after a run finishes its full training budget. Each evaluation executes IDs 0--49 once, using a deterministic action mean and frozen policy parameters and normalization statistics. No gradient update or reward-based learning occurs during testing. The final score is always from the registered endpoint, not the best intermediate checkpoint. The protocol yields 120 checkpoint evaluations and 6,000 trials, all with saved videos and state/action/reward traces.
+
+The full 50-state evaluation includes 30 previously used initial states and 20 held-out ones. We report both splits explicitly. In each reward figure, the blue line is the stochastic training return, the orange line is deterministic evaluation on all 50 states, and the green line is held-out test return on IDs 30--49 from the same evaluations. The latter provides the strictly unseen-in-training test subset; the 50-state curve must not be interpreted as 50 unseen states.
+
+For training, each seed's raw undiscounted episode returns are averaged within fixed 16,384-environment-step bins; the last closing bin is shorter. We then average the five seed means with equal weight. A seed with many short episodes does not receive a larger weight. Each evaluation point first averages its 50 trials (or 20 for the held-out curve) within a seed and then aggregates across seeds. For values $x_1,\ldots,x_5$, plotted uncertainty is
+\begin{equation}
+ \bar x=\tfrac15\sum_{i=1}^5x_i,\qquad
+ \sd(x)=\sqrt{\tfrac14\sum_{i=1}^5(x_i-\bar x)^2}.
+\end{equation}
+Bands and error bars are sample standard deviations across independent training runs, not confidence intervals or trial-level standard deviations. They are not clipped to physical score bounds. All failed seeds remain included. Evaluation lines connect the four measured points only; there is no interpolated evaluation data or selection of a peak score.
+
+\subsection{The two sanity checks}
+Let $\ell_t=\log\pi_\theta(u_t\mid o_t)-\log\pi_{\mathrm{old}}(u_t\mid o_t)$. We record
+\begin{equation}
+ \widehat D_{\mathrm{KL}}=\operatorname{mean}_t[(e^{\ell_t}-1)-\ell_t],\qquad
+ f_{\mathrm{clip}}=\operatorname{mean}_t\mathbb 1\{|e^{\ell_t}-1|>\epsilon\}.
+\end{equation}
+These implementation diagnostics accompany reward, rather than replacing task performance. In SB3 2.4.1, the logged KL is the mean of minibatch estimates in the last executed epoch, measured before each minibatch update. It is not an exact KL evaluated once between the fully updated and old policies. Clip fraction averages minibatches across all epochs. It counts ratios outside the clipping interval, not the fraction of samples with zero policy gradient. Since the interval itself changes across A/B/C, a lower clipping fraction is not automatically better.
+
+We capture metrics immediately after each PPO update, including the final one, and align them to that rollout's actual environment-step endpoint. No temporal smoothing is applied to these diagnostics. The resulting six conditions provide 18 identifiable panels: one training/evaluation/test reward panel, one approximate-KL panel, and one clipping-fraction panel per condition.

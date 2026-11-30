@@ -1,0 +1,53 @@
+\section{Results and interpretation}
+\subsection{Final performance and seed sensitivity}
+Table~\ref{tab:final} and Fig.~\ref{fig:success} summarize the fixed-endpoint results. All 30 runs completed the registered budget and all scheduled evaluations. Closing is consistently effective: the configuration means are 94.0\%, 95.6\%, and 94.0\%. B's 1.6-percentage-point advantage is small relative to the observed seed variation; these results do not justify a strong ranking for closing.
+
+Opening has a different pattern. A reaches $91.6\%\pm14.5$ percentage points, exceeding B and C's common mean of 70.8\% by 20.8 points. B and C have much larger standard deviations, 42.1 and 40.4 points. B has one 0/50 seed; C has one 2/50 seed. Nevertheless, each also contains strong runs, so a single successful demonstration would conceal this instability. Conversely, A has a 33/50 seed and is not uniformly perfect. The descriptive evidence favors A for this opening setup; with only five repetitions, we do not claim statistical significance or a globally optimal clipping range.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Official final success rate (percent) and raw undiscounted episode return, each shown as five-seed mean $\pm$ sample SD. Success-rate SD is in percentage points. Each seed contributes 50 evaluation trials.}
+\label{tab:final}
+\input{tables/final_results}
+\end{table}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/final_success.pdf}
+\caption{Final success with all five individual seed values (blue points) and mean $\pm$ sample SD (orange diamonds). Horizontal jitter separates seeds; it is not a change in clip value. Error bars extending above 100\% are an untruncated descriptive SD, not a feasible probability or confidence interval.}
+\label{fig:success}
+\end{figure}
+
+\subsection{Learning dynamics: early performance need not predict the endpoint}
+The opening A/B reward and diagnostic curves are shown in Fig.~\ref{fig:openab}. At 589,824 steps, the mean all-state evaluation returns of A, B, and C are approximately 0.126, 0.198, and 0.375. At the endpoint they become 0.768, 0.490, and 0.579. Thus C leads at that earlier measured checkpoint but A finishes with the highest average return and success. The curves support discussing both learning progress and reliability, rather than reporting an early winner as the final result. They do not identify an exact convergence time between evaluations, nor demonstrate that longer training would improve the failed seeds.
+
+For closing (Fig.~\ref{fig:closeab}), B has a larger mean evaluation return at the first checkpoint: A/B/C yield approximately 0.672/0.894/0.807 at 61,440 steps, converging to 0.987/0.993/0.991 at the endpoint. This is consistent with useful early differences becoming small in final success. Close-task return can stay high even when a drawer stops slightly short of the strict completion threshold. Configuration C's two-task curves are retained in Fig.~\ref{fig:c}, including its poor opening seed.
+
+\subsection{Connecting reward to policy-update diagnostics}
+The final-update mean approximate KL increases with clip: A/B/C give about 0.033/\allowbreak0.127/\allowbreak0.217 for closing and 0.069/0.169/0.277 for opening. This observation is consistent with looser surrogate clipping allowing larger updates. It does not prove that a KL spike caused a particular failure. The diagnostics aggregate across seeds, and some large-clip seeds succeed. A smaller measured KL is also not itself a success criterion.
+
+The corresponding final clipping fractions are roughly 58.7\%/56.9\%/52.3\% for closing and 66.0\%/60.4\%/55.9\% for opening. Higher fractions for A partly reflect its narrower interval. Even a large fraction does not mean that all of those gradients vanish: the minimum in the surrogate depends on advantage sign, and the critic updates shared projections. We therefore interpret the two checks jointly with reward and seed-level outcomes. The useful finding is that the smaller-clip opening condition has a better final mean and less seed dispersion in this experiment, not that either diagnostic must be minimized.
+
+\subsection{A failure with positive reward}
+Figure~\ref{fig:failure} shows a controlled illustration using the final opening policies for A and C, seed 2201, and the same held-out initial state 30. A succeeds in 34 actions. C times out at 400 actions with final normalized progress about 0.889 and return $+0.557$; A's return is $+0.896$. The failed episode therefore makes substantial rewarded progress without satisfying the native success predicate. It illustrates why shaped return and official success must be reported separately. These examples were selected after evaluation to explain a failure; they are not additional statistical evidence or a replacement for all-state results.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{.48\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/open-a-end.png}\\\small A: success in 34 actions; $p_T=1$
+\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/open-c-end.png}\\\small C: timeout at 400 actions; $p_T=0.889$
+\end{minipage}
+\caption{Final recorded frames for the same opening-task seed and held-out initial state. Each image contains both policy cameras. The numerical outcome is verified by the saved trace and official predicate; image appearance alone is not used to infer success or the cause of failure.}
+\label{fig:failure}
+\end{figure}
+
+\subsection{Limitations and what the study does not establish}
+\begin{enumerate}
+\item \textbf{Small sample and limited task coverage.} Five seeds meet the repeated-run requirement but leave substantial uncertainty. Two drawer tasks do not establish results for pick-and-place, all LIBERO tasks, or physical robots. We did not conduct a formal significance test.
+\item \textbf{Task-specific supervision.} Rewards depend on simulator drawer and handle information. No formal sparse-reward, reward-shaping, encoder, or BC ablation was run in this matrix. We cannot attribute successful learning to any one of those components or claim a general learned reward.
+\item \textbf{Partial observation and representation.} The feedforward policy lacks temporal memory and object truth. The frozen encoder is not adapted to manipulation, and we did not compare its capacity with alternative visual backbones or larger heads.
+\item \textbf{Restricted generalization.} Only IDs 30--49 are unseen during training; the other 30 evaluated states are from the training pool. The split is fixed, not a distribution-shift benchmark. Appendix~\ref{app:split} reports both subsets without using them to retune the formal runs.
+\item \textbf{Budget and implementation scope.} The two tasks have different fixed budgets and rewards. The constant learning rate, Gaussian action clipping, absent entropy bonus, and ten optimization epochs may interact with clip. Changing them requires a new controlled study; longer training or another hyperparameter could alter the ranking.
+\item \textbf{Wall-clock time is confounded.} The full campaign took about 18 hours 49 minutes, with GPU parallelism expanding during execution. Frequent simulator resets and other workloads affect speed. We compare learning by environment steps, not infer algorithmic efficiency from unequal wall times. Exact bitwise replay across GPUs is not claimed.
+\end{enumerate}
