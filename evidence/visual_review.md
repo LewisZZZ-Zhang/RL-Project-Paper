@@ -9,3 +9,5 @@ PDF content hashes and numerical checks are in `verification.json`. These checks
 ## Overview and architecture addition
 
 Reviewed both new figures at full resolution and in the compiled paper. The teaser appears on page 1; the architecture appears on page 4 and presentation slide 5. Rechecked contact sheets of all 16 report pages and 12 slides after pagination changed. Figures are vector PDF/SVG with PNG previews. Teaser means are read from the existing six-condition CSV; source video frames are unchanged. Architecture labels match the saved implementation check, including separate trainable view projections, shared frozen encoder, actor/critic dimensions, learned log standard deviations, and gradient ownership. No new experiments were run.
+
+Merged concurrent remote commit `07f9920` (abstract and indicator-function formatting). Preserved the abstract text and indicator semantics. Used the vector `dsfont` blackboard-bold 1 instead of bitmap-only `bbm` for Tectonic/Overleaf compatibility; rebuilt and rechecked the affected pages.
