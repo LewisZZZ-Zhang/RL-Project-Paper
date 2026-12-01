@@ -18,3 +18,8 @@ Merged concurrent remote commit `07f9920` (abstract and indicator-function forma
 Updated paper18pages and slides12pages. Reviewed page contact sheets, first-page five-clip teaser, ten-condition result and seed tables, Z/D reward/KL/clip panels, architecture, and slides. Corrected old evaluation/panel counts and qualified the former closing-across-clips claim. Numeric/import/PDF checks pass in verification.json. Figures use real rollout frames and saved statistics; no generated experimental imagery. Hub rendered50/50,30figures,80fixedvideo entries; all110figure/video URLs returned200 with nonempty content.
 
 Final layout pass shortened repetitive provenance wording so the last three lines no longer occupy a separate page; all implementation/AI attribution remains. Final PDF is18pages; slides12pages.
+
+
+## Seven-clip extension review (2026-12-01)
+
+Updated report to 19 pages and presentation to 12 slides for 70 completed runs. Reviewed result/appendix contact sheets and enlarged final first page, provenance page, and slide 8. Corrected overlap between teaser bars and numbers and separated slide 8 caption from the plot. The seven clip values, fourteen condition means, task-dependent conclusions, and sequential extension history are reflected in the text and figures. Final builds have no overfull boxes or undefined references. Numerical verification checks 355 imported files, 14 summaries, 4,046 aggregate curve points, 42 original panels, 280 evaluations, and 14,000 episodes. Hub rendered 70/70 with 42 figures and 112 fixed demonstration entries; all 154 figure/video URLs returned HTTP 200 with nonempty content. Sample-SD intervals remain untruncated and are not confidence intervals. No significance claim is made.

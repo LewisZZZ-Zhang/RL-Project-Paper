@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/LewisZZZ-Zhang/rl_project.git",
-  "commit": "f89bfb4e64b71c016b6613f58ce8f360741879d5",
+  "commit": "275722bf4c80b5449183ee2aca3d96fd6ec257a4",
   "files": [
     {
       "source_path": "configs/formal/a_close_seed2201.json",
@@ -283,6 +283,121 @@
       "sha256": "a676ab548bbd6c659606542bf434f34a8f8300c133a32a964a3604ef03bfddc0"
     },
     {
+      "source_path": "configs/formal_midclip/e_close_seed2201.json",
+      "destination": "data/protocol_midclip/e_close_seed2201.json",
+      "sha256": "03ac1a87e72d89f9045a91733304dac1544ab4d235ad0ef55de1950821b1d55e"
+    },
+    {
+      "source_path": "configs/formal_midclip/e_close_seed2202.json",
+      "destination": "data/protocol_midclip/e_close_seed2202.json",
+      "sha256": "6adb4c43dea99c7f0452aacfd33b53d5f8bc04d76f7d4cc704b83686b3aea8ee"
+    },
+    {
+      "source_path": "configs/formal_midclip/e_close_seed2203.json",
+      "destination": "data/protocol_midclip/e_close_seed2203.json",
+      "sha256": "be44dafdd5123c3dac377e62e3d25efe0f54540c4e06ba459094cf568e71a299"
+    },
+    {
+      "source_path": "configs/formal_midclip/e_close_seed2204.json",
+      "destination": "data/protocol_midclip/e_close_seed2204.json",
+      "sha256": "59b61df2d55283000f80d0e7266b2fbe735b903bb09288bef36d9b658ea9b099"
+    },
+    {
+      "source_path": "configs/formal_midclip/e_close_seed2205.json",
+      "destination": "data/protocol_midclip/e_close_seed2205.json",
+      "sha256": "cae7d89790a1325b441fcc59f6e553a5167ee3bd08d35956aef05ed60a915504"
+    },
+    {
+      "source_path": "configs/formal_midclip/e_open_seed2201.json",
+      "destination": "data/protocol_midclip/e_open_seed2201.json",
+      "sha256": "b0df7711a50ae7b8af94b29afbe3352071c95b00ee48154d07fab94b18e8dc98"
+    },
+    {
+      "source_path": "configs/formal_midclip/e_open_seed2202.json",
+      "destination": "data/protocol_midclip/e_open_seed2202.json",
+      "sha256": "f7b5c6d674a0877bc87167d9bc1af074b25ef67e7b54e9f40d4d131039df8278"
+    },
+    {
+      "source_path": "configs/formal_midclip/e_open_seed2203.json",
+      "destination": "data/protocol_midclip/e_open_seed2203.json",
+      "sha256": "2d19bbf5ce48d9ff1803ab880d3b1eb78b8b3152a4596c13103407b174701550"
+    },
+    {
+      "source_path": "configs/formal_midclip/e_open_seed2204.json",
+      "destination": "data/protocol_midclip/e_open_seed2204.json",
+      "sha256": "930ac607b57b4ae5f1404af227989e6ddee4086f82bb2795803f58bc36f5b41c"
+    },
+    {
+      "source_path": "configs/formal_midclip/e_open_seed2205.json",
+      "destination": "data/protocol_midclip/e_open_seed2205.json",
+      "sha256": "5a05c1f5d2577e95aae0d246ba28ab098c13247890f53024079c92e0301b5ad5"
+    },
+    {
+      "source_path": "configs/formal_midclip/f_close_seed2201.json",
+      "destination": "data/protocol_midclip/f_close_seed2201.json",
+      "sha256": "86af079f63eba366ca73221520a231e542ebd5623878ed74607cd4032d820895"
+    },
+    {
+      "source_path": "configs/formal_midclip/f_close_seed2202.json",
+      "destination": "data/protocol_midclip/f_close_seed2202.json",
+      "sha256": "46dbfa07d1d6d14a913b1af9ef41760f31d84b1fa4feb0876029dcc40059c5a4"
+    },
+    {
+      "source_path": "configs/formal_midclip/f_close_seed2203.json",
+      "destination": "data/protocol_midclip/f_close_seed2203.json",
+      "sha256": "49e085a6ac65bbeb220baa26e231373267ba36ea441c9f4372f54e4ea369fec8"
+    },
+    {
+      "source_path": "configs/formal_midclip/f_close_seed2204.json",
+      "destination": "data/protocol_midclip/f_close_seed2204.json",
+      "sha256": "7ae0a7dcf4933efdacebb897a6c7c167b918d708a6d0722a3925e5904dab6f19"
+    },
+    {
+      "source_path": "configs/formal_midclip/f_close_seed2205.json",
+      "destination": "data/protocol_midclip/f_close_seed2205.json",
+      "sha256": "bf91463e9d480b40d2501cbdb2eaef888b4c3bbf787a8d1c27cc4940438745e9"
+    },
+    {
+      "source_path": "configs/formal_midclip/f_open_seed2201.json",
+      "destination": "data/protocol_midclip/f_open_seed2201.json",
+      "sha256": "ce9abda80b79ce2df8270b7b14f40c5e8d492ea3b8e57f8597506a63574eebff"
+    },
+    {
+      "source_path": "configs/formal_midclip/f_open_seed2202.json",
+      "destination": "data/protocol_midclip/f_open_seed2202.json",
+      "sha256": "dd6b592f6926559929d8959bbfe1348c399ab0a6a0861c635ccd756a3956f8ef"
+    },
+    {
+      "source_path": "configs/formal_midclip/f_open_seed2203.json",
+      "destination": "data/protocol_midclip/f_open_seed2203.json",
+      "sha256": "6492c65d5ed15b60bd1806c30f40828b07e718f10fc15032b2e65ac6eb71d070"
+    },
+    {
+      "source_path": "configs/formal_midclip/f_open_seed2204.json",
+      "destination": "data/protocol_midclip/f_open_seed2204.json",
+      "sha256": "2a5bbdba05b851c5a8edf71343cfc47165068815ee9499f0f907d461276ead18"
+    },
+    {
+      "source_path": "configs/formal_midclip/f_open_seed2205.json",
+      "destination": "data/protocol_midclip/f_open_seed2205.json",
+      "sha256": "b50f171d93e9712d62f311f628885f3aaa9da4cb25f3c9bcc185a74854539043"
+    },
+    {
+      "source_path": "configs/formal_midclip/protocol.json",
+      "destination": "data/protocol_midclip/protocol.json",
+      "sha256": "3136c5ebda78b5b7b26a8279a6c36ec9f1bf80977306f6f3bd12223ecd026d4d"
+    },
+    {
+      "source_path": "configs/formal_midclip/queue.json",
+      "destination": "data/protocol_midclip/queue.json",
+      "sha256": "11dc9a4c6a8515ff99268b3eb3938c701a71898dba23ead8c0197876d87ed7c1"
+    },
+    {
+      "source_path": "configs/formal_midclip/resources.json",
+      "destination": "data/protocol_midclip/resources.json",
+      "sha256": "c57f26d135067ccc2e88ccec06ce235beb2287f9bce93ad9366d1b32190a0f36"
+    },
+    {
       "source_path": "doc/FinalProject-20260103.md",
       "destination": "data/course_requirements/FinalProject-20260103.md",
       "sha256": "1a0682ae0635937ca763809bc0dfec8b8844679f321e75ac0af787f7768869da"
@@ -308,979 +423,1359 @@
       "sha256": "34d84d45bd24ade5b8479c7c64deb65db00d3b8caebcb4388c84967fbb946af4"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/a_close_seed2201.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/a_close_seed2201.json",
       "destination": "data/audits/a_close_seed2201.json",
       "sha256": "e2263497fcee2c026391a989af67b793a95574e09cdd6cb8bea8e34f70825e87"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/a_close_seed2202.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/a_close_seed2202.json",
       "destination": "data/audits/a_close_seed2202.json",
       "sha256": "ad7213516d34fceb60aedb67831e1f668bbf8be990580abe7b4c41ee1c1bd49b"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/a_close_seed2203.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/a_close_seed2203.json",
       "destination": "data/audits/a_close_seed2203.json",
       "sha256": "e42f7247fa16213636b51eb37479347cd4d801e8911f87237d227b3c74b386b5"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/a_close_seed2204.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/a_close_seed2204.json",
       "destination": "data/audits/a_close_seed2204.json",
       "sha256": "947484bd1e3c48f81f5d611832ec653c1bd3cd490eb5b8f5ddda0eede2953f49"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/a_close_seed2205.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/a_close_seed2205.json",
       "destination": "data/audits/a_close_seed2205.json",
       "sha256": "8835984166a0a57ec65369c854decf4ac80e6fb53d10685fc6e572acd2bc55b4"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/a_open_seed2201.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/a_open_seed2201.json",
       "destination": "data/audits/a_open_seed2201.json",
       "sha256": "56193ede286b5894de3b7a2db0458e02c519e342953f19275864fddc5a1dc2f4"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/a_open_seed2202.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/a_open_seed2202.json",
       "destination": "data/audits/a_open_seed2202.json",
       "sha256": "c4b6cb99de4c499a6b99b79530ffccaa8e84fbabe67e408e4f679bb6d1b1827e"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/a_open_seed2203.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/a_open_seed2203.json",
       "destination": "data/audits/a_open_seed2203.json",
       "sha256": "62e6a1b0759a6f52415d98cfd8c50793912ea76c3f2a885faa9ec8955919e3a9"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/a_open_seed2204.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/a_open_seed2204.json",
       "destination": "data/audits/a_open_seed2204.json",
       "sha256": "f81857466332273fecb6d7ce7d8065ae74ac728e8e438335a8ef5c76d6a92e37"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/a_open_seed2205.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/a_open_seed2205.json",
       "destination": "data/audits/a_open_seed2205.json",
       "sha256": "d2772e0305488f817b164a1c59bd99b816d287c456ce8e6b47c3fa7fb9442a9b"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/b_close_seed2201.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/b_close_seed2201.json",
       "destination": "data/audits/b_close_seed2201.json",
       "sha256": "8deccfe429f40a8349b4ad7ac0240d16ccfa708853e9c9a4d4cd419698d1807f"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/b_close_seed2202.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/b_close_seed2202.json",
       "destination": "data/audits/b_close_seed2202.json",
       "sha256": "90af09686ba779a03a8d655529c097a0f21657b9671d55aec5dd1f384bacf3ca"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/b_close_seed2203.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/b_close_seed2203.json",
       "destination": "data/audits/b_close_seed2203.json",
       "sha256": "814efa6a996375ce0b3574595b3697bf2dd2f8374710860d100793be08d89958"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/b_close_seed2204.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/b_close_seed2204.json",
       "destination": "data/audits/b_close_seed2204.json",
       "sha256": "985e2f3a394711e4b72a4101ba69ce7e1206f6f3c20a38c233df44be7af525b3"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/b_close_seed2205.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/b_close_seed2205.json",
       "destination": "data/audits/b_close_seed2205.json",
       "sha256": "822b9501cf63bb7492dddc47c2c5d7897e17c0efe1d1825d2da21bd874e400fd"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/b_open_seed2201.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/b_open_seed2201.json",
       "destination": "data/audits/b_open_seed2201.json",
       "sha256": "2a95969132ee24c39b559fca6dae46a21d9929a8ed83a3fdc943bccc77691f6f"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/b_open_seed2202.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/b_open_seed2202.json",
       "destination": "data/audits/b_open_seed2202.json",
       "sha256": "d2702085e8c208b573849db9db55cb61f7147dcf0e461e8e4d20ee92cac15e17"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/b_open_seed2203.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/b_open_seed2203.json",
       "destination": "data/audits/b_open_seed2203.json",
       "sha256": "e780aa552c5061f8aa9db7bded7c217ba5eef7e5d57fbe844559a4fb5e39f6a5"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/b_open_seed2204.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/b_open_seed2204.json",
       "destination": "data/audits/b_open_seed2204.json",
       "sha256": "2b3c16fac229b90887d810570cd3075e66416287c714142a4bd27b424b44b6d5"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/b_open_seed2205.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/b_open_seed2205.json",
       "destination": "data/audits/b_open_seed2205.json",
       "sha256": "0053082fdf7ad6388afa7ba85c98cc678b5d9c0cb4d8053d7dd2a724bb1bd825"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/c_close_seed2201.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/c_close_seed2201.json",
       "destination": "data/audits/c_close_seed2201.json",
       "sha256": "85b25120f7e5d43c7ded9bbfa2565fe2989228149e4b979338c00b416a394a79"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/c_close_seed2202.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/c_close_seed2202.json",
       "destination": "data/audits/c_close_seed2202.json",
       "sha256": "b0498dfc37817bbc3dcdb6374af9162cb5b0dde533b6a0bc0626d175efc3abd8"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/c_close_seed2203.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/c_close_seed2203.json",
       "destination": "data/audits/c_close_seed2203.json",
       "sha256": "14dbca1807650f253164e06265e646bab1a545fbb97efa92dcd4737433d33075"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/c_close_seed2204.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/c_close_seed2204.json",
       "destination": "data/audits/c_close_seed2204.json",
       "sha256": "a70bc891c6181af244aa7caa7f84a808f626f4b986f6fd47c3272c6aea864727"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/c_close_seed2205.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/c_close_seed2205.json",
       "destination": "data/audits/c_close_seed2205.json",
       "sha256": "4b5141310d0254fea08aaacf16d9bab66a32dc8d8f1f30c17e9eefe8827f4ba9"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/c_open_seed2201.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/c_open_seed2201.json",
       "destination": "data/audits/c_open_seed2201.json",
       "sha256": "0c5b47d635e6e57ce9040030e6eb8e22e382af86ce08cd550f42cd57263d7959"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/c_open_seed2202.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/c_open_seed2202.json",
       "destination": "data/audits/c_open_seed2202.json",
       "sha256": "3dbf90bc1e10f3621a7a8141fb25b0d7072c48ce1d545932912aa2f66b9c0210"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/c_open_seed2203.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/c_open_seed2203.json",
       "destination": "data/audits/c_open_seed2203.json",
       "sha256": "3495e20005bec70477fac9c89d74f6d43a5aa4be29c577d3cf651ab5e40206cf"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/c_open_seed2204.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/c_open_seed2204.json",
       "destination": "data/audits/c_open_seed2204.json",
       "sha256": "ada78ad90e50466a5793715ad7416353dd1f5ea052430d1ab9e1d6c1f2863c60"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/c_open_seed2205.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/c_open_seed2205.json",
       "destination": "data/audits/c_open_seed2205.json",
       "sha256": "3317fae07e843aa1bd6784137644d9b5bb580653744ae9e42e85cdac7831db6b"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/d_close_seed2201.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/d_close_seed2201.json",
       "destination": "data/audits/d_close_seed2201.json",
       "sha256": "f74cdf86742d85501b1b8ab2304b80788ff70ba2dc4cbcb2835179783946c7f8"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/d_close_seed2202.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/d_close_seed2202.json",
       "destination": "data/audits/d_close_seed2202.json",
       "sha256": "48b19c583167d8f08f95988ba360b367568cc374e36c3bb960d0c99009a4abad"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/d_close_seed2203.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/d_close_seed2203.json",
       "destination": "data/audits/d_close_seed2203.json",
       "sha256": "8d66425befa126293e317f4a7a6ff98204e7d5f010f9776bc971f39fb82c2929"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/d_close_seed2204.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/d_close_seed2204.json",
       "destination": "data/audits/d_close_seed2204.json",
       "sha256": "4b9f8607cae0d7da62f598d6ed76386c0b03d56289a39ad78171ac9e9a1dc868"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/d_close_seed2205.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/d_close_seed2205.json",
       "destination": "data/audits/d_close_seed2205.json",
       "sha256": "1a6d09aa3a494909832853b01012a95ab4439496c149bad8c5751156b9e96e77"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/d_open_seed2201.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/d_open_seed2201.json",
       "destination": "data/audits/d_open_seed2201.json",
       "sha256": "6c4de398125547ba08f1d99f23411242479b72272e1265e32807f8df32099cb8"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/d_open_seed2202.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/d_open_seed2202.json",
       "destination": "data/audits/d_open_seed2202.json",
       "sha256": "37518fdc228a319eabb794eba46baa82ad9fc6c30834db44446a25d42bbdb175"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/d_open_seed2203.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/d_open_seed2203.json",
       "destination": "data/audits/d_open_seed2203.json",
       "sha256": "99e13469a95a835ae48b32b7e4a8bbc7183d2d6d20df90493e10b8d4b7623718"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/d_open_seed2204.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/d_open_seed2204.json",
       "destination": "data/audits/d_open_seed2204.json",
       "sha256": "ec219ee0c0568a12ffd149050eddba68b28931e57a356c67a20032cfc558ee49"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/d_open_seed2205.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/d_open_seed2205.json",
       "destination": "data/audits/d_open_seed2205.json",
       "sha256": "7ea04aaebdf5d829054d977441130b24f9250ac1610b8fac5483a54dff28d157"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/z_close_seed2201.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/e_close_seed2201.json",
+      "destination": "data/audits/e_close_seed2201.json",
+      "sha256": "97857ec0cdc5fae82ab4cfd71de0f292cb6f1c051bea581f8d9a7113771f2917"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/e_close_seed2202.json",
+      "destination": "data/audits/e_close_seed2202.json",
+      "sha256": "f9ad9c159d85e9a5d002858f51a0a49ac41e835c66b879dbad74e00f8f905489"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/e_close_seed2203.json",
+      "destination": "data/audits/e_close_seed2203.json",
+      "sha256": "3641301c1abb03a6250c670ff8ab2afe8339f159551ddcf9c88c33e3440b97a7"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/e_close_seed2204.json",
+      "destination": "data/audits/e_close_seed2204.json",
+      "sha256": "09bfbb4e28d5a0202e9a413af27025e08ae795602a8b8eb86cad7edc00f6a7a2"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/e_close_seed2205.json",
+      "destination": "data/audits/e_close_seed2205.json",
+      "sha256": "cc47a4c55d187c10f3d10b3b3737dc70461ac0383f6088db5f8ec47c3a17bf21"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/e_open_seed2201.json",
+      "destination": "data/audits/e_open_seed2201.json",
+      "sha256": "b549a1ae72c61dbdccbd86c6744e7b4303482309b4eadfdd1db2dc803b0632a8"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/e_open_seed2202.json",
+      "destination": "data/audits/e_open_seed2202.json",
+      "sha256": "5e194b16cec581c3db41b5027107380566a40b1106644c6b0bd16c3205ecc040"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/e_open_seed2203.json",
+      "destination": "data/audits/e_open_seed2203.json",
+      "sha256": "8c237c405935bc70747f56305c80bfefcceef1784ee161b39546fb4f27151c4c"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/e_open_seed2204.json",
+      "destination": "data/audits/e_open_seed2204.json",
+      "sha256": "38d2947c16ed2c4b36f131161791a1be4ceccecf5162c1a0d95557ec978bd183"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/e_open_seed2205.json",
+      "destination": "data/audits/e_open_seed2205.json",
+      "sha256": "719ec74229348204e99c54b56b522f2d6ee59469c6c1472ee8acdba85793c85a"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/f_close_seed2201.json",
+      "destination": "data/audits/f_close_seed2201.json",
+      "sha256": "3e0b2dd57bb78785be3eb7b0e8527df1428c62d70c1395bd7be1506556f5c118"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/f_close_seed2202.json",
+      "destination": "data/audits/f_close_seed2202.json",
+      "sha256": "56a4be525deb49cf431af2d9f339fc714fb3f13d308220a390de0c4d8a7d6d4d"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/f_close_seed2203.json",
+      "destination": "data/audits/f_close_seed2203.json",
+      "sha256": "7518e1a94359a5e2b8e931f52f1f8dec6d2c1e81b5de9c67b2506a9df490abfc"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/f_close_seed2204.json",
+      "destination": "data/audits/f_close_seed2204.json",
+      "sha256": "3910c5ca7fa876c8f509da113f26d9a07ccaa24c2c8903b657118895e07c3588"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/f_close_seed2205.json",
+      "destination": "data/audits/f_close_seed2205.json",
+      "sha256": "0b95e41fcbfab33d216ebd34327914383c1183614a162a3bc6230bd930b3c2ff"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/f_open_seed2201.json",
+      "destination": "data/audits/f_open_seed2201.json",
+      "sha256": "2d5567d2aa608b000c7c1c9406516a70f5f66ced4eb55fa93bbd3b6f79eb7956"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/f_open_seed2202.json",
+      "destination": "data/audits/f_open_seed2202.json",
+      "sha256": "9494096f8fa471ee29bae60c005a2a2133f4f19abf08c8890b2e50e67d4abfd7"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/f_open_seed2203.json",
+      "destination": "data/audits/f_open_seed2203.json",
+      "sha256": "9352d427e09f3e4843525b6851f0acaa642169d17ec8a90489ca0425978fa402"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/f_open_seed2204.json",
+      "destination": "data/audits/f_open_seed2204.json",
+      "sha256": "867999d9a6502a1cc9279e911c23e9e8e31f50ff445fe6ebc8284eafe3b6cc9b"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/f_open_seed2205.json",
+      "destination": "data/audits/f_open_seed2205.json",
+      "sha256": "85e9e80e385871ece3b1524546c82a30af6b83a29dff5edbe35b536463d1f039"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/audits/z_close_seed2201.json",
       "destination": "data/audits/z_close_seed2201.json",
       "sha256": "7869d7773f3439be4547a12f0bbe28d62291e8b8c69908fff39cee8f57d5e5a6"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/z_close_seed2202.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/z_close_seed2202.json",
       "destination": "data/audits/z_close_seed2202.json",
       "sha256": "da9d6b9e65bf85905496cf2639835115caa43f9edf71bc1627b16211e2f96a3b"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/z_close_seed2203.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/z_close_seed2203.json",
       "destination": "data/audits/z_close_seed2203.json",
       "sha256": "9094e7f3f242eee0a9c8821dbf10de20a8780271a5b05aa5ad32157aac456dbd"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/z_close_seed2204.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/z_close_seed2204.json",
       "destination": "data/audits/z_close_seed2204.json",
       "sha256": "07ccf500847579936639a371e6e8e80ce0554c71a53aff3a71a6ee31f20b09eb"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/z_close_seed2205.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/z_close_seed2205.json",
       "destination": "data/audits/z_close_seed2205.json",
       "sha256": "a096f1cf114888a3da0a47604f49cc928f4b0c01f3b3fb456025e22fdf74bd9b"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/z_open_seed2201.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/z_open_seed2201.json",
       "destination": "data/audits/z_open_seed2201.json",
       "sha256": "011c47bfc05c19b4225678eebcd8b5c4d2aadfbd7e6f9df7bd2cdcb394979895"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/z_open_seed2202.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/z_open_seed2202.json",
       "destination": "data/audits/z_open_seed2202.json",
       "sha256": "21429e991564cb9d6f19ea5f2e7fbfb39700c398e85fa95e3be20b8adf0593ce"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/z_open_seed2203.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/z_open_seed2203.json",
       "destination": "data/audits/z_open_seed2203.json",
       "sha256": "2a2892309de40d95d6e726e47676cb1d74db48d578fc8e3d4ca82859710fdd57"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/z_open_seed2204.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/z_open_seed2204.json",
       "destination": "data/audits/z_open_seed2204.json",
       "sha256": "01c218ff4d4920d5bb0ce9d5ed344d875a0df1f3103d13d7b7506fb7dcf40058"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/audits/z_open_seed2205.json",
+      "source_path": "doc/final_report/evidence/expanded/audits/z_open_seed2205.json",
       "destination": "data/audits/z_open_seed2205.json",
       "sha256": "09a89f42df43b3dee167acdbc72b86b5b068a350898933aff0740cf5c9206c92"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/campaign_audit.json",
+      "source_path": "doc/final_report/evidence/expanded/campaign_audit.json",
       "destination": "data/campaign_audit.json",
-      "sha256": "f2428e7aecf2284b20a333e2ca2322205e66b8040271981c572f437cb85b07dc"
+      "sha256": "d111b88b2df1a9909805d22f6164cd40e1f09d36ec2c2cf0d351b670ae984f6b"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/demo_selection.csv",
+      "source_path": "doc/final_report/evidence/expanded/demo_selection.csv",
       "destination": "data/demo_selection.csv",
-      "sha256": "94ba26f87acbd20e9360456056ebc783bb3743ac722a4558a0893e05907367ee"
+      "sha256": "e0a6c26805a2c3f5139cf6b426ad6a049894903d29e5374867e134e629e1196e"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-close/approx_kl_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-close/approx_kl_aggregate.csv",
       "destination": "data/curves/A-close/approx_kl_aggregate.csv",
       "sha256": "4919866cd1b25d1f618d03735eb00669b46440f035f5b13ac46c1cc6bdbbfaa0"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-close/clip.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-close/clip.pdf",
       "destination": "figures/individual/A-close/clip.pdf",
-      "sha256": "15b6f8d04bc46a88dd235f34c015831508c8ce4dd28b50827973fe37700d99b5"
+      "sha256": "a286d071518d68b64a303fe871e11d068cb8680c0fa64b5a21ebe071f701feff"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-close/clip.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-close/clip.png",
       "destination": "figures/individual/A-close/clip.png",
       "sha256": "5443f24bcdecdb5cd251276a78034fffc0d450bac80aa32d3f3f86e65e5b6a1e"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-close/clip_fraction_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-close/clip_fraction_aggregate.csv",
       "destination": "data/curves/A-close/clip_fraction_aggregate.csv",
       "sha256": "d6f29ae38beb47fcdd75aefbf0c01da8b3e4a84e2cc87224ade608295151f757"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-close/data.json",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-close/data.json",
       "destination": "data/curves/A-close/data.json",
       "sha256": "befb4f053164b898cc964c58821e126670f7c3548ff4c768fdc063fb7bb61165"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-close/evaluation_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-close/evaluation_per_seed.csv",
       "destination": "data/curves/A-close/evaluation_per_seed.csv",
       "sha256": "f8566d0a1dee13327468428073b008bd1cffb7d74e31f3f90a61e37cde9a1cad"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-close/evaluation_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-close/evaluation_return_aggregate.csv",
       "destination": "data/curves/A-close/evaluation_return_aggregate.csv",
       "sha256": "ea3913da1943d15edd6cce163b10e6a8caf8465d39f4fbcbac827354a58927aa"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-close/kl.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-close/kl.pdf",
       "destination": "figures/individual/A-close/kl.pdf",
-      "sha256": "b97ab213f0111ac0233eedaf7517e6d0f9d1f4dbdc45cb0fb63481d075ffcf34"
+      "sha256": "afbb4b552a3f33eca2de6a8619984334e4089c2eba6eb4e9e0bcbb1f8ba634d2"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-close/kl.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-close/kl.png",
       "destination": "figures/individual/A-close/kl.png",
       "sha256": "ab6e1513ca969e6029fbd2fb379a91c590497c675bc0d92c339c43ee1ef19edc"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-close/return.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-close/return.pdf",
       "destination": "figures/individual/A-close/return.pdf",
-      "sha256": "bbae3531ae2b28422bb5c53709cf5c0dffce8adb3235af33d9a9fc049e76e390"
+      "sha256": "0c86eac0e6975c8718b6aebf26d79d079d0792bd2b415e8d10221b4892c54b1e"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-close/return.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-close/return.png",
       "destination": "figures/individual/A-close/return.png",
       "sha256": "32babd80bd3b2088d4456a940802d83a9ccc9975866f1ce35ecc72705180f7d3"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-close/training_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-close/training_per_seed.csv",
       "destination": "data/curves/A-close/training_per_seed.csv",
       "sha256": "e6b92959407c0b404d777c0a9e3c7859a0d6e050d533475c4892e2c821d4a94f"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-close/training_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-close/training_return_aggregate.csv",
       "destination": "data/curves/A-close/training_return_aggregate.csv",
       "sha256": "1bfa6c3a0476b99cbddedb7dbc2456b3b8d150c5849def425c47587210332d8a"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-close/updates_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-close/updates_per_seed.csv",
       "destination": "data/curves/A-close/updates_per_seed.csv",
       "sha256": "4cdf29d1032e50fb44fb940c4a84e9af367420d91f3a778f361747411192974a"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-open/approx_kl_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-open/approx_kl_aggregate.csv",
       "destination": "data/curves/A-open/approx_kl_aggregate.csv",
       "sha256": "93b4977949e2c515ed0464bec1f4fbe354c3095fe28d60562477d6d796425a59"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-open/clip.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-open/clip.pdf",
       "destination": "figures/individual/A-open/clip.pdf",
-      "sha256": "9b935e801c11b60b286a7e6c84269b14ba3200441a16f45d31e170c1d5d6e20c"
+      "sha256": "7c2770220290ab5feef4f382fe44307244ea23ce199c2b7ca1e69c2017fe60dc"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-open/clip.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-open/clip.png",
       "destination": "figures/individual/A-open/clip.png",
       "sha256": "eed4e2602b27c33e5791b231c993807af88f0369cc8c696eaeb9ea4763034010"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-open/clip_fraction_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-open/clip_fraction_aggregate.csv",
       "destination": "data/curves/A-open/clip_fraction_aggregate.csv",
       "sha256": "72d86e9cc06af6c9302ce20cd350e3c636a563a5e41e84e4dd6c99ebb77ad24d"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-open/data.json",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-open/data.json",
       "destination": "data/curves/A-open/data.json",
       "sha256": "5b23b30152f9f7f915d7983831eaafb5fb783bea6be8265ce09c85f23cc41f73"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-open/evaluation_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-open/evaluation_per_seed.csv",
       "destination": "data/curves/A-open/evaluation_per_seed.csv",
       "sha256": "a9725e988160e63aadc2e1f0473ac263182555e636933d996333d326379038e3"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-open/evaluation_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-open/evaluation_return_aggregate.csv",
       "destination": "data/curves/A-open/evaluation_return_aggregate.csv",
       "sha256": "0cb01f13d5fc1893dcbbecf83b60a813160bba03fec43691bf4bd4b578558424"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-open/kl.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-open/kl.pdf",
       "destination": "figures/individual/A-open/kl.pdf",
-      "sha256": "febf5a06c0f062138d66791bd7b5650acb28e7f70b45abec0d92a51aa7b61759"
+      "sha256": "8e782567fff0dad63fdbb28ae2b37dd01719f665c433075a6f414b2a99186d2c"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-open/kl.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-open/kl.png",
       "destination": "figures/individual/A-open/kl.png",
       "sha256": "00d8a16cec90f8e6bdea83a81029a99c444d1229d74223c72bfdf0a307d2f908"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-open/return.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-open/return.pdf",
       "destination": "figures/individual/A-open/return.pdf",
-      "sha256": "58ba094b9dad7c79637e6792501bfdcefbb7ee6b292c0adbc4a51bebcdaa4b5c"
+      "sha256": "97f63ae2702c200fd91b908162750f748cb900aaac56182255bbbadc0e11b19f"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-open/return.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-open/return.png",
       "destination": "figures/individual/A-open/return.png",
       "sha256": "eb2248ef6911f1f1c76b56c732fcbb9a9b27e5d557eb9855b370e4f613744964"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-open/training_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-open/training_per_seed.csv",
       "destination": "data/curves/A-open/training_per_seed.csv",
       "sha256": "172fdba7c673a702e702ff08c6d5b34b29420fd89e5f2e6650a653dc2d08fa62"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-open/training_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-open/training_return_aggregate.csv",
       "destination": "data/curves/A-open/training_return_aggregate.csv",
       "sha256": "dd444c13eb34820f24ce3951a1fda3dc55f4c0c2f5816181c41f76da23e4031e"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/A-open/updates_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/A-open/updates_per_seed.csv",
       "destination": "data/curves/A-open/updates_per_seed.csv",
       "sha256": "59b4970a98233f488f235507549d1682c5b3e3976d0cc44fcdb9a53f7e66ff6b"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-close/approx_kl_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-close/approx_kl_aggregate.csv",
       "destination": "data/curves/B-close/approx_kl_aggregate.csv",
       "sha256": "ac740a1ed5cffa662b39b362f8421c72936a5f9c7d31fa262422b3a97b641244"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-close/clip.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-close/clip.pdf",
       "destination": "figures/individual/B-close/clip.pdf",
-      "sha256": "77d94c7a0633c7aa396fc7afe65e9504105cb97e0b0238e22f4a0b78dec15a95"
+      "sha256": "37a984007fdbb10b4795c5bae029a082e54025c9560a8cc8cc03f82254e45ba8"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-close/clip.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-close/clip.png",
       "destination": "figures/individual/B-close/clip.png",
       "sha256": "03cde7dac6c8040929f00b879fd552bb597eab2cc274eba3126decbe0be849f3"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-close/clip_fraction_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-close/clip_fraction_aggregate.csv",
       "destination": "data/curves/B-close/clip_fraction_aggregate.csv",
       "sha256": "dc7d31618618c1a94a958d2f8e65a61ee5184cb2c37e910c08cdf849077a207c"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-close/data.json",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-close/data.json",
       "destination": "data/curves/B-close/data.json",
       "sha256": "39fc272c630e8ad67272d3ca49cfe7abd0513812ab39212ea98e936c1e65f51b"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-close/evaluation_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-close/evaluation_per_seed.csv",
       "destination": "data/curves/B-close/evaluation_per_seed.csv",
       "sha256": "97502e7665c230b51220f32fda686d5d3858c7ffb3e5457241e3fd7841fbe15c"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-close/evaluation_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-close/evaluation_return_aggregate.csv",
       "destination": "data/curves/B-close/evaluation_return_aggregate.csv",
       "sha256": "6912a008f440fd50fdfb6ca8caab235a172060b9067b7959e0d2f562ce617451"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-close/kl.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-close/kl.pdf",
       "destination": "figures/individual/B-close/kl.pdf",
-      "sha256": "f32560ecc2cb4cb17b33e12f2ba2d9db14b65a279aa1da5f870b439283bcd594"
+      "sha256": "e950a4c7dd016b2ff829945c762e782f2262e3718884b5d6f14b70ce18fe5167"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-close/kl.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-close/kl.png",
       "destination": "figures/individual/B-close/kl.png",
       "sha256": "d1bf5a598597756642e1db1e01dbbae324a850c626b0db89b7c52f15fc20b765"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-close/return.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-close/return.pdf",
       "destination": "figures/individual/B-close/return.pdf",
-      "sha256": "3d1f7a9763a1c48bafa70ea0e77d7c94086359f1e342077463a7102b829a9a59"
+      "sha256": "346860486aadbd8d7a96a2bf93400d748e59a37c90fa952491f6cdc682a75017"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-close/return.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-close/return.png",
       "destination": "figures/individual/B-close/return.png",
       "sha256": "fc70fda27836a456eee4c766c6e0d4bd2862f356885346ec28ebfd1969594c69"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-close/training_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-close/training_per_seed.csv",
       "destination": "data/curves/B-close/training_per_seed.csv",
       "sha256": "5ba6d91c299577fc978496d3c4e8ee373e0c5012578568594720ea8bd09523cd"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-close/training_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-close/training_return_aggregate.csv",
       "destination": "data/curves/B-close/training_return_aggregate.csv",
       "sha256": "4809d4d6ac3d923c3eb0b860cf4bc2d930b15a38c3bf333253d37ad562b193f7"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-close/updates_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-close/updates_per_seed.csv",
       "destination": "data/curves/B-close/updates_per_seed.csv",
       "sha256": "10ea8fcd95ceeb7e8820b300bdda191208011a4e8c017d2c47d1033029621170"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-open/approx_kl_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-open/approx_kl_aggregate.csv",
       "destination": "data/curves/B-open/approx_kl_aggregate.csv",
       "sha256": "543fe2e1ea17dfac452647f2eb633e28a83ad3a01ea962e17c7b0f43625687ce"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-open/clip.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-open/clip.pdf",
       "destination": "figures/individual/B-open/clip.pdf",
-      "sha256": "3a9be67b76a4986ed089e92a4c64c8bb6340ea52ed767e0d320b19f7c84bb0aa"
+      "sha256": "9214dda0dd961ed194ef49068377dd841aaa222cee2d1528f7d2bf5c6051e1ec"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-open/clip.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-open/clip.png",
       "destination": "figures/individual/B-open/clip.png",
       "sha256": "ad82e285096773a95b0ac9d5d5ca12a9f439e756532041ba275c460173c450ff"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-open/clip_fraction_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-open/clip_fraction_aggregate.csv",
       "destination": "data/curves/B-open/clip_fraction_aggregate.csv",
       "sha256": "282c2b2dd00a6ecdf32b2d5c352f6e39166bfd507ad5a112f0d3125373e4d159"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-open/data.json",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-open/data.json",
       "destination": "data/curves/B-open/data.json",
       "sha256": "9ca6cb9e17031c3e5ed87774b4ac6665ab2692e25261d3ea93d8cef3ce6c5b8f"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-open/evaluation_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-open/evaluation_per_seed.csv",
       "destination": "data/curves/B-open/evaluation_per_seed.csv",
       "sha256": "b2f272fcb6b40da9d8ceec1dd69ffe4ef1dfe96d7267d7967210647319b22766"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-open/evaluation_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-open/evaluation_return_aggregate.csv",
       "destination": "data/curves/B-open/evaluation_return_aggregate.csv",
       "sha256": "fc507000ad80a69b3bc90815883b61029bf006df9e3bf331c78cf7e9ea7ad684"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-open/kl.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-open/kl.pdf",
       "destination": "figures/individual/B-open/kl.pdf",
-      "sha256": "91b2b37d49a6f2b3a22ec8fa17db5c39d652d6b05171b5427790184d991adeec"
+      "sha256": "0de9380d4a3d01c28d201a6756652c1a4b5e96918cfd171d435ae8590a7db4ca"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-open/kl.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-open/kl.png",
       "destination": "figures/individual/B-open/kl.png",
       "sha256": "2fdae43b043c4072a8838305871989e08680f3e3d43e2204919895fded84a453"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-open/return.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-open/return.pdf",
       "destination": "figures/individual/B-open/return.pdf",
-      "sha256": "61a807d3dcce12d97dba934a22df08be93e5a4f7fb59c2b512962fc9161994c0"
+      "sha256": "f1d3ee1a729294061a8da89125d5a41da501d7d38ba299b966ee57598851b1aa"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-open/return.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-open/return.png",
       "destination": "figures/individual/B-open/return.png",
       "sha256": "28a9d19745895755cfdf703a8d78e18e3e2fca935a3d715a7bdbf41b7220928b"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-open/training_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-open/training_per_seed.csv",
       "destination": "data/curves/B-open/training_per_seed.csv",
       "sha256": "e2ed5af1495cb69dba6f343dfaa6f7905d779de4c4dfbcad95b42df6902f6758"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-open/training_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-open/training_return_aggregate.csv",
       "destination": "data/curves/B-open/training_return_aggregate.csv",
       "sha256": "f5ca02729b455cd9c47ebb884e87048166588224f7ded16a055725bbcc91d65a"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/B-open/updates_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/B-open/updates_per_seed.csv",
       "destination": "data/curves/B-open/updates_per_seed.csv",
       "sha256": "025a9ba8dd5fd01d4357f28602ab9860be8e0e13a59684de2258a88a4261b8f6"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-close/approx_kl_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-close/approx_kl_aggregate.csv",
       "destination": "data/curves/C-close/approx_kl_aggregate.csv",
       "sha256": "25c61bd32635640bf3dce054ffa76dfafd21f3b1e0a4bb1ab50553a0655908fe"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-close/clip.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-close/clip.pdf",
       "destination": "figures/individual/C-close/clip.pdf",
-      "sha256": "50fb2af36f49249a8bf6f6c15b498b20fc45731fc7c32586136d4c66ba8e5947"
+      "sha256": "f94b60e05b2f48f1b0f03cf84f04a27882c4533dc9acf0f3cf6e86bf03255249"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-close/clip.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-close/clip.png",
       "destination": "figures/individual/C-close/clip.png",
       "sha256": "830d41937454e90422dfdaecc86ee3425dd2635a947eea0aa9226057bbec195e"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-close/clip_fraction_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-close/clip_fraction_aggregate.csv",
       "destination": "data/curves/C-close/clip_fraction_aggregate.csv",
       "sha256": "713c228fa2a641924f6d49b16d24f5760f7157e1dee74e605ec00bee67b53c79"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-close/data.json",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-close/data.json",
       "destination": "data/curves/C-close/data.json",
       "sha256": "ca86029a302440700b97a4b5ccaaba484fb6ee298f41ce211b0de28dffee57a8"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-close/evaluation_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-close/evaluation_per_seed.csv",
       "destination": "data/curves/C-close/evaluation_per_seed.csv",
       "sha256": "4a7b1e5586c84697bf9f8496c1db089b766ede5a070a1a236ec08e0f0ea4c9cb"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-close/evaluation_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-close/evaluation_return_aggregate.csv",
       "destination": "data/curves/C-close/evaluation_return_aggregate.csv",
       "sha256": "99f0705314d98ab1d9c68fffb99c4f1d8cd2dc3031562f06c66bb62e26185920"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-close/kl.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-close/kl.pdf",
       "destination": "figures/individual/C-close/kl.pdf",
-      "sha256": "07f18f5718d6e28cce008e01ea20c7d15915f5ac55aa190d98bd8af30bd9005f"
+      "sha256": "817fc0fa16af981a0a418561a89b281df16f076e28283a42fd5f79fceb30a817"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-close/kl.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-close/kl.png",
       "destination": "figures/individual/C-close/kl.png",
       "sha256": "bc8c53fb32c3a5b1d33b4ea8d0183880bb4eeb32d2a9b7811f93466380542757"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-close/return.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-close/return.pdf",
       "destination": "figures/individual/C-close/return.pdf",
-      "sha256": "4dfc1b564d9d8a03170117967cf40661c1e286161bf896342206b7a978659732"
+      "sha256": "3042fd9b184bffea1ec72dabbb1bfd2098675f228066b19d2956d27027a6f2fe"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-close/return.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-close/return.png",
       "destination": "figures/individual/C-close/return.png",
       "sha256": "b5f841cd46931050080426433f1358dfe86ef05e6bc41c500de495adb8215aba"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-close/training_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-close/training_per_seed.csv",
       "destination": "data/curves/C-close/training_per_seed.csv",
       "sha256": "1a8ca11ac01fa58300d9d4639dbfc870d7d909d1f3c1a7b8ab0bd7faa036e303"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-close/training_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-close/training_return_aggregate.csv",
       "destination": "data/curves/C-close/training_return_aggregate.csv",
       "sha256": "d304b2d94e1e94ad643fbe4ea1c69e435cb8d93624ca65c59e926a01d6cef01d"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-close/updates_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-close/updates_per_seed.csv",
       "destination": "data/curves/C-close/updates_per_seed.csv",
       "sha256": "45bf7a4281fde01f8e22b6e4e67a4fa1b24e6b0c7e5676a5d7ceb6bf1be162ba"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-open/approx_kl_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-open/approx_kl_aggregate.csv",
       "destination": "data/curves/C-open/approx_kl_aggregate.csv",
       "sha256": "35f81d63fc25ec7a4c67e4a32bd081a3cfa714df5f1ddb8878df8aa3fd558d2d"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-open/clip.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-open/clip.pdf",
       "destination": "figures/individual/C-open/clip.pdf",
-      "sha256": "afee1495357b67a854fb2afb92fdc8bcaf168919f5d2bae2df379832d17cddca"
+      "sha256": "95841a45caff6ea96df5c1daaec355d64ee9a15f266903e6610bb6b5c2bee308"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-open/clip.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-open/clip.png",
       "destination": "figures/individual/C-open/clip.png",
       "sha256": "e91519c38eda397f14fd590b898d0a5d5667f559bbcf08d272ff3ad02776c6fd"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-open/clip_fraction_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-open/clip_fraction_aggregate.csv",
       "destination": "data/curves/C-open/clip_fraction_aggregate.csv",
       "sha256": "2518b1a553c7f57a084c1145fb047fb142015d87431f79a729cc46fddbc81421"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-open/data.json",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-open/data.json",
       "destination": "data/curves/C-open/data.json",
       "sha256": "827e05e413ebd1876f0282c9ccee08316e838191d43659dc3c12f979fb490ba7"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-open/evaluation_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-open/evaluation_per_seed.csv",
       "destination": "data/curves/C-open/evaluation_per_seed.csv",
       "sha256": "cf4b551d7d572f2c59ef4b65db4e25033c08b3aae7f83bc9ee3dab5b3fdc4fe4"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-open/evaluation_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-open/evaluation_return_aggregate.csv",
       "destination": "data/curves/C-open/evaluation_return_aggregate.csv",
       "sha256": "cfcf0bf4e3ffae208c865baa468e3ead059948bd5739726569a834ea2f0b9caf"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-open/kl.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-open/kl.pdf",
       "destination": "figures/individual/C-open/kl.pdf",
-      "sha256": "3d2c84929f8fdc0dccb22b71e38f20552e0549d9284c6a6ab995e7aa18ddfc58"
+      "sha256": "d973df758fde3b02a53f6617ecb888b587568a06de04e0b955f717f7a9783cfc"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-open/kl.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-open/kl.png",
       "destination": "figures/individual/C-open/kl.png",
       "sha256": "76dbe2411df6f060a774380a751795cb9c6abe5410c849d0db4bda614c168b0e"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-open/return.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-open/return.pdf",
       "destination": "figures/individual/C-open/return.pdf",
-      "sha256": "1ee71736260c444cc73b3e965f32427b985755aa7dbceecfca82e5296ccd6b69"
+      "sha256": "7f2e241731a2710b844bea9aeeaa0eda45b33dad68a1b338cd6eff1fc0b96adf"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-open/return.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-open/return.png",
       "destination": "figures/individual/C-open/return.png",
       "sha256": "4310917ea90c9a180b645b64c0026c027fbc148bba771ea7910dc5cd0d30fadf"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-open/training_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-open/training_per_seed.csv",
       "destination": "data/curves/C-open/training_per_seed.csv",
       "sha256": "f26f0a326d18871d9121500a128f3fab14cbdf4f0f8917572a04841e2b72926c"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-open/training_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-open/training_return_aggregate.csv",
       "destination": "data/curves/C-open/training_return_aggregate.csv",
       "sha256": "b617222937f8b5dd80d2b21cba11ebaf6f61fda92a6cda2c6a310fabf86a1d2a"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/C-open/updates_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/C-open/updates_per_seed.csv",
       "destination": "data/curves/C-open/updates_per_seed.csv",
       "sha256": "6903b15efee3865362f852ebf7d3c2713a12e06386cb6aad95c6750449a30f88"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-close/approx_kl_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-close/approx_kl_aggregate.csv",
       "destination": "data/curves/D-close/approx_kl_aggregate.csv",
       "sha256": "a08204124abff5ab4630e63e84924e2a70e7e47a8de9eb94be330e28fd0b81bb"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-close/clip.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-close/clip.pdf",
       "destination": "figures/individual/D-close/clip.pdf",
-      "sha256": "aaac653f7320653980b6ccd55d4429ea8077853f79fd3d0c1e5b15b450e7cddf"
+      "sha256": "cf638ab2f5ca944e1eb50dc0eb2448d7f4ad1b17b7918e1fbfe58fd0cace0dc1"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-close/clip.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-close/clip.png",
       "destination": "figures/individual/D-close/clip.png",
       "sha256": "cef71ed515deec1bf7b07428a35aef488a82dbf4c31939b170a5231258e5cb92"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-close/clip_fraction_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-close/clip_fraction_aggregate.csv",
       "destination": "data/curves/D-close/clip_fraction_aggregate.csv",
       "sha256": "25750f371dd7ee166513c9267efedf2ebe198b186592e7978fd42b552d20bede"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-close/data.json",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-close/data.json",
       "destination": "data/curves/D-close/data.json",
       "sha256": "3ede78150d84f0b5c3a61432f2bda02a6fa29126109d70387833f1c2d32460d2"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-close/evaluation_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-close/evaluation_per_seed.csv",
       "destination": "data/curves/D-close/evaluation_per_seed.csv",
       "sha256": "f74c0670566ce89d50b53e24229f231ffda4adb740730f65857e7baffa3feac0"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-close/evaluation_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-close/evaluation_return_aggregate.csv",
       "destination": "data/curves/D-close/evaluation_return_aggregate.csv",
       "sha256": "75f5d20899dbf7733c073248325cfbce716e0e7f8d699469f64365c2cdc325c0"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-close/kl.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-close/kl.pdf",
       "destination": "figures/individual/D-close/kl.pdf",
-      "sha256": "5cd2e5e9b0df9d36ee449008cbce8e31a1a9363ee41f8e9d2d7cbcaffa164673"
+      "sha256": "71b9f9d6db0b540ad4a9a4b04c8ea907ddb416997aa1d7a4c3ac6a7c2622ec42"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-close/kl.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-close/kl.png",
       "destination": "figures/individual/D-close/kl.png",
       "sha256": "d9fc3a64f1fdfc0883d2e74f65d37b6211878d6c3fba944a33b73cfdb9edfc09"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-close/return.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-close/return.pdf",
       "destination": "figures/individual/D-close/return.pdf",
-      "sha256": "8227f4a50ff8fa54c9fe4951ae5ab0b354f44dd3f853d32d4b6ab7e31bba88c2"
+      "sha256": "f95dbcdbf323491e70bcaf8e826ef07871dcaac6b3ba98048f765071f3d5663d"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-close/return.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-close/return.png",
       "destination": "figures/individual/D-close/return.png",
       "sha256": "3db813affa316ce617393e7db33b5021fb2415f4127f14c0ce1bff9121a66dea"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-close/training_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-close/training_per_seed.csv",
       "destination": "data/curves/D-close/training_per_seed.csv",
       "sha256": "5a1fb80239b46b1b0339d2867d2877fc3bcabdf44251d3ee048907ec75b4efb4"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-close/training_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-close/training_return_aggregate.csv",
       "destination": "data/curves/D-close/training_return_aggregate.csv",
       "sha256": "a5318de3d69f9e75a01d6f08bba8b0bfc2af0747bebcbc0a2457a8f80ad4f832"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-close/updates_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-close/updates_per_seed.csv",
       "destination": "data/curves/D-close/updates_per_seed.csv",
       "sha256": "f2a5dfe39c0552d21ffe4ea26d7616ea7af821f90850b79e27e0071738de71af"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-open/approx_kl_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-open/approx_kl_aggregate.csv",
       "destination": "data/curves/D-open/approx_kl_aggregate.csv",
       "sha256": "1e0287dd2780f180c40c7d7d0865cc93b570941496343fae99eae0cb7f4ab083"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-open/clip.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-open/clip.pdf",
       "destination": "figures/individual/D-open/clip.pdf",
-      "sha256": "d1557cc29006623df1737b1ae11879ce7074444fc2c8f47752d40cf461e25f39"
+      "sha256": "186465e995ef2c2bb56c15c0fde217e039271f1c588b0aad30a857e6f63dbc1f"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-open/clip.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-open/clip.png",
       "destination": "figures/individual/D-open/clip.png",
       "sha256": "ccfd229a5482221e2caad0aa37fbe5b0847c8fb19fea251c8ebc63a29e8888d2"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-open/clip_fraction_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-open/clip_fraction_aggregate.csv",
       "destination": "data/curves/D-open/clip_fraction_aggregate.csv",
       "sha256": "637c125acf11186a82be4f527d73b9f56067cc1240ce24f181104024a93d6abb"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-open/data.json",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-open/data.json",
       "destination": "data/curves/D-open/data.json",
       "sha256": "8f1f8066602408c4d9c75367e95590ca256be448f4ac3d64efde3748068572f8"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-open/evaluation_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-open/evaluation_per_seed.csv",
       "destination": "data/curves/D-open/evaluation_per_seed.csv",
       "sha256": "a17af77a51c632eca911c77e218df9874a0924eb97913302ec0569225fd48466"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-open/evaluation_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-open/evaluation_return_aggregate.csv",
       "destination": "data/curves/D-open/evaluation_return_aggregate.csv",
       "sha256": "b7fc5eedfb92c320930f7dd2fd35f907a9659eaf5e30cdf230fa5fd53cac8242"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-open/kl.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-open/kl.pdf",
       "destination": "figures/individual/D-open/kl.pdf",
-      "sha256": "6d2ea28bcbe7bd2d1394fd4e7e48c37567aa21e1ae2111a248789b46ac3e7784"
+      "sha256": "5e90988a483400892b46b2b44c7a8d1115b6eb333497a082ea1518edbe3d4bad"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-open/kl.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-open/kl.png",
       "destination": "figures/individual/D-open/kl.png",
       "sha256": "a0258ebd4720083c2691bbb0c43f78a5676a24046afe4d56495b6eceb0d259af"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-open/return.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-open/return.pdf",
       "destination": "figures/individual/D-open/return.pdf",
-      "sha256": "0caacf02b3d62c29e7bb05f6ae33d1d9b3c2a11cf19204627fa2bfe6e6be4f40"
+      "sha256": "742315756aeeeb5d0c78e5981c394446f6fde4b80ea5bbd088387e3ba6040685"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-open/return.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-open/return.png",
       "destination": "figures/individual/D-open/return.png",
       "sha256": "8e13eda15cd1dfdfbea03ddd9d8b67847ac488601fa41b9b331b41ba8cb2a46a"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-open/training_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-open/training_per_seed.csv",
       "destination": "data/curves/D-open/training_per_seed.csv",
       "sha256": "69776a8ad66b300826f0ce341cc4422a513a711f624035322dc1db8368e7093a"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-open/training_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-open/training_return_aggregate.csv",
       "destination": "data/curves/D-open/training_return_aggregate.csv",
       "sha256": "0f2bf0da94be8fd959a758e84ac37b46bb8b04feb5b9a96b92ba1c40d236dbdf"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/D-open/updates_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/D-open/updates_per_seed.csv",
       "destination": "data/curves/D-open/updates_per_seed.csv",
       "sha256": "6f359e37278b3bf323e762d0c3f7309773424c78f8ef99a163dbac298bf9666e"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-close/approx_kl_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/E-close/approx_kl_aggregate.csv",
+      "destination": "data/curves/E-close/approx_kl_aggregate.csv",
+      "sha256": "daf0df7af33b4665cba642fe3b527e0791574175ec45ed97871a14a90ee3924c"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-close/clip.pdf",
+      "destination": "figures/individual/E-close/clip.pdf",
+      "sha256": "a5f42a103b915b065c5bc3d86b3d0c78bd1f6e76c89e548d53dacb68d6930df5"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-close/clip.png",
+      "destination": "figures/individual/E-close/clip.png",
+      "sha256": "08265f8d3cad5805114530c2d98f95d1c5ffb80807fff92059c4ea10648121a1"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-close/clip_fraction_aggregate.csv",
+      "destination": "data/curves/E-close/clip_fraction_aggregate.csv",
+      "sha256": "ba41596126a4b084deeb52816582f88d6a79250119b942f0d1c22575e5f9315d"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-close/data.json",
+      "destination": "data/curves/E-close/data.json",
+      "sha256": "7b45560f3ced6de7295f260a28073bdedfd330eaa8f87f5bee8f4a4d9e7b794c"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-close/evaluation_per_seed.csv",
+      "destination": "data/curves/E-close/evaluation_per_seed.csv",
+      "sha256": "1954d9b03d1d5c5745676f1f8231afa1a85b7bacceb2c1b8c8d5e81c42c81260"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-close/evaluation_return_aggregate.csv",
+      "destination": "data/curves/E-close/evaluation_return_aggregate.csv",
+      "sha256": "15ae867c9384ee76d012c30777a49f17707bdf6c815b4994560b60286cd8ee50"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-close/kl.pdf",
+      "destination": "figures/individual/E-close/kl.pdf",
+      "sha256": "0b0a50b1cb1b9367afcd5f9e5f4e6f0395fd309c21fb27336dfec7fcdcd39381"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-close/kl.png",
+      "destination": "figures/individual/E-close/kl.png",
+      "sha256": "1fad94f8fcd56ff0ec05bd82690bad85dd718db3680237fb6acf2f1a52dbf2d4"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-close/return.pdf",
+      "destination": "figures/individual/E-close/return.pdf",
+      "sha256": "66f0c388ce9635fc1aaca56d43913ba4557264a7caadc5805810126867bdbc24"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-close/return.png",
+      "destination": "figures/individual/E-close/return.png",
+      "sha256": "4cf17533102eede6f4ef7f6eb87a30190d94e390fdf1343747ef17b181b1bb3e"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-close/training_per_seed.csv",
+      "destination": "data/curves/E-close/training_per_seed.csv",
+      "sha256": "ab04b0d0deab989b358324844fb44cf1a1e4ce40ca5ef0aac852d06df2927d7a"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-close/training_return_aggregate.csv",
+      "destination": "data/curves/E-close/training_return_aggregate.csv",
+      "sha256": "910dee88610a5f5e669fbf16b9341319786806488620a4894128d2366a82614c"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-close/updates_per_seed.csv",
+      "destination": "data/curves/E-close/updates_per_seed.csv",
+      "sha256": "eebaeecfa568bf42db3f82daeac9866217a2e155d2c724a6af2ed552dc58f752"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-open/approx_kl_aggregate.csv",
+      "destination": "data/curves/E-open/approx_kl_aggregate.csv",
+      "sha256": "8e14de094809e0e0bd4f643e99e479c936773ee23fbdbd6edbae10b23f88275a"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-open/clip.pdf",
+      "destination": "figures/individual/E-open/clip.pdf",
+      "sha256": "085c5bc65a7e6585ee767057f67f8666f22b798bc046a8aad69e3f191f52a624"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-open/clip.png",
+      "destination": "figures/individual/E-open/clip.png",
+      "sha256": "4717bdaa7065a36b4e11283ac2142759e00d74f2bbc0c39952201cb607ceb27e"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-open/clip_fraction_aggregate.csv",
+      "destination": "data/curves/E-open/clip_fraction_aggregate.csv",
+      "sha256": "d069d8fedb9c5c25dfefeec28462d2fcf81e1a39cf31e0f8194b4344a76b8f01"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-open/data.json",
+      "destination": "data/curves/E-open/data.json",
+      "sha256": "698c5b019e05cabb25860eeaf3913c00bcb8bf71ffc2032f98967f74cb8fcc37"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-open/evaluation_per_seed.csv",
+      "destination": "data/curves/E-open/evaluation_per_seed.csv",
+      "sha256": "bc08f1351f7e572358b57e8c8adf506b4c650f683509926c0500ba22a274f702"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-open/evaluation_return_aggregate.csv",
+      "destination": "data/curves/E-open/evaluation_return_aggregate.csv",
+      "sha256": "2515c68f8046aae178ec08fae079392680d557656dcaaddc9b3890f935d60038"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-open/kl.pdf",
+      "destination": "figures/individual/E-open/kl.pdf",
+      "sha256": "20be957e46c032b55cb541c6143c79ae50640a373572bd479da5fc25c4c8e8e7"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-open/kl.png",
+      "destination": "figures/individual/E-open/kl.png",
+      "sha256": "48cc571dcb92215eca097e2b67f3ffa4bb360e2157b91014a9c1083f0f885021"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-open/return.pdf",
+      "destination": "figures/individual/E-open/return.pdf",
+      "sha256": "6be98bab22565687efc2309dabc0df905a250bc3c617b9f6b790daf3ab6df47b"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-open/return.png",
+      "destination": "figures/individual/E-open/return.png",
+      "sha256": "c5ffcec0f0b0ed150a12d55d7cfb0b28613b3a2b953c657d27c91bdb5c9b5d83"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-open/training_per_seed.csv",
+      "destination": "data/curves/E-open/training_per_seed.csv",
+      "sha256": "454d7fe69f5cdfd1b363958c72078844f5277aa556b0e604cd81765e2602ddcd"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-open/training_return_aggregate.csv",
+      "destination": "data/curves/E-open/training_return_aggregate.csv",
+      "sha256": "3aeefbece9e29410c1c15e3c4263494454cd6bc140c0741f88a83ddcadd121c0"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/E-open/updates_per_seed.csv",
+      "destination": "data/curves/E-open/updates_per_seed.csv",
+      "sha256": "8f76dd0b56645eaf64cdd2403b7d63118fc098043366346854608d141cc9875a"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-close/approx_kl_aggregate.csv",
+      "destination": "data/curves/F-close/approx_kl_aggregate.csv",
+      "sha256": "ea85ef49f27ac049b8f4c35f2480b036f39eb0dd334fdb21a94d123ab6bde108"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-close/clip.pdf",
+      "destination": "figures/individual/F-close/clip.pdf",
+      "sha256": "875e3cd012edbc3baa74a43cea340f02a1efdb59b7de29c64fa820e053a68ae6"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-close/clip.png",
+      "destination": "figures/individual/F-close/clip.png",
+      "sha256": "a8a5f0047309241d75bf8d3af82068a9fc1db0729b4b012bb86f36ca50bc4d7b"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-close/clip_fraction_aggregate.csv",
+      "destination": "data/curves/F-close/clip_fraction_aggregate.csv",
+      "sha256": "a76ccec20cbe37a3c22fc97c69d68762b9ff04d5d129f376726bd38750c2eea6"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-close/data.json",
+      "destination": "data/curves/F-close/data.json",
+      "sha256": "7d7ce80659d83587d941ec1fe2f8ecd9f390ace5f1f3b7e207b967731526df1f"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-close/evaluation_per_seed.csv",
+      "destination": "data/curves/F-close/evaluation_per_seed.csv",
+      "sha256": "290140b9acfc6d62b97e2d6d36c295982536d6e4e69d77635cf3050f7cbe7ac1"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-close/evaluation_return_aggregate.csv",
+      "destination": "data/curves/F-close/evaluation_return_aggregate.csv",
+      "sha256": "f98ac70e56721b4e2ef7dfbc5885328a6890257388b69b148e167022016c7dff"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-close/kl.pdf",
+      "destination": "figures/individual/F-close/kl.pdf",
+      "sha256": "d42c9cf2ece2ff80a462f443d5de4fbfff3590b958282f526e183b9b1a2012cd"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-close/kl.png",
+      "destination": "figures/individual/F-close/kl.png",
+      "sha256": "e0f00239d6bd07b75e6ffcd313866f581e074e7bb66fba3db2e1dd7143914136"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-close/return.pdf",
+      "destination": "figures/individual/F-close/return.pdf",
+      "sha256": "4360cab987dc8e3946ededf9c8e0229151890dae238206e293b6b6a4cd424497"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-close/return.png",
+      "destination": "figures/individual/F-close/return.png",
+      "sha256": "539422a620902aa279a2bad0771c9ab948b04105c8a0ed944ef6b791423a9153"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-close/training_per_seed.csv",
+      "destination": "data/curves/F-close/training_per_seed.csv",
+      "sha256": "49f98f6ef62cf58464af55c70b12149c5a65d9110a5626629bd9d0797dba5da7"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-close/training_return_aggregate.csv",
+      "destination": "data/curves/F-close/training_return_aggregate.csv",
+      "sha256": "5e895651c76f966ec3f580dc122b504f83279a45c1302842474d5f025d418fe3"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-close/updates_per_seed.csv",
+      "destination": "data/curves/F-close/updates_per_seed.csv",
+      "sha256": "4ee8f60b0b3c50d526cf13e34749f89ddf9601f53d14db3d3f6cb49fbfc68344"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-open/approx_kl_aggregate.csv",
+      "destination": "data/curves/F-open/approx_kl_aggregate.csv",
+      "sha256": "5bdda7c83c67ef325a38e4983f15cd8cb3fb965cb49d96d49cd4360a2a403a77"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-open/clip.pdf",
+      "destination": "figures/individual/F-open/clip.pdf",
+      "sha256": "cdba025ac3b6e69d2d2cb611c500bbf69205d78f392991de46574ad3670d426a"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-open/clip.png",
+      "destination": "figures/individual/F-open/clip.png",
+      "sha256": "e6b517e408465f9864369deccb6a931dbfbcb4217e5146aeadd91aecddc87898"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-open/clip_fraction_aggregate.csv",
+      "destination": "data/curves/F-open/clip_fraction_aggregate.csv",
+      "sha256": "840b8d8ed2806771133f7651b743aef0820bb8b3384f43c1f1a9755a990cfd74"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-open/data.json",
+      "destination": "data/curves/F-open/data.json",
+      "sha256": "38e1b84013439ab8357c6f0b24082b0888f44b50214ee9f34a77830f692dfba0"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-open/evaluation_per_seed.csv",
+      "destination": "data/curves/F-open/evaluation_per_seed.csv",
+      "sha256": "5c27700dcb5a8e23d12826fd018487afddb7eaae00eaab9dcb79e93addbbb8e5"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-open/evaluation_return_aggregate.csv",
+      "destination": "data/curves/F-open/evaluation_return_aggregate.csv",
+      "sha256": "2aef02c8979a8e82c0806af4b47ec5a88f000e31695385a6349303656102535e"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-open/kl.pdf",
+      "destination": "figures/individual/F-open/kl.pdf",
+      "sha256": "8b92dbbfee8fb879d6f4ed9eb48ed513760dac70e6e5cd88f6708fa7ad36fed1"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-open/kl.png",
+      "destination": "figures/individual/F-open/kl.png",
+      "sha256": "fd13869eb11391ee0d508b90f6cf2f2a4e2d6a3abaea33231a085767c4d57d5d"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-open/return.pdf",
+      "destination": "figures/individual/F-open/return.pdf",
+      "sha256": "25a7db6a1e1685afde83055bca45ec560adb17192801fe04396f83d29eb61639"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-open/return.png",
+      "destination": "figures/individual/F-open/return.png",
+      "sha256": "d6fc82deb2d08e17403324e3d88dbdd49af61873ffcb1e3e608b406aaffca163"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-open/training_per_seed.csv",
+      "destination": "data/curves/F-open/training_per_seed.csv",
+      "sha256": "b70e8bce7695c32dc33c48293ff7a4d6d52f93887a8bd319601a1379a0ac1d2d"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-open/training_return_aggregate.csv",
+      "destination": "data/curves/F-open/training_return_aggregate.csv",
+      "sha256": "565f828dd7a13423ae28725e1c2f7ff2ee17783b220317684f750b3ffd7e6ece"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/F-open/updates_per_seed.csv",
+      "destination": "data/curves/F-open/updates_per_seed.csv",
+      "sha256": "fb302c877158deaf7fad1f9f75500a06f4b1c8d533b65f69ed4c2c527bbc2a3f"
+    },
+    {
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-close/approx_kl_aggregate.csv",
       "destination": "data/curves/Z-close/approx_kl_aggregate.csv",
       "sha256": "36813d8cc1dffb5c8a3ec611e9d6089319983286c88d7fffc7b1d0ea807c57d9"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-close/clip.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-close/clip.pdf",
       "destination": "figures/individual/Z-close/clip.pdf",
-      "sha256": "914f6848baf0c15a2e47966ee95139de0e193a504005d60a4e498f47395ae2e7"
+      "sha256": "99d5f6be0f89abcb41bff25d35fdca1adee864a12c08598ab2ae0cfe69d3af26"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-close/clip.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-close/clip.png",
       "destination": "figures/individual/Z-close/clip.png",
       "sha256": "602ee057974c2c76d55c1d18f70ac533d646b1d9b58bfed28300ac65c7350320"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-close/clip_fraction_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-close/clip_fraction_aggregate.csv",
       "destination": "data/curves/Z-close/clip_fraction_aggregate.csv",
       "sha256": "266150282d0f8078c4e9a1b192cdfe33677933a40e82ce6894c9d374fd520156"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-close/data.json",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-close/data.json",
       "destination": "data/curves/Z-close/data.json",
       "sha256": "65fd919bfca9bfe5c1b96de2e750184d523f0dc698f0688a691c972dcf5ccdf3"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-close/evaluation_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-close/evaluation_per_seed.csv",
       "destination": "data/curves/Z-close/evaluation_per_seed.csv",
       "sha256": "a2c87d412ddecfd7976a99ea99a85a8cdf4d956993bb58a1ae531f78c06d52f8"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-close/evaluation_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-close/evaluation_return_aggregate.csv",
       "destination": "data/curves/Z-close/evaluation_return_aggregate.csv",
       "sha256": "6ddc6295c297d3d25028bc94f06b3abc9fcbedf96f09473a9a26be6e048e184e"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-close/kl.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-close/kl.pdf",
       "destination": "figures/individual/Z-close/kl.pdf",
-      "sha256": "0be8f966838099e4e9d853337c6c67fe5a742dc94b2d06a00407594b39d91f73"
+      "sha256": "36cdeb14b91db98d68473e9931be04c80cf34cedd461d107dc2a88e3d45d7cae"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-close/kl.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-close/kl.png",
       "destination": "figures/individual/Z-close/kl.png",
       "sha256": "1c34f311868763daadc691b908c20a8c609cc4ebcff2091386c0ab960f7f96fe"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-close/return.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-close/return.pdf",
       "destination": "figures/individual/Z-close/return.pdf",
-      "sha256": "a10d05da678532195b7b0cc0bbdcbaa35df59d0f32ba867c7014bb3f9141aa3b"
+      "sha256": "00f7eb1498c4d245e2396708d150245ac47d925fd9321df76fa0f09e83e3b91b"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-close/return.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-close/return.png",
       "destination": "figures/individual/Z-close/return.png",
       "sha256": "ab8d125e611d901b9c82669d1a5d7e600becf42d31c5d1a0323e7c5aabbfbc5d"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-close/training_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-close/training_per_seed.csv",
       "destination": "data/curves/Z-close/training_per_seed.csv",
       "sha256": "252d0705cd1ec91485bede5e27cae9ffedf10b8aa11854a2e15ea1ff42dcedfe"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-close/training_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-close/training_return_aggregate.csv",
       "destination": "data/curves/Z-close/training_return_aggregate.csv",
       "sha256": "99a67839eb9f843414bafba16a4319055cb9666abdef8adfadd8dbe76517a579"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-close/updates_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-close/updates_per_seed.csv",
       "destination": "data/curves/Z-close/updates_per_seed.csv",
       "sha256": "5959ed86994453ddd8fc5070164a819059e31769287c445e07b4e3217c4f5ada"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-open/approx_kl_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-open/approx_kl_aggregate.csv",
       "destination": "data/curves/Z-open/approx_kl_aggregate.csv",
       "sha256": "c8b13cd5c5a0a2155eca14cd50f5c1f81955e9289c58119175eeb44e194eb7a3"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-open/clip.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-open/clip.pdf",
       "destination": "figures/individual/Z-open/clip.pdf",
-      "sha256": "503cf8ee0121c4ee525450b5b04398cdf832cb28c17e3a281d36f73cb7144773"
+      "sha256": "444c67c2bf19108cbc54b114898e51d5c334b2387398dd14b873aa8fc40511ff"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-open/clip.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-open/clip.png",
       "destination": "figures/individual/Z-open/clip.png",
       "sha256": "96ae9b57356209454279c4dd1d3202c98dbab1dcee6c5e854be90563f399683a"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-open/clip_fraction_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-open/clip_fraction_aggregate.csv",
       "destination": "data/curves/Z-open/clip_fraction_aggregate.csv",
       "sha256": "3169753b5945822b7ca28dce167cdac5aea5215ccdfad33690f350e79e6c319f"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-open/data.json",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-open/data.json",
       "destination": "data/curves/Z-open/data.json",
       "sha256": "857b15870718c2c0686ae67cc89f31ffa9e7e8ba521f6be0e8a59046a206028a"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-open/evaluation_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-open/evaluation_per_seed.csv",
       "destination": "data/curves/Z-open/evaluation_per_seed.csv",
       "sha256": "c2594a0144e73fadf13cba4657dc50cc940ffb5eeb12443874fd5bd3c1985f95"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-open/evaluation_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-open/evaluation_return_aggregate.csv",
       "destination": "data/curves/Z-open/evaluation_return_aggregate.csv",
       "sha256": "63957a517fc822b731c8068da3a4441358240aefbd42d7bb6b90a66641f42227"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-open/kl.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-open/kl.pdf",
       "destination": "figures/individual/Z-open/kl.pdf",
-      "sha256": "dca7fc12de50d20955fd6c18d916a38f0d8b44d6f21a0d45c9fda5b622fedcaa"
+      "sha256": "afac3900d2419238f6475adc39cb7844f9161776f45305ad3e45f40ae23f7d40"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-open/kl.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-open/kl.png",
       "destination": "figures/individual/Z-open/kl.png",
       "sha256": "9d9591bc33b60897a2f6280431eb192dbdf27dedfa42cb82b931f0a18dbadd99"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-open/return.pdf",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-open/return.pdf",
       "destination": "figures/individual/Z-open/return.pdf",
-      "sha256": "1690ac484298f3cdc73656cc5770b0ff0f4bfdc5ea9cc5ef3b22634d37bf4a9f"
+      "sha256": "bf0453720acdccd0367b36d901af56b31b2ce4729cf5b6b63d125b75a2b95a5e"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-open/return.png",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-open/return.png",
       "destination": "figures/individual/Z-open/return.png",
       "sha256": "816fd65183ebb039e9dbcd2c0400bf5b4efc613288c80bc9b32840824bcf68af"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-open/training_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-open/training_per_seed.csv",
       "destination": "data/curves/Z-open/training_per_seed.csv",
       "sha256": "1824178564c61a78c6ea9f77c39c82b486a76065dea96ebbbaba5d6624a82c38"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-open/training_return_aggregate.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-open/training_return_aggregate.csv",
       "destination": "data/curves/Z-open/training_return_aggregate.csv",
       "sha256": "497202264bf2a6db7a6498e182793980316252f32b3c3a610bb1fc57a4faa652"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/Z-open/updates_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/figures/Z-open/updates_per_seed.csv",
       "destination": "data/curves/Z-open/updates_per_seed.csv",
       "sha256": "07d4b2904e10a875e0130dd8385bb6afac18d013ced42c370dcbe917f702a797"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/figures/manifest.json",
+      "source_path": "doc/final_report/evidence/expanded/figures/manifest.json",
       "destination": "data/curves/manifest.json",
-      "sha256": "054cf25b475ba27da2426cf1e71e2bc08b740a2cf78cefbdbd81630662f3c77a"
+      "sha256": "2271c1377e0fa8b145d8b806d6c817c92ec94b44903ba193ebe017ce825d8c00"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/final_groups.csv",
+      "source_path": "doc/final_report/evidence/expanded/final_groups.csv",
       "destination": "data/final_groups.csv",
-      "sha256": "af298747316d0f9f635d48d0341f98cdbb4ff9a4ed3ba5a3d7cb6b979dcd9d60"
+      "sha256": "6a97997319fa942c4270447c8a3b773bb26fd92507eb50dde33897d034ab1c46"
     },
     {
-      "source_path": "doc/final_report/evidence/combined/final_per_seed.csv",
+      "source_path": "doc/final_report/evidence/expanded/final_per_seed.csv",
       "destination": "data/final_per_seed.csv",
-      "sha256": "5570796a4cf622b4cfad156241172c37255276fdbc36a8447312df0eeb0ceb1c"
+      "sha256": "8d6a1b90c6651ac908e514affdfc14e63fed1e363ec406ea7f4e9f93a7102f26"
     }
   ]
 }

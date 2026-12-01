@@ -20,12 +20,12 @@
 \medskip
 \begin{itemize}
 \item One PPO implementation; two LIBERO drawer tasks, trained separately.
-\item A: $\epsilon=0.1$; B: $0.2$; C: $0.3$; later extremes Z: $0.01$, D: $1.0$.
+\item A: $\epsilon=0.1$; B: $0.2$; C: $0.3$; Z: $0.01$; F: $0.05$; E: $0.5$; D: $1.0$.
 \item Fixed architecture, reward, and budget within each task.
 \item Five training seeds per condition; retain every failure.
 \end{itemize}
 \medskip\normalsize
-\textcolor{accent}{Finding: extreme clips hurt performance; opening favors 0.1 in this study.}
+\textcolor{accent}{Finding: closing favors 0.5, opening favors 0.05 by observed means.}
 \end{frame}
 \begin{frame}{Task and policy observation}
 \begin{columns}
@@ -76,19 +76,19 @@
 \end{frame}
 \begin{frame}{Evaluation and the correct statistical unit}
 \begin{itemize}
-\item $2$ tasks $\times5$ clips $\times5$ seeds = 50 independent training runs.
+\item $2$ tasks $\times7$ clips $\times5$ seeds = 70 independent training runs.
 \item Closing: 249,856 steps; opening: 786,432 steps. Equal within each task.
 \item Train only on initial IDs 0--29; evaluate each checkpoint on all 50 IDs.
 \item IDs 30--49 are held out. Evaluation freezes policy and state normalization.
-\item Four predetermined checkpoints per run: 200 evaluations, 10,000 trials.
+\item Four predetermined checkpoints per run: 280 evaluations, 14,000 trials.
 \item Mean $\pm$ sample SD is across \textbf{five trained policies}, not 250 trials.
 \end{itemize}
 \medskip\textcolor{accent}{No best-checkpoint selection, seed replacement, or test-based budget extension.}
 \end{frame}
 \begin{frame}{Final success: a task-dependent pattern}
-\centering\includegraphics[width=.91\linewidth]{final_success.pdf}
+\centering\includegraphics[width=.91\linewidth]{final_success.pdf}\par\medskip
 \small
-Z/A/B/C/D closing: 66.4/94.0/95.6/94.0/75.2\%. Opening: 3.2/91.6/70.8/70.8/0.4\%.\\
+Best observed means: E=0.5 closes at97.6\%; F=0.05 opens at99.6\%.\\
 Points: five seeds. Diamonds: mean $\pm$ sample SD; not confidence intervals.
 \end{frame}
 \begin{frame}{Learning curves and sanity checks}
@@ -104,7 +104,7 @@ Final opening approximate KL: 0.069/0.169/0.277.\\[5pt]
 Final clipping fraction: 66.0/60.4/55.9\%.\\[8pt]
 Intervals differ between groups. Neither metric alone defines policy quality.
 \end{columns}
-\medskip\small All 30 reward/KL/clip panels are in the paper and accompanying data.
+\medskip\small All 42 reward/KL/clip panels are in the paper and accompanying data.
 \end{frame}
 \begin{frame}{A failure can still receive positive reward}
 \begin{columns}
@@ -123,7 +123,7 @@ Same final opening checkpoint, seed2201, held-out initial state30. C reaches abo
 \item Parallelism changed during execution; compare environment steps, not wall-time rankings.
 \end{itemize}
 \medskip\large
-\textcolor{ink}{Extremes nearly fail opening: 3.2\% at 0.01; 0.4\% at 1.0. Smaller is not always better.}
+\textcolor{ink}{Neither intermediate value dominates: F closes at89.2\%; E opens at71.6\%.}
 \end{frame}
 \begin{frame}{Evidence and sources}
 \small
@@ -136,7 +136,7 @@ Same final opening checkpoint, seed2201, held-out initial state30. C reaches abo
 \item Stable-Baselines3: Raffin et al., JMLR (2021); version 2.4.1.
 \end{itemize}
 \medskip
-Experiment commit: \texttt{f89bfb4}; 50 run audits, 10,000 recorded trials.\\
+Experiment commit: \texttt{275722b}; 70 run audits, 14,000 recorded trials.\\
 Core PPO reused from SB3; Codex assisted implementation, execution, verification, and writing. Numerical results are derived from saved experiment artifacts.
 \end{frame}
 \end{document}

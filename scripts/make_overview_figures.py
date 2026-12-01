@@ -80,29 +80,27 @@ def teaser():
     text(ax, 6.08, 3.01, 'Frozen ResNet-18 + robot state', size=14, weight='bold')
     text(ax, 6.08, 2.68, 'Actor–critic MLPs  ·  pure PPO', size=13)
     text(ax, 6.08, 2.10, 'Only the clipping range changes*', size=13, color=MUTED)
-    for i,(group,eps,col) in enumerate([('Z','0.01','#735797'),('A','0.1',BLUE),('B','0.2',ORANGE),('C','0.3',TEAL),('D','1.0','#994C4C')]):
-        x=4.28+i*.73
-        box(ax,x,1.14,.66,.72,fill=col,edge=col)
-        text(ax,x+.33,1.50,f'{group}\n{eps}',size=10.5,color='white',weight='bold')
-    text(ax, 6.08, .78, '2 tasks × 5 clips × 5 seeds = 50 runs', size=13, weight='bold')
-    text(ax, 4.28, .28, '*Model, reward and budget fixed within each task.', size=10.5, color=MUTED, ha='left')
-    # A compact outcome plot shows measured means; uncertainty is in the result figures.
-    chart = fig.add_axes([8.95/12.6, .89/4.5, 3.15/12.6, 2.24/4.5])
-    rows = list(csv.DictReader((ROOT / 'data/final_groups.csv').open()))
-    for task, color, marker, offset in [('close',BLUE,'o',8),('open',ORANGE,'s',-11)]:
-        values=[100*float(next(r for r in rows if r['condition']==f'{g}-{task}')['success_rate_mean']) for g in 'ZABCD']
-        chart.plot(range(5), values, color=color, marker=marker, markersize=7, lw=2)
-        for x,y in enumerate(values):
-            chart.annotate(f'{y:.1f}',(x,y),xytext=(0,offset),textcoords='offset points',ha='center',va='bottom' if offset>0 else 'top',fontsize=9,color=color,weight='bold')
-    chart.set(xlim=(-.35,4.35),ylim=(-12,115),xticks=range(5),xticklabels=['Z\n0.01','A\n0.1','B\n0.2','C\n0.3','D\n1.0'],yticks=[0,50,100])
-    chart.set_ylabel('Success (%)',fontsize=12,color=MUTED,labelpad=2)
-    chart.tick_params(axis='both',labelsize=9,length=0,pad=5,colors=MUTED)
-    chart.spines[['top','right','left']].set_visible(False);chart.spines['bottom'].set_color(LINE)
-    chart.grid(axis='y',color=LINE,alpha=.6,lw=.7);chart.set_axisbelow(True)
-    text(ax, 8.49, 3.30, '● Close', size=12, color=BLUE, ha='left')
-    text(ax, 10.23, 3.30, '■ Open', size=12, color=ORANGE, ha='left')
-    text(ax, 10.40, .45, 'Means over 5 seeds; 50 trials per seed.', size=11, color=MUTED)
-    text(ax, 10.40, .16, 'Full seed variation reported in the paper.', size=10.5, color=MUTED)
+    entries=[('Z','0.01','#735797'),('F','0.05','#528DA8'),('A','0.1',BLUE),('B','0.2',ORANGE),('C','0.3',TEAL),('E','0.5','#B58B38'),('D','1.0','#994C4C')]
+    for i,(group,eps,col) in enumerate(entries):
+        x=4.28+(i%4)*.92;y=1.35-(i//4)*.52
+        box(ax,x,y,.82,.43,fill=col,edge=col)
+        text(ax,x+.41,y+.215,f'{group} {eps}',size=11,color='white',weight='bold')
+    text(ax,6.08,.56,'2 tasks × 7 clips × 5 seeds = 70 runs',size=12,weight='bold')
+    text(ax,4.28,.20,'*Model, reward and budget fixed within each task.',size=10,color=MUTED,ha='left')
+    rows=list(csv.DictReader((ROOT/'data/final_groups.csv').open()))
+    text(ax,8.47,3.28,'clip',size=11,color=MUTED,ha='left')
+    text(ax,10.05,3.28,'Close (%)',size=12,color=BLUE)
+    text(ax,11.65,3.28,'Open (%)',size=12,color=ORANGE)
+    for i,(g,eps,_) in enumerate(entries):
+        y=2.96-i*.32
+        text(ax,8.47,y,f'{g}  {eps}',size=11,ha='left')
+        for task,x,col in [('close',9.38,BLUE),('open',10.98,ORANGE)]:
+            value=100*float(next(row for row in rows if row['condition']==f'{g}-{task}')['success_rate_mean'])
+            ax.add_patch(Rectangle((x,y-.07),.78,.14,facecolor=GRAY,edgecolor='none'))
+            ax.add_patch(Rectangle((x,y-.07),.78*value/100,.14,facecolor=col,edgecolor='none'))
+            text(ax,x+1.22,y,f'{value:.1f}',size=11,color=col,ha='right',weight='bold')
+    text(ax,10.40,.55,'Means over 5 seeds; 50 trials per seed.',size=11,color=MUTED)
+    text(ax,10.40,.22,'Full seed variation reported in the paper.',size=10.5,color=MUTED)
     save(fig, 'teaser')
 
 

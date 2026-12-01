@@ -19,18 +19,20 @@ def main():
     imported = []
     for path in paths:
         destination = None
-        prefix = 'doc/final_report/evidence/combined/figures/'
+        prefix = 'doc/final_report/evidence/expanded/figures/'
         if path.startswith(prefix):
             tail = path[len(prefix):]
             if path.endswith(('.pdf', '.png')):
                 destination = 'figures/individual/' + tail
             else:
                 destination = 'data/curves/' + tail
-        elif path in ['doc/final_report/evidence/combined/final_groups.csv', 'doc/final_report/evidence/combined/final_per_seed.csv',
-                      'doc/final_report/evidence/combined/campaign_audit.json', 'doc/final_report/evidence/combined/demo_selection.csv']:
+        elif path in ['doc/final_report/evidence/expanded/final_groups.csv', 'doc/final_report/evidence/expanded/final_per_seed.csv',
+                      'doc/final_report/evidence/expanded/campaign_audit.json', 'doc/final_report/evidence/expanded/demo_selection.csv']:
             destination = 'data/' + Path(path).name
-        elif path.startswith('doc/final_report/evidence/combined/audits/'):
+        elif path.startswith('doc/final_report/evidence/expanded/audits/'):
             destination = 'data/audits/' + Path(path).name
+        elif path.startswith('configs/formal_midclip/'):
+            destination = 'data/protocol_midclip/' + Path(path).name
         elif path.startswith('configs/formal_extreme/'):
             destination = 'data/protocol_extreme/' + Path(path).name
         elif path.startswith('configs/formal/'):
@@ -46,8 +48,8 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
         imported.append(dict(source_path=path, destination=destination, sha256=hashlib.sha256(content).hexdigest()))
-    assert len(list((ROOT / 'data/audits').glob('*.json'))) == 50
-    assert len(list((ROOT / 'figures/individual').rglob('*.pdf'))) == 30
+    assert len(list((ROOT / 'data/audits').glob('*.json'))) == 70
+    assert len(list((ROOT / 'figures/individual').rglob('*.pdf'))) == 42
     manifest = dict(repository=source['repository'], commit=commit, files=imported)
     (ROOT / 'evidence/import_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     source['artifacts_imported'] = True

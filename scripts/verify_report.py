@@ -35,12 +35,12 @@ def main():
     for item in imported['files']:
         assert sha(item['destination']) == item['sha256'], item['destination']
     campaign = read_json('data/campaign_audit.json')
-    assert campaign['passed'] and campaign['runs'] == 50
-    assert campaign['checkpoint_evaluations'] == 200 and campaign['evaluation_episodes'] == 10000
-    assert campaign['training_steps'] == 25907200 and campaign['videos_verified'] == 10000
+    assert campaign['passed'] and campaign['runs'] == 70
+    assert campaign['checkpoint_evaluations'] == 280 and campaign['evaluation_episodes'] == 14000
+    assert campaign['training_steps'] == 36270080 and campaign['videos_verified'] == 14000
     seeds = list(csv.DictReader((ROOT / 'data/final_per_seed.csv').open()))
     groups = list(csv.DictReader((ROOT / 'data/final_groups.csv').open()))
-    assert len(seeds) == 50 and len(groups) == 10
+    assert len(seeds) == 70 and len(groups) == 14
     for row in seeds:
         audit = read_json('data/audits/' + row['id'].lower().replace('-', '_') + '.json')
         assert audit['passed'] and audit['evaluation_episodes'] == 200 and audit['checkpoint_count'] == 4
@@ -90,7 +90,7 @@ def main():
     assert refs <= labels, refs - labels
     citations = {v for match in re.findall(r'\\cite\{([^}]+)\}', tex) for v in match.split(',')}
     assert citations <= set(re.findall(r'\\bibitem\{([^}]+)\}', tex))
-    assert len(list((ROOT / 'figures/individual').rglob('*.pdf'))) == 30
+    assert len(list((ROOT / 'figures/individual').rglob('*.pdf'))) == 42
     illustrations = read_json('evidence/overview_figures.json')
     for path, expected_hash in illustrations['outputs_sha256'].items():
         assert sha(path) == expected_hash, path
@@ -122,9 +122,9 @@ def main():
             text = log.read_text()
             assert not re.search(r'Overfull|Float too large|undefined|LaTeX Error', text), name
     result = dict(passed=True, experiment_commit=source['commit'], imported_files_verified=len(imported['files']),
-                  training_runs=50, checkpoint_evaluations=200, evaluation_episodes=10000,
-                  group_summaries_recomputed=10, aggregate_curve_points_recomputed=checked_points,
-                  heldout_test_verified_as_subset=True, original_individual_panels=30,
+                  training_runs=70, checkpoint_evaluations=280, evaluation_episodes=14000,
+                  group_summaries_recomputed=14, aggregate_curve_points_recomputed=checked_points,
+                  heldout_test_verified_as_subset=True, original_individual_panels=42,
                   real_video_frames_verified=4, overview_figures_verified=2, pdfs=pdf_results,
                   scope='Integrity, arithmetic, source references, and readable PDF checks; visual review recorded separately; no statistical significance or actual presentation completion asserted.')
     (ROOT / 'evidence/verification.json').write_text(json.dumps(result, indent=2) + '\n')
