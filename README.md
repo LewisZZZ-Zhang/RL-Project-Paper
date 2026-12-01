@@ -8,7 +8,7 @@
 - [课程要求逐项核对](REQUIREMENTS_CHECK.md)
 - [来源与验证记录](evidence/verification.json)
 
-正式结果：两任务分别训练，Z/F/A/B/C/E/D 的 clip 为 0.01/0.05/0.1/0.2/0.3/0.5/1.0，各 5 个 seed，共 70 次训练。每次训练在 4 个固定 checkpoint 各评测 50 个官方初态。关抽屉为66.4%、89.2%、94.0%、95.6%、94.0%、97.6%、75.2%；开抽屉为3.2%、99.6%、91.6%、70.8%、70.8%、71.6%、0.4%。Z/D按教师建议在ABC之后追加；E/F按用户要求在五组之后追加。论文同时给出 sample SD、全部 seed、失败分析、训练/测试回报与 PPO sanity checks，不声称统计显著性或通用最优值。
+正式结果：两任务分别训练，Z/G/F/A/B/C/E/D 的 clip 为 0.01/0.025/0.05/0.1/0.2/0.3/0.5/1.0，各 5 个 seed，共 80 次训练。每次训练在 4 个固定 checkpoint 各评测 50 个官方初态。关抽屉为66.4%、80.4%、89.2%、94.0%、95.6%、94.0%、97.6%、75.2%；开抽屉为3.2%、77.6%、99.6%、91.6%、70.8%、70.8%、71.6%、0.4%。Z/D按教师建议在ABC之后追加；E/F按用户要求在五组之后追加；G=0.025在七组之后追加。论文同时给出 sample SD、全部 seed、失败分析、训练/测试回报与 PPO sanity checks，不声称统计显著性或通用最优值。
 
 ## 文件与来源
 
@@ -16,7 +16,7 @@
 main.tex / sections/     英文论文正文与附录
 main.pdf                已编译论文
 references.tex          一手文献与实现引用
-figures/                论文图、实际 rollout 截帧；individual/ 为42 张图
+figures/                论文图、实际 rollout 截帧；individual/ 为48 张图
 tables/                 从已保存数据生成的 LaTeX 表格
 data/                   固定版本的结果、曲线、协议、审计和要求原文/翻译
 scripts/                导入、画图、生成表格与验证脚本
@@ -25,7 +25,7 @@ evidence/               来源 SHA256 清单、截帧记录、验证结果
 EXPERIMENT_SOURCE.json  实验仓库与固定 commit
 ```
 
-实验来源：[LewisZZZ-Zhang/rl_project](https://github.com/LewisZZZ-Zhang/rl_project)，`report-clean-start`，固定提交 `275722bf4c80b5449183ee2aca3d96fd6ec257a4`。`evidence/import_manifest.json` 逐文件记录 Git 来源和 SHA256。原始模型、视频和 traces 保留在实验仓库/145 存储中，不上传论文 Git。新增的绿色测试曲线是原来 50 次评测中 IDs 30–49 的子集，不是新实验。
+实验来源：[LewisZZZ-Zhang/rl_project](https://github.com/LewisZZZ-Zhang/rl_project)，`report-clean-start`，固定提交 `e84d1a44279f38d11151849c128e2501aa28daee`。`evidence/import_manifest.json` 逐文件记录 Git 来源和 SHA256。原始模型、视频和 traces 保留在实验仓库/145 存储中，不上传论文 Git。新增的绿色测试曲线是原来 50 次评测中 IDs 30–49 的子集，不是新实验。
 
 ## 构建
 

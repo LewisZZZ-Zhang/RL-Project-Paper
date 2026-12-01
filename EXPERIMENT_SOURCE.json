@@ -1,19 +1,20 @@
 {
   "repository": "https://github.com/LewisZZZ-Zhang/rl_project.git",
   "branch": "report-clean-start",
-  "commit": "275722bf4c80b5449183ee2aca3d96fd6ec257a4",
-  "results": "doc/final_report/EXPANDED_RESULTS.md",
-  "analysis": "doc/final_report/EXPANDED_RESULTS.md",
-  "figures": "doc/final_report/evidence/expanded/figures",
-  "per_seed_table": "doc/final_report/evidence/expanded/final_per_seed.csv",
-  "group_table": "doc/final_report/evidence/expanded/final_groups.csv",
-  "audit": "doc/final_report/evidence/expanded/campaign_audit.json",
+  "commit": "e84d1a44279f38d11151849c128e2501aa28daee",
+  "results": "doc/final_report/EIGHTCLIP_RESULTS.md",
+  "analysis": "doc/final_report/EIGHTCLIP_RESULTS.md",
+  "figures": "doc/final_report/evidence/eightclip/figures",
+  "per_seed_table": "doc/final_report/evidence/eightclip/final_per_seed.csv",
+  "group_table": "doc/final_report/evidence/eightclip/final_groups.csv",
+  "audit": "doc/final_report/evidence/eightclip/campaign_audit.json",
   "course_requirements_manifest": "doc/course_requirements/manifest.json",
   "artifacts_imported": true,
   "import_manifest": "evidence/import_manifest.json",
   "protocols_sha256": {
     "formal": "36594ef6323a18f3953f8161ad4fcab1c549703ec2019305e8d091801f143131",
     "formal_extreme": "9e9ddc8caf28730b90271024be95cba90d08f360f6a38948fb3800a7a27d5537",
-    "formal_midclip": "3136c5ebda78b5b7b26a8279a6c36ec9f1bf80977306f6f3bd12223ecd026d4d"
+    "formal_midclip": "3136c5ebda78b5b7b26a8279a6c36ec9f1bf80977306f6f3bd12223ecd026d4d",
+    "formal_lowmid": "a7ff560effee6e3fa6a637d5f9d27303f6ea320d2aac0ac61912ecd1c7f789b8"
   }
 }

@@ -10,7 +10,7 @@ These notes accompany `slides.pdf`. Suggested timings total 10 minutes. Assign t
 | 4 | 1:00 | Explain progress increments and the small per-action time cost. Opening also needs a handle potential. The simulator supplies reward information that is not given to the policy. Do not claim this is a general reward solution. |
 | 5 | 0:50 | Walk through frozen ResNet, spatial pooling, two projections, concatenation, and the separate actor/critic. Distinguish image pretraining from BC. |
 | 6 | 1:10 | Explain the probability ratio, advantage, clipping, and critic loss. One rollout has 4096 samples; ten passes with batch512 produce 80 optimizer steps. Clip does not enforce a hard KL limit. |
-| 7 | 0:55 | Explain 70 independent policies, fixed budgets and checkpoints, 50 evaluation trials, and the 30/20 initial-state split. Our uncertainty unit is the training seed. |
+| 7 | 0:55 | Explain 80 independent policies, fixed budgets and checkpoints, 50 evaluation trials, and the 30/20 initial-state split. Our uncertainty unit is the training seed. |
 | 8 | 0:55 | Closing is similar for A/B/C; Z/D reduce the mean and increase seed variation. Opening favors F=0.05 (99.6%); closing favors E=0.5 (97.6%) by observed means. E has a zero-success opening seed; F closes at89.2%. A is not perfect either. Avoid claiming significance from five seeds. |
 | 9 | 1:00 | Larger clip can have higher reward earlier but a worse endpoint. Approximate KL rises with clip; clip fraction uses a different interval for each group. Neither alone diagnoses failure. Open the paper's panels if questions require detail. |
 | 10 | 0:55 | Compare the same held-out initial state. A completes in34 actions; C stops short after400 despite positive shaped reward. Official success and return answer different questions. |
@@ -27,4 +27,6 @@ Possible questions:
 
 Supplementary result: Z=0.01 and D=1.0 were added after ABC at the teacher's request. Opening averages fall to3.2% and0.4%; the relationship is not simply smaller-is-better. All50runs use the same core training implementation.
 
-Final extension: E/F were requested after the five-group sweep, using the same seeds and non-clip settings. Do not present the seven-value search as jointly preregistered or its best means as statistically significant.
+Final extension: E/F were requested after the five-group sweep, using the same seeds and non-clip settings. Do not present the eight-value search as jointly preregistered or its best means as statistically significant.
+
+G extension: clip0.025 gives closing80.4%±21.2 and opening77.6%±43.4 percentage points. Opening seed counts48/50/49/47/0 show that a stronger mean than0.01 can coexist with complete failure. This point was chosen after seven groups; it does not precisely locate a transition or establish significance.

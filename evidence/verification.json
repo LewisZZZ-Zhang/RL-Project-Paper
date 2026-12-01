@@ -1,24 +1,24 @@
 {
   "passed": true,
-  "experiment_commit": "275722bf4c80b5449183ee2aca3d96fd6ec257a4",
-  "imported_files_verified": 355,
-  "training_runs": 70,
-  "checkpoint_evaluations": 280,
-  "evaluation_episodes": 14000,
-  "group_summaries_recomputed": 14,
-  "aggregate_curve_points_recomputed": 4046,
+  "experiment_commit": "e84d1a44279f38d11151849c128e2501aa28daee",
+  "imported_files_verified": 406,
+  "training_runs": 80,
+  "checkpoint_evaluations": 320,
+  "evaluation_episodes": 16000,
+  "group_summaries_recomputed": 16,
+  "aggregate_curve_points_recomputed": 4624,
   "heldout_test_verified_as_subset": true,
-  "original_individual_panels": 42,
+  "original_individual_panels": 48,
   "real_video_frames_verified": 4,
   "overview_figures_verified": 2,
   "pdfs": {
     "main.pdf": {
-      "pages": 19,
-      "sha256": "ebf48e4f21d1a3bfe9c9cfc6c20e7ba0c45acada5c2208ef582de805d063f8a6"
+      "pages": 20,
+      "sha256": "1f5d0a71ad2038783c90c15ac729aa7df726de90277c1649cf2414f5d2d7c391"
     },
     "slides/slides.pdf": {
       "pages": 12,
-      "sha256": "5b0c5beb2905d7a59c222f6ad08bea25477145d2feb5b353c3ba35763ba29e0a"
+      "sha256": "fa4927951fbfa38be975f317687fb2e6d31949673174dea913c61b3d7f2ed0d9"
     }
   },
   "scope": "Integrity, arithmetic, source references, and readable PDF checks; visual review recorded separately; no statistical significance or actual presentation completion asserted."

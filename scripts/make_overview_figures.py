@@ -80,19 +80,19 @@ def teaser():
     text(ax, 6.08, 3.01, 'Frozen ResNet-18 + robot state', size=14, weight='bold')
     text(ax, 6.08, 2.68, 'Actor–critic MLPs  ·  pure PPO', size=13)
     text(ax, 6.08, 2.10, 'Only the clipping range changes*', size=13, color=MUTED)
-    entries=[('Z','0.01','#735797'),('F','0.05','#528DA8'),('A','0.1',BLUE),('B','0.2',ORANGE),('C','0.3',TEAL),('E','0.5','#B58B38'),('D','1.0','#994C4C')]
+    entries=[('Z','0.01','#735797'),('G','0.025','#8C739F'),('F','0.05','#528DA8'),('A','0.1',BLUE),('B','0.2',ORANGE),('C','0.3',TEAL),('E','0.5','#B58B38'),('D','1.0','#994C4C')]
     for i,(group,eps,col) in enumerate(entries):
         x=4.28+(i%4)*.92;y=1.35-(i//4)*.52
         box(ax,x,y,.82,.43,fill=col,edge=col)
-        text(ax,x+.41,y+.215,f'{group} {eps}',size=11,color='white',weight='bold')
-    text(ax,6.08,.56,'2 tasks × 7 clips × 5 seeds = 70 runs',size=12,weight='bold')
+        text(ax,x+.41,y+.215,f'{group} {eps}',size=10,color='white',weight='bold')
+    text(ax,6.08,.56,'2 tasks × 8 clips × 5 seeds = 80 runs',size=12,weight='bold')
     text(ax,4.28,.20,'*Model, reward and budget fixed within each task.',size=10,color=MUTED,ha='left')
     rows=list(csv.DictReader((ROOT/'data/final_groups.csv').open()))
     text(ax,8.47,3.28,'clip',size=11,color=MUTED,ha='left')
     text(ax,10.05,3.28,'Close (%)',size=12,color=BLUE)
     text(ax,11.65,3.28,'Open (%)',size=12,color=ORANGE)
     for i,(g,eps,_) in enumerate(entries):
-        y=2.96-i*.32
+        y=2.96-i*.29
         text(ax,8.47,y,f'{g}  {eps}',size=11,ha='left')
         for task,x,col in [('close',9.38,BLUE),('open',10.98,ORANGE)]:
             value=100*float(next(row for row in rows if row['condition']==f'{g}-{task}')['success_rate_mean'])

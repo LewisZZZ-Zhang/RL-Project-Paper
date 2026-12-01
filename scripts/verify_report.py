@@ -35,12 +35,12 @@ def main():
     for item in imported['files']:
         assert sha(item['destination']) == item['sha256'], item['destination']
     campaign = read_json('data/campaign_audit.json')
-    assert campaign['passed'] and campaign['runs'] == 70
-    assert campaign['checkpoint_evaluations'] == 280 and campaign['evaluation_episodes'] == 14000
-    assert campaign['training_steps'] == 36270080 and campaign['videos_verified'] == 14000
+    assert campaign['passed'] and campaign['runs'] == 80
+    assert campaign['checkpoint_evaluations'] == 320 and campaign['evaluation_episodes'] == 16000
+    assert campaign['training_steps'] == 41451520 and campaign['videos_verified'] == 16000
     seeds = list(csv.DictReader((ROOT / 'data/final_per_seed.csv').open()))
     groups = list(csv.DictReader((ROOT / 'data/final_groups.csv').open()))
-    assert len(seeds) == 70 and len(groups) == 14
+    assert len(seeds) == 80 and len(groups) == 16
     for row in seeds:
         audit = read_json('data/audits/' + row['id'].lower().replace('-', '_') + '.json')
         assert audit['passed'] and audit['evaluation_episodes'] == 200 and audit['checkpoint_count'] == 4
@@ -90,7 +90,7 @@ def main():
     assert refs <= labels, refs - labels
     citations = {v for match in re.findall(r'\\cite\{([^}]+)\}', tex) for v in match.split(',')}
     assert citations <= set(re.findall(r'\\bibitem\{([^}]+)\}', tex))
-    assert len(list((ROOT / 'figures/individual').rglob('*.pdf'))) == 42
+    assert len(list((ROOT / 'figures/individual').rglob('*.pdf'))) == 48
     illustrations = read_json('evidence/overview_figures.json')
     for path, expected_hash in illustrations['outputs_sha256'].items():
         assert sha(path) == expected_hash, path
@@ -110,6 +110,7 @@ def main():
             assert not any('??' in t for t in contents)
             assert not any(re.search(r'\b(?:TODO|TBD|PLACEHOLDER)\b', t) for t in contents)
             if path == 'main.pdf':
+                assert all(p.rotation == 0 and p.rect.height > p.rect.width for p in document)
                 assert all(word in '\n'.join(contents) for word in ['Algorithm 1', 'Conclusion', 'References', '91.6', '70.8'])
                 assert 'How much should PPO clip?' in contents[0]
                 assert 'Visual PPO actor' in '\n'.join(contents)
@@ -122,9 +123,9 @@ def main():
             text = log.read_text()
             assert not re.search(r'Overfull|Float too large|undefined|LaTeX Error', text), name
     result = dict(passed=True, experiment_commit=source['commit'], imported_files_verified=len(imported['files']),
-                  training_runs=70, checkpoint_evaluations=280, evaluation_episodes=14000,
-                  group_summaries_recomputed=14, aggregate_curve_points_recomputed=checked_points,
-                  heldout_test_verified_as_subset=True, original_individual_panels=42,
+                  training_runs=80, checkpoint_evaluations=320, evaluation_episodes=16000,
+                  group_summaries_recomputed=16, aggregate_curve_points_recomputed=checked_points,
+                  heldout_test_verified_as_subset=True, original_individual_panels=48,
                   real_video_frames_verified=4, overview_figures_verified=2, pdfs=pdf_results,
                   scope='Integrity, arithmetic, source references, and readable PDF checks; visual review recorded separately; no statistical significance or actual presentation completion asserted.')
     (ROOT / 'evidence/verification.json').write_text(json.dumps(result, indent=2) + '\n')

@@ -28,3 +28,8 @@ Updated report to 19 pages and presentation to 12 slides for 70 completed runs. 
 ## Portrait appendix correction (2026-12-01)
 
 Removed the three landscape environments around the A/B and C appendix panels and set their width to the portrait text width. Rebuilt the report and confirmed all 19 pages have zero PDF rotation and height greater than width. Visually checked pages 14 and 16 for complete panels, captions, and page boundaries. Numerical and reference verification still passes; experimental data and slides are unchanged.
+
+
+## Eight-clip G extension review (2026-12-01)
+
+Report20pages, slides12pages. Reviewed report contact sheets for pages1–18 and enlarged first-page eight-clip teaser, page9 G discussion/final comparison, page19 G appendix panels, and slides2/8 plus slides7–12 contact sheet. Added G without removing failed seeds; kept all paper pages portrait (verified programmatically). Corrected the overview caption count and restored the unchanged7×7 backbone feature dimensions after editing group counts. Final builds have no overfull boxes or undefined references. Verification recomputes16condition summaries and4,624curve points and checks406 imported files,80run audits,320checkpoint evaluations,16,000episodes,48original panels. Hub browser renders80/80 and G-close/G-open; all176figure/video URLs are HTTP200 and nonempty (48figures,128fixed demos). No significance or precise transition claim is made.

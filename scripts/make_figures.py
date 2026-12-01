@@ -69,28 +69,29 @@ def panels(conditions, stem):
 
 
 def main():
-    """Generate all 42 required panels and the descriptive final-performance comparison."""
+    """Generate all 48 required panels and the descriptive final-performance comparison."""
     panels(['A-open', 'B-open'], 'open_ab')
     panels(['A-close', 'B-close'], 'close_ab')
     panels(['C-close', 'C-open'], 'extension_c')
     panels(['Z-close', 'Z-open'], 'extension_z')
     panels(['D-close', 'D-open'], 'extension_d')
+    panels(['G-close', 'G-open'], 'extension_g')
     panels(['F-close', 'F-open'], 'extension_f')
     panels(['E-close', 'E-open'], 'extension_e')
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.1), sharey=True, layout='constrained')
     for ax, task in zip(axes, ['close', 'open']):
-        for i, group in enumerate(['Z','F','A','B','C','E','D']):
+        for i, group in enumerate(['Z','G','F','A','B','C','E','D']):
             run = data(f'{group}-{task}')
             vals = np.array([r['success_rate'] * 100 for r in run['evaluation'] if r['steps'] == run['endpoint']])
             ax.scatter(np.full(5, i) + np.linspace(-.10, .10, 5), vals, s=17, color='#2673a6', alpha=.6)
             ax.errorbar(i, vals.mean(), yerr=vals.std(ddof=1), fmt='D', markersize=5, color='#b64d24', capsize=5, lw=1.4)
-        ax.set(xticks=list(range(7)), xticklabels=['Z\n0.01','F\n0.05','A\n0.1','B\n0.2','C\n0.3','E\n0.5','D\n1.0'], xlabel='PPO clip range', title=task.capitalize() + ' drawer')
+        ax.set(xticks=list(range(8)), xticklabels=['Z\n0.01','G\n0.025','F\n0.05','A\n0.1','B\n0.2','C\n0.3','E\n0.5','D\n1.0'], xlabel='PPO clip range', title=task.capitalize() + ' drawer')
         ax.grid(axis='y', alpha=.2);ax.spines[['top', 'right']].set_visible(False)
     axes[0].set_ylabel('Official success rate (%)')
     for ext in ['pdf', 'png']:
         fig.savefig(ROOT / 'figures' / f'final_success.{ext}', dpi=180, metadata={'CreationDate': None} if ext == 'pdf' else None)
     plt.close(fig)
-    print('Generated 42 metric panels and final success comparison; no training or evaluation executed.')
+    print('Generated 48 metric panels and final success comparison; no training or evaluation executed.')
 
 
 if __name__ == '__main__':
