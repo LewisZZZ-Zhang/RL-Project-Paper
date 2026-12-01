@@ -18,27 +18,21 @@
 \section{Complete learning and sanity-check panels}
 The seven following figures contain all 42 planned panels, with no seed filtering. The curve data are imported from the frozen experiment commit. Reward includes task-specific shaping and is not success probability. Solid blue is stochastic training; dashed orange is deterministic evaluation on all 50 states; dotted green is the held-out 20-state test subset. All shading denotes sample SD across five training seeds. Negative lower bounds or values above a physical range are not truncated because the bands are descriptive SDs, not bounded confidence intervals. For same-task A/B comparisons, both columns use a common vertical scale per metric.
 
-\begin{landscape}
 \begin{figure}[p]\centering
-\includegraphics[width=.86\linewidth]{figures/open_ab.pdf}
+\includegraphics[width=\textwidth]{figures/open_ab.pdf}
 \caption{Opening, primary A/B comparison: reward (a,b), approximate KL (c,d), and clip fraction (e,f). Training returns use 16,384-step bins; evaluation/test markers are the four measured checkpoints. KL averages the last epoch's minibatch estimates; clip fraction averages all epochs/minibatches. Diagnostic values are aligned to actual post-rollout update steps, including the final update, without smoothing. All curves use $n=5$; bands are sample SD, not confidence intervals.}
 \label{fig:openab}
 \end{figure}
-\end{landscape}
-\begin{landscape}
 \begin{figure}[p]\centering
-\includegraphics[width=.86\linewidth]{figures/close_ab.pdf}
+\includegraphics[width=\textwidth]{figures/close_ab.pdf}
 \caption{Closing, primary A/B comparison: reward (a,b), approximate KL (c,d), and clip fraction (e,f), using the same definitions as Fig.~\ref{fig:openab}. The final training-return bin is shorter than 16,384 steps. The closing budget is 249,856 steps; its curve is not rescaled to match the opening budget. All five seeds contribute to each mean and SD.}
 \label{fig:closeab}
 \end{figure}
-\end{landscape}
-\begin{landscape}
 \begin{figure}[p]\centering
-\includegraphics[width=.86\linewidth]{figures/extension_c.pdf}
+\includegraphics[width=\textwidth]{figures/extension_c.pdf}
 \caption{Extension C ($\epsilon=0.3$) on closing (left) and opening (right), with three panels per task and the same aggregation as Fig.~\ref{fig:openab}. The axes retain each task's budget. The two scenes and reward definitions differ; this is not an isolated comparison of opening versus closing direction. No low-performing seed has been omitted.}
 \label{fig:c}
 \end{figure}
-\end{landscape}
 
 
 \begin{figure}[p]

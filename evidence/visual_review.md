@@ -23,3 +23,8 @@ Final layout pass shortened repetitive provenance wording so the last three line
 ## Seven-clip extension review (2026-12-01)
 
 Updated report to 19 pages and presentation to 12 slides for 70 completed runs. Reviewed result/appendix contact sheets and enlarged final first page, provenance page, and slide 8. Corrected overlap between teaser bars and numbers and separated slide 8 caption from the plot. The seven clip values, fourteen condition means, task-dependent conclusions, and sequential extension history are reflected in the text and figures. Final builds have no overfull boxes or undefined references. Numerical verification checks 355 imported files, 14 summaries, 4,046 aggregate curve points, 42 original panels, 280 evaluations, and 14,000 episodes. Hub rendered 70/70 with 42 figures and 112 fixed demonstration entries; all 154 figure/video URLs returned HTTP 200 with nonempty content. Sample-SD intervals remain untruncated and are not confidence intervals. No significance claim is made.
+
+
+## Portrait appendix correction (2026-12-01)
+
+Removed the three landscape environments around the A/B and C appendix panels and set their width to the portrait text width. Rebuilt the report and confirmed all 19 pages have zero PDF rotation and height greater than width. Visually checked pages 14 and 16 for complete panels, captions, and page boundaries. Numerical and reference verification still passes; experimental data and slides are unchanged.
