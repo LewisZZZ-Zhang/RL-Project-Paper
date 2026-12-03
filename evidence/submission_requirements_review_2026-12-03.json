@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-03",
+  "paper_commit_reviewed": "017c2d179226f94a41d8dbd08d6b9e75ab82fa68",
+  "submission_commit_reviewed": "9c1088a2fafd194731233034fad146bceb839cdf",
+  "experiment_source_commit": "e84d1a44279f38d11151849c128e2501aa28daee",
+  "experimental_requirements_satisfied": true,
+  "all_deliverables_confirmed": false,
+  "missing_original_requirement_pdfs": true,
+  "submission_verifier_passed": true,
+  "paper_verifier": {
+    "passed": true,
+    "experiment_commit": "e84d1a44279f38d11151849c128e2501aa28daee",
+    "imported_files_verified": 406,
+    "training_runs": 80,
+    "checkpoint_evaluations": 320,
+    "evaluation_episodes": 16000,
+    "group_summaries_recomputed": 16,
+    "aggregate_curve_points_recomputed": 4624,
+    "heldout_test_verified_as_subset": true,
+    "original_individual_panels": 48,
+    "real_video_frames_verified": 4,
+    "overview_figures_verified": 2,
+    "pdfs": {
+      "main.pdf": {
+        "pages": 19,
+        "sha256": "c686f69b439abf0a5bc0f1b0012493106334e01fada2789e49fc9ce7b55c106d"
+      },
+      "slides/slides.pdf": {
+        "pages": 12,
+        "sha256": "fa4927951fbfa38be975f317687fb2e6d31949673174dea913c61b3d7f2ed0d9"
+      }
+    },
+    "scope": "Integrity, arithmetic, source references, and readable PDF checks; visual review recorded separately; no statistical significance or actual presentation completion asserted."
+  },
+  "documentation": {
+    "submission": {
+      "definitions": 72,
+      "documented": 72
+    },
+    "paper": {
+      "definitions": 18,
+      "documented": 18
+    }
+  },
+  "unchanged_group_mapping": {
+    "A": 0.1,
+    "B": 0.2,
+    "C": 0.3,
+    "D": 1.0,
+    "E": 0.5,
+    "F": 0.05,
+    "G": 0.025,
+    "Z": 0.01
+  },
+  "cross_repository_checks": {
+    "identical_final_group_and_seed_tables": true,
+    "identical_campaign_audit": true,
+    "identical_result_pdfs": 9
+  },
+  "unit_tests": {
+    "passed_after_config_reorganization": 13,
+    "rerun_in_this_review": false
+  },
+  "fresh_conda_install_tested": false,
+  "training_or_evaluation_rerun": false,
+  "external_artifacts_reread": false,
+  "unverified": [
+    "Actual 3\u20134-person team membership",
+    "All-member participation in a ten-minute video or live presentation",
+    "Delivery of required materials to the course"
+  ],
+  "qualification": "Opening A/B differ descriptively; closing A/B are both strong. Extreme Z/D provide clear opening failures. No numerical bad-result threshold appears in the available instructions."
+}
