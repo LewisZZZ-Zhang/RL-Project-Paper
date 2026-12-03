@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-03",
+  "paper_commit": "20ed9c7a12b343a0b2dafc0021ca67ebc83472ac",
+  "experiment_commit": "e84d1a44279f38d11151849c128e2501aa28daee",
+  "scope": "Tracked project-owned Python definitions, excluding third-party code; docstring presence only, not quality.",
+  "experiment_definitions": 131,
+  "missing_docstrings": [
+    {
+      "path": "scripts/audit_preliminary_completion.py",
+      "line": 8,
+      "name": "main"
+    },
+    {
+      "path": "scripts/check_handle_reward.py",
+      "line": 7,
+      "name": "main"
+    },
+    {
+      "path": "scripts/finalize_combined.py",
+      "line": 15,
+      "name": "load"
+    },
+    {
+      "path": "scripts/finalize_combined.py",
+      "line": 19,
+      "name": "sha"
+    },
+    {
+      "path": "scripts/finalize_combined.py",
+      "line": 23,
+      "name": "main"
+    },
+    {
+      "path": "scripts/finalize_eightclip.py",
+      "line": 15,
+      "name": "load"
+    },
+    {
+      "path": "scripts/finalize_eightclip.py",
+      "line": 19,
+      "name": "sha"
+    },
+    {
+      "path": "scripts/finalize_eightclip.py",
+      "line": 23,
+      "name": "main"
+    },
+    {
+      "path": "scripts/finalize_expanded.py",
+      "line": 15,
+      "name": "load"
+    },
+    {
+      "path": "scripts/finalize_expanded.py",
+      "line": 19,
+      "name": "sha"
+    },
+    {
+      "path": "scripts/finalize_expanded.py",
+      "line": 23,
+      "name": "main"
+    },
+    {
+      "path": "scripts/finalize_formal.py",
+      "line": 15,
+      "name": "load"
+    },
+    {
+      "path": "scripts/finalize_formal.py",
+      "line": 19,
+      "name": "sha"
+    },
+    {
+      "path": "scripts/finalize_formal.py",
+      "line": 23,
+      "name": "main"
+    },
+    {
+      "path": "scripts/plot_formal.py",
+      "line": 15,
+      "name": "load"
+    },
+    {
+      "path": "scripts/plot_formal.py",
+      "line": 19,
+      "name": "digest"
+    },
+    {
+      "path": "scripts/plot_formal.py",
+      "line": 36,
+      "name": "csvfile"
+    },
+    {
+      "path": "scripts/plot_formal.py",
+      "line": 43,
+      "name": "collect"
+    },
+    {
+      "path": "scripts/plot_formal.py",
+      "line": 91,
+      "name": "curve"
+    },
+    {
+      "path": "scripts/plot_formal.py",
+      "line": 100,
+      "name": "main"
+    },
+    {
+      "path": "scripts/publish_combined.py",
+      "line": 5,
+      "name": "load"
+    },
+    {
+      "path": "scripts/publish_combined.py",
+      "line": 6,
+      "name": "write"
+    },
+    {
+      "path": "scripts/publish_combined.py",
+      "line": 7,
+      "name": "main"
+    },
+    {
+      "path": "scripts/publish_eightclip.py",
+      "line": 5,
+      "name": "load"
+    },
+    {
+      "path": "scripts/publish_eightclip.py",
+      "line": 6,
+      "name": "write"
+    },
+    {
+      "path": "scripts/publish_eightclip.py",
+      "line": 7,
+      "name": "main"
+    },
+    {
+      "path": "scripts/publish_expanded.py",
+      "line": 5,
+      "name": "load"
+    },
+    {
+      "path": "scripts/publish_expanded.py",
+      "line": 6,
+      "name": "write"
+    },
+    {
+      "path": "scripts/publish_expanded.py",
+      "line": 7,
+      "name": "main"
+    },
+    {
+      "path": "scripts/publish_lowmid_status.py",
+      "line": 7,
+      "name": "main"
+    },
+    {
+      "path": "scripts/publish_midclip_status.py",
+      "line": 7,
+      "name": "main"
+    },
+    {
+      "path": "scripts/summarize_preliminary.py",
+      "line": 24,
+      "name": "main"
+    }
+  ],
+  "paper_missing_docstrings": 0,
+  "requirements_source": "Repository English instructions and classroom-note transcription; original PDFs unavailable.",
+  "overall": "Core research deliverables covered; code documentation incomplete; team, actual presentation and submission not verified."
+}
