@@ -16,49 +16,49 @@
 \end{table}
 
 \section{Complete learning and sanity-check panels}
-The eight following figures contain all 48 planned panels, with no seed filtering. The curve data are imported from the frozen experiment commit. Reward includes task-specific shaping and is not success probability. Solid blue is stochastic training; dashed orange is deterministic evaluation on all 50 states; dotted green is the held-out 20-state test subset. All shading denotes sample SD across five training seeds. Negative lower bounds or values above a physical range are not truncated because the bands are descriptive SDs, not bounded confidence intervals. For same-task A/B comparisons, both columns use a common vertical scale per metric.
+Each of the following eight figures represents exactly one clipping configuration, ordered by increasing $\epsilon$. Every figure has the same layout: closing in the left column, opening in the right; reward in the top row (a,b), approximate KL in the middle (c,d), and clip fraction at the bottom (e,f). Together they contain all 48 planned panels with all five seeds retained. Each task retains its own fixed step budget and axis scale; these are not isolated comparisons of opening versus closing direction.
 
-\begin{figure}[p]\centering
-\includegraphics[width=\textwidth]{figures/open_ab.pdf}
-\caption{Opening, primary A/B comparison: reward (a,b), approximate KL (c,d), and clip fraction (e,f). Training returns use 16,384-step bins; evaluation/test markers are the four measured checkpoints. KL averages the last epoch's minibatch estimates; clip fraction averages all epochs/minibatches. Diagnostic values are aligned to actual post-rollout update steps, including the final update, without smoothing. All curves use $n=5$; bands are sample SD, not confidence intervals.}
-\label{fig:openab}
-\end{figure}
-\begin{figure}[p]\centering
-\includegraphics[width=\textwidth]{figures/close_ab.pdf}
-\caption{Closing, primary A/B comparison: reward (a,b), approximate KL (c,d), and clip fraction (e,f), using the same definitions as Fig.~\ref{fig:openab}. The final training-return bin is shorter than 16,384 steps. The closing budget is 249,856 steps; its curve is not rescaled to match the opening budget. All five seeds contribute to each mean and SD.}
-\label{fig:closeab}
-\end{figure}
-\begin{figure}[p]\centering
-\includegraphics[width=\textwidth]{figures/extension_c.pdf}
-\caption{Extension C ($\epsilon=0.3$) on closing (left) and opening (right), with three panels per task and the same aggregation as Fig.~\ref{fig:openab}. The axes retain each task's budget. The two scenes and reward definitions differ; this is not an isolated comparison of opening versus closing direction. No low-performing seed has been omitted.}
-\label{fig:c}
-\end{figure}
-
+Reward includes task-specific shaping and is not success probability. Solid blue is stochastic training; dashed orange is deterministic evaluation on all 50 states; dotted green is the held-out 20-state test subset. Training returns use 16,384-step bins (the final closing bin is shorter); evaluation markers are the four measured checkpoints. All shading is sample SD across five seeds, not a confidence interval. Bands are not truncated at physical bounds. KL averages the last epoch's minibatch estimates; clip fraction averages all epochs/minibatches. Diagnostics use actual post-rollout step coordinates without smoothing. Axis ranges can differ across configurations and should be read when comparing magnitudes.
 
 \begin{figure}[p]
-\centering\includegraphics[width=\textwidth]{figures/extension_z.pdf}
-\caption{Z ($\epsilon=0.01$), closing and opening. All five seeds, fixed budgets, and the same aggregation as the original comparison. High clip fraction is measured against this narrow interval.}
+\centering\includegraphics[width=\textwidth]{figures/config_z.pdf}
+\caption{Configuration Z ($\epsilon=0.01$): closing (left) and opening (right). Reward (a,b), approximate KL (c,d), and clip fraction (e,f); five-seed mean and sample SD.}
 \label{fig:extremez}
 \end{figure}
 \begin{figure}[p]
-\centering\includegraphics[width=\textwidth]{figures/extension_d.pdf}
-\caption{D ($\epsilon=1.0$), closing and opening. Low clip fraction accompanies large approximate KL; it does not establish stable learning. Upper ratio clipping remains at 2.}
-\label{fig:extremed}
+\centering\includegraphics[width=\textwidth]{figures/config_g.pdf}
+\caption{Configuration G ($\epsilon=0.025$): closing (left) and opening (right). Reward (a,b), approximate KL (c,d), and clip fraction (e,f); five-seed mean and sample SD.}
+\label{fig:lowmidg}
 \end{figure}
 \begin{figure}[p]
-\centering\includegraphics[width=\textwidth]{figures/extension_f.pdf}
-\caption{F ($\epsilon=0.05$), closing and opening, with all five seeds and identical fixed per-task budgets. It has the highest tested opening mean but a lower closing mean than A/B/C/E.}
+\centering\includegraphics[width=\textwidth]{figures/config_f.pdf}
+\caption{Configuration F ($\epsilon=0.05$): closing (left) and opening (right). Reward (a,b), approximate KL (c,d), and clip fraction (e,f); five-seed mean and sample SD.}
 \label{fig:midclipf}
 \end{figure}
 \begin{figure}[p]
-\centering\includegraphics[width=\textwidth]{figures/extension_e.pdf}
-\caption{E ($\epsilon=0.5$), closing and opening. Its strong closing result coexists with large opening seed variation, including one zero-success seed.}
+\centering\includegraphics[width=\textwidth]{figures/config_a.pdf}
+\caption{Configuration A ($\epsilon=0.1$): closing (left) and opening (right). Reward (a,b), approximate KL (c,d), and clip fraction (e,f); five-seed mean and sample SD.}
+\label{fig:configa}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\textwidth]{figures/config_b.pdf}
+\caption{Configuration B ($\epsilon=0.2$): closing (left) and opening (right). Reward (a,b), approximate KL (c,d), and clip fraction (e,f); five-seed mean and sample SD.}
+\label{fig:configb}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\textwidth]{figures/config_c.pdf}
+\caption{Configuration C ($\epsilon=0.3$): closing (left) and opening (right). Reward (a,b), approximate KL (c,d), and clip fraction (e,f); five-seed mean and sample SD.}
+\label{fig:c}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\textwidth]{figures/config_e.pdf}
+\caption{Configuration E ($\epsilon=0.5$): closing (left) and opening (right). Reward (a,b), approximate KL (c,d), and clip fraction (e,f); five-seed mean and sample SD.}
 \label{fig:midclipe}
 \end{figure}
 \begin{figure}[p]
-\centering\includegraphics[width=\textwidth]{figures/extension_g.pdf}
-\caption{G ($\epsilon=0.025$), closing and opening. The point between 0.01 and 0.05 retains all five seeds, including a zero-success opening seed. It does not establish a precise performance transition.}
-\label{fig:lowmidg}
+\centering\includegraphics[width=\textwidth]{figures/config_d.pdf}
+\caption{Configuration D ($\epsilon=1.0$): closing (left) and opening (right). Reward (a,b), approximate KL (c,d), and clip fraction (e,f); five-seed mean and sample SD.}
+\label{fig:extremed}
 \end{figure}
 \clearpage
 \section{Reproducibility and implementation provenance}\label{app:reproduce}

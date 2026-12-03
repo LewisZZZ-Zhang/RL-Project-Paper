@@ -33,3 +33,8 @@ Removed the three landscape environments around the A/B and C appendix panels an
 ## Eight-clip G extension review (2026-12-01)
 
 Report20pages, slides12pages. Reviewed report contact sheets for pages1–18 and enlarged first-page eight-clip teaser, page9 G discussion/final comparison, page19 G appendix panels, and slides2/8 plus slides7–12 contact sheet. Added G without removing failed seeds; kept all paper pages portrait (verified programmatically). Corrected the overview caption count and restored the unchanged7×7 backbone feature dimensions after editing group counts. Final builds have no overfull boxes or undefined references. Verification recomputes16condition summaries and4,624curve points and checks406 imported files,80run audits,320checkpoint evaluations,16,000episodes,48original panels. Hub browser renders80/80 and G-close/G-open; all176figure/video URLs are HTTP200 and nonempty (48figures,128fixed demos). No significance or precise transition claim is made.
+
+
+## Uniform configuration figures (2026-12-03)
+
+Replaced mixed A/B-by-task composites with eight uniform configuration figures in clip order Z/G/F/A/B/C/E/D. Every PDF contains only its own configuration, closing left and opening right, with reward/KL/clip-fraction rows; checked PDF text for all eight files. Inspected the rendered portrait appendix page containing configuration A and its neighboring F figure. Captions and result references now follow the same layout. All80runs and underlying numerical evidence are unchanged. Recompiled19-page portrait paper and passed existing numeric/reference checks; slides use the unchanged final-success summary.

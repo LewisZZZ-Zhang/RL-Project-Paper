@@ -62,3 +62,5 @@ python3 -m venv .venv
 作者栏按已知信息填写 Lewis Zhang。课程另有 3–4 人分组、全员参加实际展示的要求；团队名单和分工应由组员按真实情况补齐，生成 PDF 并不代表已经完成口头展示。现有 12 页 slides 和总计 10 分钟的讲稿提纲可用于准备。
 
 Codex 参与代码、验证、图表和正文制作；具体外部代码与生成式 AI 使用在论文附录中披露。
+
+Figure organization: `figures/config_{z,g,f,a,b,c,e,d}.pdf` (and PNG) contains one configuration per figure, ordered by clip. Left/right columns are closing/opening; rows are reward, approximate KL and clipping fraction. `final_success.pdf` is the separate cross-configuration summary.
