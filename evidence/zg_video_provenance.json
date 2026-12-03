@@ -1,0 +1,43 @@
+{
+  "source": "nyush145:/data1/tz2668/projects/RL/ppo-report-clean",
+  "seed": 2201,
+  "initial_state_id": 30,
+  "checkpoint_steps": 786432,
+  "display_fps": 20,
+  "playback_speed": 1,
+  "frames": 401,
+  "composition": "Unmodified decoded frames side by side; native speed; successful right video holds its final frame after ending; annotation strip added outside original frames.",
+  "episodes": {
+    "z": {
+      "initial_state_id": 30,
+      "steps": 400,
+      "success": false,
+      "timeout": true,
+      "return_value": -0.6047164894510804,
+      "final_progress": 0.0,
+      "video": "state30.mp4",
+      "trace": "state30.npz",
+      "base_return": -0.04000000000000012,
+      "reach_return": -0.5647164894510797
+    },
+    "g": {
+      "initial_state_id": 30,
+      "steps": 83,
+      "success": true,
+      "timeout": false,
+      "return_value": 0.8188222923047879,
+      "final_progress": 1.0,
+      "video": "state30.mp4",
+      "trace": "state30.npz",
+      "base_return": 0.9917000000000005,
+      "reach_return": -0.17287770769521205
+    }
+  },
+  "originals": {
+    "open_clip0.01_Z_seed2201_state30.mp4": "c43a026e855f4ba9b03fadcaa4f4901e9790f994bfc8bb01872d6d45a6845635",
+    "open_clip0.025_G_seed2201_state30.mp4": "c9b57c52d81254c459bde88304daaefc5768e6bf0704acfbc23e6ebbabd6c6f8"
+  },
+  "comparison_sha256": "26eec54caf1233ce81cad44d25f0eb4b895dd9e820d35fa9a9e924beb7334e4d",
+  "paper_figure": "figures/zg_matched_rollout.png",
+  "paper_figure_sha256": "90f36f6e17a717ec06aaf746b19e2f485fb61d09d7e6e208768fee397e812e1a"
+}

@@ -11,14 +11,14 @@
   "original_individual_panels": 48,
   "real_video_frames_verified": 4,
   "overview_figures_verified": 2,
+  "primary_zg_comparison_verified": true,
+  "all_80_seed_counts_verified": true,
+  "task_specific_winner_table_verified": true,
+  "matched_zg_frame_provenance_verified": true,
   "pdfs": {
     "main.pdf": {
-      "pages": 19,
-      "sha256": "13d6e736ffd0bedbc2f0a698c76d3ceaee4b834890de8473656842a6363864e3"
-    },
-    "slides/slides.pdf": {
-      "pages": 12,
-      "sha256": "2052bc0069bee6e5e68a1e507281ebd53e4f249273c068c69d3ce6cd154b7f3e"
+      "pages": 20,
+      "sha256": "0a8bc5cd3605e29c02ff29077027d7d47fd2174542849e1f6765ab71b8c840cc"
     }
   },
   "scope": "Integrity, arithmetic, source references, and readable PDF checks; visual review recorded separately; no statistical significance or actual presentation completion asserted."

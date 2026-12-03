@@ -78,6 +78,20 @@ def main():
             final = next(r for r in record['evaluation'] if r['steps'] == record['endpoint'] and r['seed'] == int(row['seed']))
             close(final['mean_return'], row['mean_return'])
             close(final['success_rate'], row['success_rate'])
+    narrative = read_json('evidence/conclusions_and_primary_comparison.json')
+    assert narrative['primary_comparison'] == ['Z', 'G']
+    for condition, counts in narrative['success_counts_out_of_50'].items():
+        recorded = [int(r['successes']) for r in sorted(seeds, key=lambda r: int(r['seed'])) if r['condition'] == condition]
+        assert counts == recorded, condition
+    for task, key in [('close', 'closing'), ('open', 'opening')]:
+        best = max((r for r in groups if r['condition'].endswith('-' + task)), key=lambda r: float(r['success_rate_mean']))
+        expected = narrative['findings'][1][key]
+        assert best['condition'].startswith(expected['group'] + '-')
+        close(100 * float(best['success_rate_mean']), expected['success_percent'])
+    matched = read_json('evidence/zg_video_provenance.json')
+    assert sha(matched['paper_figure']) == matched['paper_figure_sha256']
+    assert matched['episodes']['z']['steps'] == 400 and not matched['episodes']['z']['success']
+    assert matched['episodes']['g']['steps'] == 83 and matched['episodes']['g']['success']
     frames = read_json('evidence/frame_provenance.json')
     for frame in frames:
         assert sha(frame['image']) == frame['image_sha256']
@@ -103,7 +117,7 @@ def main():
         for token in ['264', '2048', '256', '0.135M', '0.134M', '11.177M', '0.794M']:
             assert token in diagram_text, token
     pdf_results = {}
-    for path in ['main.pdf', 'slides/slides.pdf']:
+    for path in ['main.pdf']:
         with pymupdf.open(ROOT / path) as document:
             contents = [p.get_text() for p in document]
             assert all(len(t.strip()) > 30 for t in contents)
@@ -114,10 +128,8 @@ def main():
                 assert all(word in '\n'.join(contents) for word in ['Algorithm 1', 'Conclusion', 'References', '91.6', '70.8'])
                 assert 'How much should PPO clip?' in contents[0]
                 assert 'Visual PPO actor' in '\n'.join(contents)
-            else:
-                assert len(document) == 12
             pdf_results[path] = dict(pages=len(document), sha256=sha(path))
-    for name in ['main', 'slides']:
+    for name in ['main']:
         log = ROOT / 'build' / (name + '.log')
         if log.exists():
             text = log.read_text()
@@ -126,7 +138,9 @@ def main():
                   training_runs=80, checkpoint_evaluations=320, evaluation_episodes=16000,
                   group_summaries_recomputed=16, aggregate_curve_points_recomputed=checked_points,
                   heldout_test_verified_as_subset=True, original_individual_panels=48,
-                  real_video_frames_verified=4, overview_figures_verified=2, pdfs=pdf_results,
+                  real_video_frames_verified=4, overview_figures_verified=2,
+                  primary_zg_comparison_verified=True, all_80_seed_counts_verified=True,
+                  task_specific_winner_table_verified=True, matched_zg_frame_provenance_verified=True, pdfs=pdf_results,
                   scope='Integrity, arithmetic, source references, and readable PDF checks; visual review recorded separately; no statistical significance or actual presentation completion asserted.')
     (ROOT / 'evidence/verification.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps(result, indent=2))

@@ -67,23 +67,47 @@ def panels(conditions, stem):
     plt.close(fig)
 
 
+def seed_reliability():
+    """Show all final seed counts without thresholds or excluded failures."""
+    groups = ['Z','G','F','A','B','C','E','D']
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.0), layout='constrained', sharey=True)
+    for ax, task in zip(axes, ['close', 'open']):
+        counts = np.array([[round(r['success_rate']*50) for r in sorted(data(f'{g}-{task}')['evaluation'], key=lambda r:r['seed']) if r['steps']==data(f'{g}-{task}')['endpoint']] for g in groups]).T
+        assert counts.shape == (5,8)
+        ax.imshow(counts, vmin=0, vmax=50, cmap='YlGnBu', aspect='auto')
+        for row in range(5):
+            for col in range(8):
+                ax.text(col,row,str(counts[row,col]),ha='center',va='center',color='white' if counts[row,col]>=32 else '#14283D',fontsize=10)
+        ax.set(xticks=range(8),xticklabels=['0.01\n(Z)','0.025\n(G)','0.05\n(F)','0.1\n(A)','0.2\n(B)','0.3\n(C)','0.5\n(E)','1.0\n(D)'],yticks=range(5),yticklabels=range(2201,2206),title=task.capitalize()+' drawer — successes / 50',xlabel='Clip range (experiment ID)')
+        ax.tick_params(length=0)
+        for spine in ax.spines.values(): spine.set_visible(False)
+    axes[0].set_ylabel('Training seed')
+    for ext in ['pdf','png']:
+        fig.savefig(ROOT/'figures'/f'seed_reliability.{ext}',dpi=220,metadata={'CreationDate':None} if ext=='pdf' else None)
+    plt.close(fig)
+
+
 def main():
     """Generate all 48 required panels and the descriptive final-performance comparison."""
     for group in ['Z','G','F','A','B','C','E','D']:
         panels([f'{group}-close', f'{group}-open'], f'config_{group.lower()}')
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.1), sharey=True, layout='constrained')
     for ax, task in zip(axes, ['close', 'open']):
+        means = []
         for i, group in enumerate(['Z','G','F','A','B','C','E','D']):
             run = data(f'{group}-{task}')
             vals = np.array([r['success_rate'] * 100 for r in run['evaluation'] if r['steps'] == run['endpoint']])
+            means.append(vals.mean())
             ax.scatter(np.full(5, i) + np.linspace(-.10, .10, 5), vals, s=17, color='#2673a6', alpha=.6)
             ax.errorbar(i, vals.mean(), yerr=vals.std(ddof=1), fmt='D', markersize=5, color='#b64d24', capsize=5, lw=1.4)
+        ax.plot(range(8), means, color='#b64d24', lw=1.1, alpha=.75)
         ax.set(xticks=list(range(8)), xticklabels=['0.01\n(Z)','0.025\n(G)','0.05\n(F)','0.1\n(A)','0.2\n(B)','0.3\n(C)','0.5\n(E)','1.0\n(D)'], xlabel='PPO clip range', title=task.capitalize() + ' drawer')
         ax.grid(axis='y', alpha=.2);ax.spines[['top', 'right']].set_visible(False)
     axes[0].set_ylabel('Official success rate (%)')
     for ext in ['pdf', 'png']:
         fig.savefig(ROOT / 'figures' / f'final_success.{ext}', dpi=180, metadata={'CreationDate': None} if ext == 'pdf' else None)
     plt.close(fig)
+    seed_reliability()
     print('Generated 48 metric panels and final success comparison; no training or evaluation executed.')
 
 

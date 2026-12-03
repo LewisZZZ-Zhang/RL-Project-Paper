@@ -1,47 +1,47 @@
 # Visual PPO — Final Report
 
-最终报告研究：在固定模型、奖励和任务内训练预算下，PPO clip range 如何影响学习过程、最终成功率和 seed 稳定性。
+The report centers on **clip 0.01 (Z) versus 0.025 (G)**, especially their contrasting opening behavior. All eight clipping configurations remain in the evidence. Historical letters and numerical values are unchanged.
 
-- **[论文 PDF](main.pdf)** · [LaTeX 入口](main.tex)
-- **[展示 PDF](slides/slides.pdf)** · [10 分钟讲稿提纲](slides/speaker_notes.md)
-- **[首页概览图](figures/teaser.pdf)** · **[Actor–Critic 架构图](figures/actor_critic_architecture.pdf)**（另有 SVG 和 PNG）
-- [课程要求逐项核对](REQUIREMENTS_CHECK.md)
-- [来源与验证记录](evidence/verification.json)
+- [Paper PDF](main.pdf) · [LaTeX entry](main.tex)
+- [Current Google Slides](https://docs.google.com/presentation/d/1AA4HBBNhVrjlJvdgrLC9WvEbMQCF86KgbQI4C4cH7E0/edit) — 25 editable pages: 14 main slides with a 600-second speaking plan, plus 11 backup pages. Every page has English speaker notes; the Z/G comparison video is embedded.
+- [Drive project folder](https://drive.google.com/drive/folders/1FWLJxks5JNp-_I1EoK-sp6FiZPwq3sLl) · [Videos and data](https://drive.google.com/drive/folders/1bF_iKhoGwwCN7MG7H-KFtqllSLuueLEH)
+- [Course requirements review](REQUIREMENTS_CHECK.md) · [Artifact verification](evidence/verification.json)
 
-正式结果：两任务分别训练，Z/G/F/A/B/C/E/D 的 clip 为 0.01/0.025/0.05/0.1/0.2/0.3/0.5/1.0，各 5 个 seed，共 80 次训练。每次训练在 4 个固定 checkpoint 各评测 50 个官方初态。关抽屉为66.4%、80.4%、89.2%、94.0%、95.6%、94.0%、97.6%、75.2%；开抽屉为3.2%、77.6%、99.6%、91.6%、70.8%、70.8%、71.6%、0.4%。Z/D按教师建议在ABC之后追加；E/F按用户要求在五组之后追加；G=0.025在七组之后追加。论文同时给出 sample SD、全部 seed、失败分析、训练/测试回报与 PPO sanity checks，不声称统计显著性或通用最优值。
+The old `slides/` files are archived drafts, **not the presentation deliverable**. Edit the native Google Slides rather than rebuilding or distributing those drafts.
 
-## 文件与来源
+## Findings and their direct evidence
+
+| Finding | Most direct evidence |
+|---|---|
+| Performance does not improve monotonically with clipping range. | Both tasks' complete success-versus-clip profiles: [figure](figures/final_success.pdf). |
+| The best observed clip differs by task setting. | Cross-task comparison of F and E: closing peaks at 0.5 (E), 97.6%; opening at 0.05 (F), 99.6%. No tested value has the highest mean on both. |
+| Clip affects seed reliability as well as the mean. | [All 80 seed outcomes](figures/seed_reliability.pdf) and [counts](data/final_per_seed.csv). Opening has mixed strong/failed seeds at several intermediate values and uniformly weak seeds at Z/D; closing retains successful extreme-clip seeds. |
+
+The overall conclusion is to assess clip using task-specific mean performance **and** seed reliability. Reward and update diagnostics contextualize the Z/G contrast; selected videos illustrate behavior rather than estimate population success. These are descriptive results from five seeds and a sequentially extended sweep, not significance claims or a universal optimum. [Evidence map](evidence/conclusions_and_primary_comparison.json).
+
+## Scope and organization
+
+Clips in increasing order: 0.01 (Z), 0.025 (G), 0.05 (F), 0.1 (A), 0.2 (B), 0.3 (C), 0.5 (E), 1.0 (D). Each of two tasks has five seeds per clip: 80 trained policies. Each run has four fixed checkpoints evaluated on 50 official initial states: 16,000 trials. Results, seeds, budgets and raw experiment records are unchanged by the narrative revision.
 
 ```text
-main.tex / sections/     英文论文正文与附录
-main.pdf                已编译论文
-references.tex          一手文献与实现引用
-figures/                论文图、实际 rollout 截帧；individual/ 为48 张图
-tables/                 从已保存数据生成的 LaTeX 表格
-data/                   固定版本的结果、曲线、协议、审计和要求原文/翻译
-scripts/                导入、画图、生成表格与验证脚本
-slides/                 展示源码、PDF 与讲稿提纲
-evidence/               来源 SHA256 清单、截帧记录、验证结果
-EXPERIMENT_SOURCE.json  实验仓库与固定 commit
+main.tex / sections/     English report and appendix
+main.pdf                Compiled report
+references.tex          Primary paper and implementation references
+figures/                Result plots, architecture and real rollout frames
+figures/individual/     48 original reward and diagnostic panels
+tables/                 LaTeX tables generated from saved results
+data/                   Immutable results, protocols, curves and course requirements
+scripts/                Import, plotting, table generation and artifact verification
+evidence/               Provenance hashes and verification records
+slides/                 Superseded repository presentation drafts
+EXPERIMENT_SOURCE.json  Locked experiment source commit
 ```
 
-实验来源：[LewisZZZ-Zhang/rl_project](https://github.com/LewisZZZ-Zhang/rl_project)，`report-clean-start`，固定提交 `e84d1a44279f38d11151849c128e2501aa28daee`。`evidence/import_manifest.json` 逐文件记录 Git 来源和 SHA256。原始模型、视频和 traces 保留在实验仓库/145 存储中，不上传论文 Git。新增的绿色测试曲线是原来 50 次评测中 IDs 30–49 的子集，不是新实验。
+Each `config_*.pdf` figure represents one configuration, with closing left and opening right, and reward/KL/clip-fraction rows. Z/G are presented in the main Results section; the other six are in the appendix. The success profile and seed matrix compare all configurations separately.
 
-## 构建
+## Build and verify
 
-Overleaf 入口为 `main.tex`，可使用 pdfLaTeX；本次交付使用 Tectonic 0.17.0 编译并检查 PDF。源文件和图表均在仓库中，不需要训练环境即可编译。
-
-```bash
-mkdir -p build
-tectonic --keep-logs --outdir build main.tex
-tectonic --keep-logs --outdir build slides/slides.tex
-cp build/main.pdf main.pdf
-cp build/slides.pdf slides/slides.pdf
-```
-
-若使用 TeX Live，可在仓库根目录运行 `latexmk -pdf main.tex`；展示可在 `slides/` 中运行 `latexmk -pdf slides.tex`。需要正常安装所引用的 LaTeX 包。Overleaf/GitHub 的自动同步没有由本仓库配置。
-
-重新生成图表与核对：
+Overleaf uses `main.tex`; pdfLaTeX and Tectonic are supported. This revision was compiled with Tectonic. Overleaf synchronization must be triggered through Overleaf; a GitHub push alone does not establish that its editor has refreshed.
 
 ```bash
 python3 -m venv .venv
@@ -49,20 +49,12 @@ python3 -m venv .venv
 .venv/bin/python scripts/make_tables.py
 .venv/bin/python scripts/make_figures.py
 .venv/bin/python scripts/make_overview_figures.py
-# 重新编译并复制两个 PDF 后：
+mkdir -p build
+tectonic --keep-logs --outdir build main.tex
+cp build/main.pdf main.pdf
 .venv/bin/python scripts/verify_report.py
 ```
 
-如需重新导入证据，先执行 `python3 scripts/import_results.py --experiment-repo ../ppo-report-clean`。该脚本使用固定 commit 的 Git blobs，不读取移动中的分支最新结果。重新导入和生成图表不会启动训练。
+Reproduction does not require retraining to compile or inspect the report. The historical experiment source is [rl_project](https://github.com/LewisZZZ-Zhang/rl_project), `report-clean-start`, locked to `e84d1a44279f38d11151849c128e2501aa28daee`. The organized code deliverable is [submission-eight-clips](https://github.com/LewisZZZ-Zhang/rl_project/tree/submission-eight-clips). `evidence/import_manifest.json` records Git blob sources and SHA256 hashes; do not replace them with live branch data. Raw checkpoints, traces and videos remain in experiment storage, with selected verified videos also on Drive.
 
-## 仓库组织
-
-本机两个独立仓库并列：`/home/lewis/projects/RL/ppo-report-clean` 保存实验，`/home/lewis/projects/RL/RL-Project-Paper` 保存论文。无需 submodule，也不把论文放在 `third_party/`；论文通过 commit 锁定实验来源。分别 commit/push，编辑前同步远端，避免覆盖 Overleaf 合作者的修改。
-
-作者栏按已知信息填写 Lewis Zhang。课程另有 3–4 人分组、全员参加实际展示的要求；团队名单和分工应由组员按真实情况补齐，生成 PDF 并不代表已经完成口头展示。现有 12 页 slides 和总计 10 分钟的讲稿提纲可用于准备。
-
-Codex 参与代码、验证、图表和正文制作；具体外部代码与生成式 AI 使用在论文附录中披露。
-
-Figure organization: `figures/config_{z,g,f,a,b,c,e,d}.pdf` (and PNG) contains one configuration per figure, ordered by clip. Left/right columns are closing/opening; rows are reward, approximate KL and clipping fraction. `final_success.pdf` is the separate cross-configuration summary.
-
-Presentation labels put the parameter first, for example `clip = 0.05 (F)`. Figures and tables follow increasing clip order; historical configuration letters and artifact filenames remain unchanged.
+The experiment and paper are separate sibling repositories, not third-party dependencies or submodules. Synchronize the paper remote before editing to preserve Overleaf collaborators' changes. The report acknowledges SB3, LIBERO, PyTorch/torchvision and Codex assistance. Actual team membership, participation and course submission remain separate from preparing these artifacts.

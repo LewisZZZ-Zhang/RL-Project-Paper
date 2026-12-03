@@ -1,0 +1,183 @@
+{
+  "presentation_url": "https://docs.google.com/presentation/d/1AA4HBBNhVrjlJvdgrLC9WvEbMQCF86KgbQI4C4cH7E0",
+  "revision": "KD-yqy4Kubj1sQ",
+  "slides": 25,
+  "main_slides": 14,
+  "appendix_slides": 11,
+  "suggested_main_seconds": 600,
+  "per_slide": [
+    {
+      "slide": 1,
+      "object_id": "p1",
+      "notes_characters": 376,
+      "notes_match": true
+    },
+    {
+      "slide": 2,
+      "object_id": "p2",
+      "notes_characters": 573,
+      "notes_match": true
+    },
+    {
+      "slide": 3,
+      "object_id": "p3",
+      "notes_characters": 551,
+      "notes_match": true
+    },
+    {
+      "slide": 4,
+      "object_id": "p4",
+      "notes_characters": 664,
+      "notes_match": true
+    },
+    {
+      "slide": 5,
+      "object_id": "p5",
+      "notes_characters": 683,
+      "notes_match": true
+    },
+    {
+      "slide": 6,
+      "object_id": "p6",
+      "notes_characters": 727,
+      "notes_match": true
+    },
+    {
+      "slide": 7,
+      "object_id": "p7",
+      "notes_characters": 691,
+      "notes_match": true
+    },
+    {
+      "slide": 8,
+      "object_id": "p9",
+      "notes_characters": 608,
+      "notes_match": true
+    },
+    {
+      "slide": 9,
+      "object_id": "p10",
+      "notes_characters": 662,
+      "notes_match": true
+    },
+    {
+      "slide": 10,
+      "object_id": "p11",
+      "notes_characters": 694,
+      "notes_match": true
+    },
+    {
+      "slide": 11,
+      "object_id": "p8",
+      "notes_characters": 639,
+      "notes_match": true
+    },
+    {
+      "slide": 12,
+      "object_id": "best_by_task",
+      "notes_characters": 590,
+      "notes_match": true
+    },
+    {
+      "slide": 13,
+      "object_id": "p12",
+      "notes_characters": 689,
+      "notes_match": true
+    },
+    {
+      "slide": 14,
+      "object_id": "p13",
+      "notes_characters": 820,
+      "notes_match": true
+    },
+    {
+      "slide": 15,
+      "object_id": "p14",
+      "notes_characters": 469,
+      "notes_match": true
+    },
+    {
+      "slide": 16,
+      "object_id": "p15",
+      "notes_characters": 470,
+      "notes_match": true
+    },
+    {
+      "slide": 17,
+      "object_id": "p16",
+      "notes_characters": 469,
+      "notes_match": true
+    },
+    {
+      "slide": 18,
+      "object_id": "p17",
+      "notes_characters": 468,
+      "notes_match": true
+    },
+    {
+      "slide": 19,
+      "object_id": "p18",
+      "notes_characters": 468,
+      "notes_match": true
+    },
+    {
+      "slide": 20,
+      "object_id": "p19",
+      "notes_characters": 468,
+      "notes_match": true
+    },
+    {
+      "slide": 21,
+      "object_id": "p20",
+      "notes_characters": 468,
+      "notes_match": true
+    },
+    {
+      "slide": 22,
+      "object_id": "p21",
+      "notes_characters": 468,
+      "notes_match": true
+    },
+    {
+      "slide": 23,
+      "object_id": "p22",
+      "notes_characters": 549,
+      "notes_match": true
+    },
+    {
+      "slide": 24,
+      "object_id": "p23",
+      "notes_characters": 478,
+      "notes_match": true
+    },
+    {
+      "slide": 25,
+      "object_id": "p24",
+      "notes_characters": 660,
+      "notes_match": true
+    }
+  ],
+  "native_video_object_verified": true,
+  "comparison": "Opening: 0.01 (Z) vs 0.025 (G), seed 2201, held-out state 30, final checkpoint 786432",
+  "comparison_fps": 20,
+  "comparison_seconds": 20.05,
+  "comparison_sha256": "26eec54caf1233ce81cad44d25f0eb4b895dd9e820d35fa9a9e924beb7334e4d",
+  "video_upload_md5_verified": true,
+  "main_video_playback_note": "Native DRIVE video embedded and export thumbnail verified; raw/composite video decoded locally. Interactive browser playback not exercised.",
+  "visual_review": "All 25 exported pages inspected. Summary-card overflow repaired; repaired page inspected in final export.",
+  "structure_checker_errors": 0,
+  "pdf_sha256": "7f22807675fa270e5f40dbb7ccc78173e11b0f799d3e20371044d48ed758b861",
+  "training_rerun": false,
+  "repo_slide_deliverable_used": false,
+  "primary_comparison": [
+    "0.01 (Z)",
+    "0.025 (G)"
+  ],
+  "findings_evidence": [
+    "Both tasks: all-eight success profiles",
+    "Cross-task F/E winner table",
+    "All 80 seed counts; opening-specific uniform failure at extremes"
+  ],
+  "report_sha256": "0a8bc5cd3605e29c02ff29077027d7d47fd2174542849e1f6765ab71b8c840cc",
+  "report_pages": 20
+}

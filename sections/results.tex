@@ -1,43 +1,69 @@
 \section{Results and interpretation}
-\subsection{Final performance and seed sensitivity}
-Table~\ref{tab:final} and Fig.~\ref{fig:success} summarize the fixed-endpoint results. All 80 runs completed the registered budget and all scheduled evaluations. Among the original A/B/C configurations, closing is consistently effective: the configuration means are 94.0\%, 95.6\%, and 94.0\%. B's 1.6-percentage-point advantage is small relative to the observed seed variation; these results do not justify a strong ranking for closing.
+\subsection{Primary comparison: clip 0.01 (Z) versus 0.025 (G)}
+We center the course's two-configuration comparison on Z and G, especially on opening, where they exhibit clearly different learning outcomes. This is a presentation choice made after inspecting the completed experiments, not a preregistered hypothesis or a change to any configuration. Each configuration retains five independent training seeds and its complete reward and two sanity-check curves (Figs.~\ref{fig:extremez} and~\ref{fig:lowmidg}). All eight configurations remain in the broader analysis.
 
-Opening has a different pattern. A reaches $91.6\%\pm14.5$ percentage points, exceeding B and C's common mean of 70.8\% by 20.8 points. B and C have much larger standard deviations, 42.1 and 40.4 points. B has one 0/50 seed; C has one 2/50 seed. Nevertheless, each also contains strong runs, so a single successful demonstration would conceal this instability. Conversely, A has a 33/50 seed and is not uniformly perfect. Within the original A/B/C comparison, the descriptive evidence favors A; with only five repetitions, we do not claim statistical significance or a globally optimal clipping range.
+On opening, Z reaches only $3.2\%\pm3.0$ official success, whereas G reaches $77.6\%\pm43.4$, a 74.4-percentage-point difference in observed means. The corresponding final all-state evaluation returns are $-0.504\pm0.110$ and $+0.519\pm0.620$. G is a substantially stronger observed configuration, but not a uniformly successful one: its seed counts are 48/50/49/47/0 out of 50, compared with Z's 4/0/1/2/1. On closing, the respective success means are $66.4\%\pm38.2$ and $80.4\%\pm21.2$; both contain successful policies, so the sharp good-versus-poor behavior is primarily an opening result.
+
+The two sanity checks contextualize this comparison. At the final opening update, mean approximate KL is 0.0055 for Z and 0.0125 for G, while clip fraction is 86.7\% and 77.8\%. On closing, KL is 0.0021 versus 0.0059 and clip fraction is 81.3\% versus 73.3\%. The narrower clip coincides with smaller measured policy changes and more ratios outside its narrower interval. This is consistent with overly restricted updates, but it does not prove the cause of failure. Clip fraction depends on the interval being measured, and PPO clipping is not a hard KL constraint. Neither diagnostic is itself a performance objective. Their full curves must be read together with reward and repeated-seed success, rather than treating one endpoint as a complete explanation.
+
+Figure~\ref{fig:zgvideo} illustrates the contrast at the same held-out initial state. Z times out after 400 actions with zero final normalized progress; G succeeds after 83 actions. This selected example explains observable behavior, not the aggregate effect size: the overall success comparison is 3.2\% versus 77.6\%, not 0\% versus 100\%.
+
+\clearpage
+\begin{figure}[p]
+\centering\includegraphics[width=\textwidth]{figures/config_z.pdf}
+\caption{Clip $\epsilon=0.01$ (Z): closing (left) and opening (right). Reward (a,b), approximate KL (c,d), and clip fraction (e,f); five-seed mean and sample SD.}
+\label{fig:extremez}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\textwidth]{figures/config_g.pdf}
+\caption{Clip $\epsilon=0.025$ (G): closing (left) and opening (right). Reward (a,b), approximate KL (c,d), and clip fraction (e,f); five-seed mean and sample SD.}
+\label{fig:lowmidg}
+\end{figure}
+\clearpage
+\subsection{Finding 1: performance is not monotonic in clipping range}
+The most direct evidence is the two complete success-versus-clip profiles in Fig.~\ref{fig:success}, with all numerical values in Table~\ref{tab:final}. Opening rises from 3.2\% at 0.01 to 99.6\% at 0.05, then falls to 0.4\% at 1.0; closing rises from 66.4\% at 0.01 to 97.6\% at 0.5 and falls to 75.2\% at 1.0. The smaller fluctuations between intermediate points need not be statistically distinguishable to observe that the full tested profiles are non-monotonic. Increasing clip is not consistently beneficial, and decreasing it is not consistently beneficial either. Z/G alone shows only one local contrast; the full eight-point sweep supports this broader conclusion.
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/zg_matched_rollout.png}
+\caption{Selected real opening rollouts: clip 0.01 (Z), left, and 0.025 (G), right; seed 2201, held-out initial state 30, final checkpoint 786,432. Each side contains both camera views. The successful side holds its final frame after 83 actions while the Z episode continues to 400. The synchronized native-speed video is embedded in the accompanying Google Slides.}
+\label{fig:zgvideo}
+\end{figure}
 
 \begin{table}[htbp]
 \centering\small
 \caption{Official final success rate (percent) and raw undiscounted episode return, each shown as five-seed mean $\pm$ sample SD. Success-rate SD is in percentage points. Each seed contributes 50 evaluation trials.}
-\label{tab:final}
-\input{tables/final_results}
+\label{tab:final}\input{tables/final_results}
 \end{table}
-
 \begin{figure}[htbp]
 \centering\includegraphics[width=\linewidth]{figures/final_success.pdf}
-\caption{Final success with all five individual seed values (blue points) and mean $\pm$ sample SD (orange diamonds). Horizontal jitter separates seeds; it is not a change in clip value. Error bars extending above 100\% are an untruncated descriptive SD, not a feasible probability or confidence interval.}
+\caption{Finding 1: final official success versus clipping range for both tasks. Dots are all five seeds; diamonds and bars are mean $\pm$ sample SD. Lines connect observed means to show the profile, not intermediate measurements. Clip values are ordered at equal display spacing. SD bars are untruncated and are not confidence intervals.}
 \label{fig:success}
 \end{figure}
 
+\subsection{Finding 2: the best observed clip differs between task settings}
+A cross-task comparison of the two observed winners is the most direct evidence (Table~\ref{tab:best}). Closing achieves its highest tested mean at clip 0.5 (E), $97.6\%\pm1.7$; opening achieves its highest at clip 0.05 (F), $99.6\%\pm0.9$. No tested value achieves the highest mean on both tasks. F closes at 89.2\%, while E opens at 71.6\%; thus selecting the best observed setting for one task does not select the best mean for the other. This describes the two task \emph{settings}, including their different scenes, rewards, and budgets; it does not isolate motion direction as the cause. Five seeds and a sequentially extended sweep do not establish significance, a unique population optimum, or a universally optimal clip.
+\begin{table}[htbp]
+\centering\small
+\caption{Finding 2: compare the observed winners on both tasks. Values are success percentages, mean $\pm$ sample SD over five seeds. Bold identifies the highest observed mean among all eight tested clips within a task.}
+\label{tab:best}
+\begin{tabular}{@{}lll@{}}\toprule
+Clip (group) & Closing & Opening\\\midrule
+0.05 (F) & $89.2\pm13.0$ & $\mathbf{99.6}\pm0.9$\\
+0.5 (E) & $\mathbf{97.6}\pm1.7$ & $71.6\pm43.5$\\\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{Teacher-requested extreme clips}
-$\epsilon=0.01$ (Z) and $\epsilon=1.0$ (D) reduce closing success to $66.4\%\pm38.2$ and $75.2\%\pm34.4$ percentage points. Their opening success is only $3.2\%\pm3.0$ and $0.4\%\pm0.9$. The five opening seeds for Z succeed in 4/0/1/2/1 of 50 trials; D succeeds in 0/0/0/1/0. No seeds or unsuccessful runs are removed. Thus the original advantage of 0.1 over 0.2--0.3 does not extrapolate to ``smaller is always better.''
+\subsection{Finding 3: clip affects reliability across training seeds}
+The most direct evidence is the complete seed-level success matrix (Fig.~\ref{fig:seeds}), rather than only group means. On opening, G contains four strong seeds (47--50 successes out of 50) and one 0/50 seed. F is consistently strong (50/50/50/49/50). B, C, and E each mix strong policies with a seed at 0/50, 2/50, and 0/50, respectively. At the two extremes, every opening seed is near failure: Z gives 4/0/1/2/1 and D gives 0/0/0/1/0. These outcomes distinguish mixed seed reliability from uniformly poor learning, even when both lower the mean.
 
-At the final update, Z's mean approximate KL is 0.0021 for closing and 0.0055 for opening; its clip fractions are 81.3\% and 86.7\%. D's corresponding KL values are 6.090 and 2.976, with clip fractions of 7.7\% and 8.5\%. These observations are consistent with overly restricted updates at the narrow extreme and large policy changes at the wide extreme, but do not establish a causal failure mechanism. The clip fraction depends on the interval itself: a small value for D is not evidence of stable learning. D still clips above ratio 2; its interval $[0,2]$ is not a completely unclipped objective. Full curves are in Figs.~\ref{fig:extremez} and~\ref{fig:extremed}.
+This pattern supports the claim that clipping range affects reliability as well as average performance. It does \emph{not} establish a smooth progression in which seeds fail one by one as clip changes. The same seed can behave differently across values, and the sweep samples only eight discrete values. Nor is ``all seeds fail at the extremes'' true for closing: Z still has a 50/50 seed, and D has three 50/50 seeds. The opening-specific extreme-failure pattern must not be generalized to both tasks.
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/seed_reliability.pdf}
+\caption{Finding 3: successful final evaluation trials out of 50 for every training seed and clipping range. Color encodes the same count in both tasks; each cell is one independently trained policy. All 80 policies are retained. The opening extremes are uniformly weak; closing extremes retain successful seeds.}
+\label{fig:seeds}
+\end{figure}
 
-\subsection{Additional intermediate values: 0.05 and 0.5}
-$\epsilon=0.05$ (F) reaches $99.6\%\pm0.9$ opening success, with seed counts 50/50/50/49/50 out of 50. This is 8.0 percentage points above A's observed mean, with less dispersion, but F's closing result falls to $89.2\%\pm13.0$ (47/50/50/35/41). $\epsilon=0.5$ (E) has the highest observed closing mean, $97.6\%\pm1.7$ (48/49/48/50/49), only 2.0 points above B. Its opening mean is $71.6\%\pm43.5$ (50/50/0/49/30), including a complete failure. Thus neither value dominates across both tasks. These comparisons are descriptive, with only five training repetitions per condition; the choice of new values followed earlier results and is not independent confirmation of an optimum. Full curves appear in Figs.~\ref{fig:midclipf} and~\ref{fig:midclipe}.
-
-\subsection{Probing between 0.01 and 0.05}
-$\epsilon=0.025$ (G) reaches $80.4\%\pm21.2$ closing success and $77.6\%\pm43.4$ opening success. Its five closing counts are 43/50/29/29/50; opening counts are 48/50/49/47/0, all out of 50. Thus four opening seeds succeed in at least 47 trials, while one fails all 50. The intermediate point improves substantially over 0.01 in observed mean but retains severe seed sensitivity, unlike the five consistently strong opening runs at 0.05. These data do not locate a precise transition or establish smooth improvement between the tested values. G was selected after the seven-group results; it is an exploratory extension, not independent confirmation of an optimum. All seeds and fixed endpoints are retained (Fig.~\ref{fig:lowmidg}).
-
-\subsection{Learning dynamics: early performance need not predict the endpoint}
-The opening A/B reward and diagnostic curves are in the right columns of Figs.~\ref{fig:configa} and~\ref{fig:configb}. At 589,824 steps, the mean all-state evaluation returns of A, B, and C are approximately 0.126, 0.198, and 0.375. At the endpoint they become 0.768, 0.490, and 0.579. Thus C leads at that earlier measured checkpoint but A finishes with the highest average return and success among A/B/C. The curves support discussing both learning progress and reliability, rather than reporting an early winner as the final result. They do not identify an exact convergence time between evaluations, nor demonstrate that longer training would improve the failed seeds.
-
-For closing (left columns of Figs.~\ref{fig:configa} and~\ref{fig:configb}), B has a larger mean evaluation return at the first checkpoint: A/B/C yield approximately 0.672/0.894/0.807 at 61,440 steps, converging to 0.987/0.993/0.991 at the endpoint. This is consistent with useful early differences becoming small in final success. Close-task return can stay high even when a drawer stops slightly short of the strict completion threshold. Configuration C's two-task curves are retained in Fig.~\ref{fig:c}, including its poor opening seed.
-
-\subsection{Connecting reward to policy-update diagnostics}
-The final-update mean approximate KL increases with clip: A/B/C give about 0.033/\allowbreak0.127/\allowbreak0.217 for closing and 0.069/0.169/0.277 for opening. This observation is consistent with looser surrogate clipping allowing larger updates. It does not prove that a KL spike caused a particular failure. The diagnostics aggregate across seeds, and some large-clip seeds succeed. A smaller measured KL is also not itself a success criterion.
-
-The corresponding final clipping fractions are roughly 58.7\%/56.9\%/52.3\% for closing and 66.0\%/60.4\%/55.9\% for opening. Higher fractions for A partly reflect its narrower interval. Even a large fraction does not mean that all of those gradients vanish: the minimum in the surrogate depends on advantage sign, and the critic updates shared projections. We therefore interpret the two checks jointly with reward and seed-level outcomes. The useful finding is that the A opening condition has a better final mean and less seed dispersion than B/C, not that either diagnostic must be minimized.
+\subsection{What the three findings jointly establish}
+Z/G supplies an interpretable course comparison of poor and stronger learning, with reward, two diagnostics, and a matched rollout. The broader sweep provides three distinct views: the full mean profiles establish non-monotonicity; the cross-task winner table establishes different best observed settings; and individual seed outcomes establish reliability differences. Together, they support selecting and assessing clipping range by \emph{task-specific performance and seed reliability}, rather than assuming a larger or smaller clip is universally better. Diagnostics provide update context and videos illustrate behavior; neither replaces repeated-run outcome evidence. The remaining A/B/C/D/E/F results are therefore necessary evidence, not discarded experiments.
 
 \subsection{A failure with positive reward}
 Figure~\ref{fig:failure} shows a controlled illustration using the final opening policies for A and C, seed 2201, and the same held-out initial state 30. A succeeds in 34 actions. C times out at 400 actions with final normalized progress about 0.889 and return $+0.557$; A's return is $+0.896$. The failed episode therefore makes substantial rewarded progress without satisfying the native success predicate. It illustrates why shaped return and official success must be reported separately. These examples were selected after evaluation to explain a failure; they are not additional statistical evidence or a replacement for all-state results.
