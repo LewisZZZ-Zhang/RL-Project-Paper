@@ -20,7 +20,7 @@
 \medskip
 \begin{itemize}
 \item One PPO implementation; two LIBERO drawer tasks, trained separately.
-\item A: $\epsilon=0.1$; B: $0.2$; C: $0.3$; Z: $0.01$; G: $0.025$; F: $0.05$; E: $0.5$; D: $1.0$.
+\item Clip: 0.01~(Z), 0.025~(G), 0.05~(F), 0.1~(A),\\0.2~(B), 0.3~(C), 0.5~(E), 1.0~(D).
 \item Fixed architecture, reward, and budget within each task.
 \item Five training seeds per condition; retain every failure.
 \end{itemize}
@@ -88,14 +88,14 @@
 \begin{frame}{Final success: a task-dependent pattern}
 \centering\includegraphics[width=.91\linewidth]{final_success.pdf}\par\medskip
 \small
-Best observed means: E=0.5 closes at97.6\%; F=0.05 opens at99.6\%.\\
+Best observed means: 0.5 (E) closes at97.6\%; 0.05 (F) opens at99.6\%.\\
 Points: five seeds. Diamonds: mean $\pm$ sample SD; not confidence intervals.
 \end{frame}
 \begin{frame}{Learning curves and sanity checks}
 \begin{columns}
 \column{.49\textwidth}
 \textbf{Opening reward: ranking changes}\\\small
-At 589,824 steps, A/B/C evaluation returns are 0.126/0.198/0.375.\\[5pt]
+For clips 0.1 (A), 0.2 (B), 0.3 (C), returns at 589,824 steps are 0.126/0.198/0.375.\\[5pt]
 At the endpoint: 0.768/0.490/0.579.\\[8pt]
 An earlier reward advantage is not a guaranteed final advantage.
 \column{.49\textwidth}
@@ -108,8 +108,8 @@ Intervals differ between groups. Neither metric alone defines policy quality.
 \end{frame}
 \begin{frame}{A failure can still receive positive reward}
 \begin{columns}
-\column{.49\textwidth}\includegraphics[width=\linewidth]{open-a-end.png}\\\small A: success, 34 actions; return $+0.896$.
-\column{.49\textwidth}\includegraphics[width=\linewidth]{open-c-end.png}\\\small C: timeout, 400 actions; return $+0.557$.
+\column{.49\textwidth}\includegraphics[width=\linewidth]{open-a-end.png}\\\small Clip 0.1 (A): success, 34 actions; return $+0.896$.
+\column{.49\textwidth}\includegraphics[width=\linewidth]{open-c-end.png}\\\small Clip 0.3 (C): timeout, 400 actions; return $+0.557$.
 \end{columns}
 \medskip\small
 Same final opening checkpoint, seed2201, held-out initial state30. C reaches about 88.9\% progress but misses the official success threshold. These cases illustrate a failure; all five seeds remain in the statistics.
@@ -123,7 +123,7 @@ Same final opening checkpoint, seed2201, held-out initial state30. C reaches abo
 \item Parallelism changed during execution; compare environment steps, not wall-time rankings.
 \end{itemize}
 \medskip\large
-\textcolor{ink}{G=0.025 opens at77.6\%, yet includes a zero-success seed.}
+\textcolor{ink}{0.025 (G) opens at77.6\%, yet includes a zero-success seed.}
 \end{frame}
 \begin{frame}{Evidence and sources}
 \small

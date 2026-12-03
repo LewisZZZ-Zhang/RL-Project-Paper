@@ -64,3 +64,5 @@ python3 -m venv .venv
 Codex 参与代码、验证、图表和正文制作；具体外部代码与生成式 AI 使用在论文附录中披露。
 
 Figure organization: `figures/config_{z,g,f,a,b,c,e,d}.pdf` (and PNG) contains one configuration per figure, ordered by clip. Left/right columns are closing/opening; rows are reward, approximate KL and clipping fraction. `final_success.pdf` is the separate cross-configuration summary.
+
+Presentation labels put the parameter first, for example `clip = 0.05 (F)`. Figures and tables follow increasing clip order; historical configuration letters and artifact filenames remain unchanged.

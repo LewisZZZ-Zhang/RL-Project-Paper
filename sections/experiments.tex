@@ -19,13 +19,13 @@ Learning rate / optimizer & $3\times10^{-4}$, constant; Adam\\
 Discount / GAE & $\gamma=0.99$, $\lambda=0.95$\\
 Value / entropy coefficient & 0.5 / 0; value clipping disabled\\
 Gradient norm / target KL & Maximum norm 0.5; no target-KL early stop\\
-Clip configurations & Z: 0.01; G: 0.025; F: 0.05; A: 0.1; B: 0.2; C: 0.3; E: 0.5; D: 1.0\\
+Clip configurations & 0.01 (Z); 0.025 (G); 0.05 (F); 0.1 (A); 0.2 (B); 0.3 (C); 0.5 (E); 1.0 (D)\\
 Training budget & Closing: 249,856; opening: 786,432 environment steps\\
 Repetitions & 5 seeds per condition; 16 conditions; 80 independent policies\\\bottomrule
 \end{tabularx}
 \end{table}
 
-Budgets and rewards were selected during separate, single-seed preliminary development using only the 30 training initial states. The chosen preliminary sources were PV01 for closing and PV04A for opening; their 27/30 and 13/30 development outcomes are not formal five-seed results. They supplied hyperparameters, not weights. We froze the original A/B/C protocol before launching it; the teacher-requested Z/D extension was frozen separately after observing A/B/C. E/F were frozen after the five-group results. G ($\epsilon=0.025$) was then chosen between 0.01 and 0.05 after observing seven groups. The eight-point sweep was developed sequentially rather than jointly preregistered. We retained the initially chosen budgets even when formal outcomes were poor. This study does not isolate the causal benefit of the shaping reward or encoder, because those components are not ablated in the formal matrix.
+Budgets and rewards were selected during separate, single-seed preliminary development using only the 30 training initial states. The chosen preliminary sources were PV01 for closing and PV04A for opening; their 27/30 and 13/30 development outcomes are not formal five-seed results. They supplied hyperparameters, not weights. We froze the original A/B/C protocol before launching it; the teacher-requested Z/D extension was frozen separately after observing A/B/C. E/F were frozen after the five-group results. $\epsilon=0.025$ (G) was then chosen between 0.01 and 0.05 after observing seven groups. The eight-point sweep was developed sequentially rather than jointly preregistered. We retained the initially chosen budgets even when formal outcomes were poor. This study does not isolate the causal benefit of the shaping reward or encoder, because those components are not ablated in the formal matrix.
 
 Closing uses 61 rollouts and opening 192, giving 4,880 and 15,360 minibatch updates per run. Different budgets make cross-task sample-efficiency claims inappropriate; within each task the budget is identical across Z/G/F/A/B/C/E/D. Checkpoints are saved after complete PPO updates at closing steps 61,440/122,880/184,320/249,856, and opening steps 196,608/393,216/589,824/786,432. These counts follow the 4,096-transition rollout grid rather than round decimal step counts.
 

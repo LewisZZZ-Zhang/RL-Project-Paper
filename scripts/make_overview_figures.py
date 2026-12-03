@@ -84,7 +84,7 @@ def teaser():
     for i,(group,eps,col) in enumerate(entries):
         x=4.28+(i%4)*.92;y=1.35-(i//4)*.52
         box(ax,x,y,.82,.43,fill=col,edge=col)
-        text(ax,x+.41,y+.215,f'{group} {eps}',size=10,color='white',weight='bold')
+        text(ax,x+.41,y+.215,f'{eps} ({group})',size=9,color='white',weight='bold')
     text(ax,6.08,.56,'2 tasks × 8 clips × 5 seeds = 80 runs',size=12,weight='bold')
     text(ax,4.28,.20,'*Model, reward and budget fixed within each task.',size=10,color=MUTED,ha='left')
     rows=list(csv.DictReader((ROOT/'data/final_groups.csv').open()))
@@ -93,7 +93,7 @@ def teaser():
     text(ax,11.65,3.28,'Open (%)',size=12,color=ORANGE)
     for i,(g,eps,_) in enumerate(entries):
         y=2.96-i*.29
-        text(ax,8.47,y,f'{g}  {eps}',size=11,ha='left')
+        text(ax,8.47,y,f'{eps} ({g})',size=11,ha='left')
         for task,x,col in [('close',9.38,BLUE),('open',10.98,ORANGE)]:
             value=100*float(next(row for row in rows if row['condition']==f'{g}-{task}')['success_rate_mean'])
             ax.add_patch(Rectangle((x,y-.07),.78,.14,facecolor=GRAY,edgecolor='none'))
