@@ -85,7 +85,7 @@ for g,e in order:
    if row==0:
     line(ax,d['curves']['training_return'],'Training · 30-start pool',P);line(ax,d['curves']['evaluation_return'],'Evaluation · all 50',O,'--');line(ax,hold(d),'Held-out subset · 20',T,':');ax.set_title(t.capitalize(),fontsize=12)
    else:line(ax,d['curves'][k],'',P,scale=100 if row==2 else 1)
-   ax.set_ylabel(['Return','Approx. KL','Clip (%)'][row],fontsize=11);ax.tick_params(labelsize=10);ax.grid(alpha=.18);apply_scale(ax,k,tag=f'slides/config_{g}/{t}/{k}')
+   ax.set_ylabel(['Return','Approx. KL','Clip (%)'][row],fontsize=11);ax.tick_params(labelsize=10);ax.grid(alpha=.18);apply_scale(ax,k,task=t,tag=f'slides/config_{g}/{t}/{k}')
   axs[2,col].set_xlabel('Environment steps (thousands)',fontsize=11)
  fig.legend(*axs[0,0].get_legend_handles_labels(),loc='outside upper center',ncol=3,fontsize=9,frameon=False)
  save(fig,'config_'+g.lower())

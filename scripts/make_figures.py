@@ -54,7 +54,7 @@ def panels(conditions, stem):
                 ax.set_ylabel('Approximate KL' if key == 'approx_kl' else 'Clip fraction (%)')
             ax.grid(alpha=.2)
             ax.spines[['top', 'right']].set_visible(False)
-            apply_scale(ax, key, tag=f'{stem}:{col}:{key}')
+            apply_scale(ax, key, task=run['id'].split('-')[1], tag=f'{stem}:{col}:{key}')
             ax.set_title(f"({chr(97 + row * 2 + col)}) clip = {run['clip']} ({run['id'].split('-')[0]}) — {run['id'].split('-')[1].capitalize()}" + (' — reward' if row == 0 else ''))
         axes[2, col].set_xlabel('Environment steps (thousands)')
     fig.legend(*axes[0,0].get_legend_handles_labels(),loc='outside upper center',ncol=3,fontsize=7,frameon=False)
@@ -83,7 +83,7 @@ def individual_panels():
                     ax.lines[-1].set_linestyle(':');ax.lines[-1].set_marker('s');fig.legend(*ax.get_legend_handles_labels(),loc='outside upper center',ncol=1,fontsize=7,frameon=False)
                 else:
                     series(ax,run['curves'][metric],'','#196b95',scale=100 if metric=='clip_fraction' else 1)
-                apply_scale(ax,metric,tag=f'individual/{condition}/{stem}')
+                apply_scale(ax,metric,task=task,tag=f'individual/{condition}/{stem}')
                 ax.set(title=f"clip = {run['clip']} ({group}) — {task.capitalize()}",xlabel='Environment steps (thousands)',ylabel=label)
                 ax.grid(alpha=.2);ax.spines[['top','right']].set_visible(False)
                 for ext in ['pdf','png']:fig.savefig(folder/f'{stem}.{ext}',dpi=180,metadata={'CreationDate':None} if ext=='pdf' else None)

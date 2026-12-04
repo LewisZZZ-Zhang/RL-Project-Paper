@@ -2,18 +2,24 @@
   "passed": true,
   "paper_axes_verified": 98,
   "slide_axes_verified": 53,
-  "x_limits_thousands": [
-    0.0,
-    800.0
-  ],
+  "x_limits_thousands": {
+    "close": [
+      0.0,
+      250.0
+    ],
+    "open": [
+      0.0,
+      800.0
+    ]
+  },
   "y_limits": {
     "return": [
       -1.0,
       1.5
     ],
     "approx_kl": [
-      -20.0,
-      60.0
+      0.0,
+      5.0
     ],
     "clip_fraction": [
       0.0,
@@ -38,6 +44,7 @@
       87.8974300595987
     ]
   },
+  "kl_display_truncation_disclosed": true,
   "all_imported_bytes_preserved": true,
   "curve_data_sha256": {
     "data/curves/A-close/data.json": "befb4f053164b898cc964c58821e126670f7c3548ff4c768fdc063fb7bb61165",
