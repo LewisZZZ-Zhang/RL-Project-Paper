@@ -17,10 +17,6 @@
       -1.0,
       1.5
     ],
-    "approx_kl": [
-      0.0,
-      5.0
-    ],
     "clip_fraction": [
       0.0,
       100.0
@@ -44,7 +40,41 @@
       87.8974300595987
     ]
   },
-  "kl_display_truncation_disclosed": true,
+  "kl_scale_by_configuration": {
+    "Z": [
+      0.0,
+      0.0075
+    ],
+    "G": [
+      0.0,
+      0.02
+    ],
+    "F": [
+      0.0,
+      0.04
+    ],
+    "A": [
+      0.0,
+      0.1
+    ],
+    "B": [
+      0.0,
+      0.3
+    ],
+    "C": [
+      0.0,
+      0.7500000000000001
+    ],
+    "E": [
+      -1.0,
+      5.0
+    ],
+    "D": [
+      -30.0,
+      60.0
+    ]
+  },
+  "kl_full_sd_envelopes_visible": true,
   "all_imported_bytes_preserved": true,
   "curve_data_sha256": {
     "data/curves/A-close/data.json": "befb4f053164b898cc964c58821e126670f7c3548ff4c768fdc063fb7bb61165",

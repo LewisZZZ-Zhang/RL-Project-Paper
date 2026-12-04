@@ -55,7 +55,7 @@ for g,c in [('Z',G),('G',P)]:
  d=data(g)
  for ax,k in zip(axs,['approx_kl','clip_fraction']):line(ax,d['curves'][k],f"ε = {d['clip']}",c,scale=100 if k=='clip_fraction' else 1)
 for ax,title in zip(axs,['Approximate KL','Clip fraction (%)']):ax.set(title=title,xlabel='Environment steps (thousands)',xlim=(0,786.432));ax.legend(ncol=2);ax.grid(alpha=.18)
-for ax,k in zip(axs,['approx_kl','clip_fraction']):apply_scale(ax,k,tag=f'slides/diagnostics/{k}')
+for ax,k in zip(axs,['approx_kl','clip_fraction']):apply_scale(ax,k,groups=('Z','G'),tag=f'slides/diagnostics/{k}')
 save(fig,'diagnostics')
 # Analytic single-sample PPO objective: illustrative A=+/-1 and epsilon=.2.
 x=np.linspace(.4,1.6,401);eps=.2
@@ -85,7 +85,7 @@ for g,e in order:
    if row==0:
     line(ax,d['curves']['training_return'],'Training · 30-start pool',P);line(ax,d['curves']['evaluation_return'],'Evaluation · all 50',O,'--');line(ax,hold(d),'Held-out subset · 20',T,':');ax.set_title(t.capitalize(),fontsize=12)
    else:line(ax,d['curves'][k],'',P,scale=100 if row==2 else 1)
-   ax.set_ylabel(['Return','Approx. KL','Clip (%)'][row],fontsize=11);ax.tick_params(labelsize=10);ax.grid(alpha=.18);apply_scale(ax,k,task=t,tag=f'slides/config_{g}/{t}/{k}')
+   ax.set_ylabel(['Return','Approx. KL','Clip (%)'][row],fontsize=11);ax.tick_params(labelsize=10);ax.grid(alpha=.18);apply_scale(ax,k,task=t,groups=(g,),tag=f'slides/config_{g}/{t}/{k}')
   axs[2,col].set_xlabel('Environment steps (thousands)',fontsize=11)
  fig.legend(*axs[0,0].get_legend_handles_labels(),loc='outside upper center',ncol=3,fontsize=9,frameon=False)
  save(fig,'config_'+g.lower())

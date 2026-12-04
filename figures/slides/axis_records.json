@@ -29,8 +29,7 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": []
   },
   {
     "panel": "slides/smallest_rewards/1",
@@ -62,8 +61,7 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": []
   },
   {
     "panel": "slides/diagnostics/approx_kl",
@@ -74,7 +72,7 @@
     ],
     "ylim": [
       0.0,
-      5.0
+      0.02
     ],
     "xticks": [
       0.0,
@@ -85,18 +83,20 @@
     ],
     "yticks": [
       0.0,
-      1.0,
-      2.0,
-      3.0,
-      4.0,
-      5.0
+      0.004,
+      0.008,
+      0.012,
+      0.016,
+      0.02
     ],
     "xscale": "linear",
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": 0.013129298388957978,
-    "marked_above_axis": false
+    "groups": [
+      "Z",
+      "G"
+    ]
   },
   {
     "panel": "slides/diagnostics/clip_fraction",
@@ -127,8 +127,10 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "Z",
+      "G"
+    ]
   },
   {
     "panel": "slides/budget_ranking",
@@ -160,8 +162,7 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": []
   },
   {
     "panel": "slides/config_Z/close/reward",
@@ -194,8 +195,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "Z"
+    ]
   },
   {
     "panel": "slides/config_Z/close/approx_kl",
@@ -206,7 +208,7 @@
     ],
     "ylim": [
       0.0,
-      5.0
+      0.0075
     ],
     "xticks": [
       0.0,
@@ -218,18 +220,19 @@
     ],
     "yticks": [
       0.0,
-      1.0,
-      2.0,
-      3.0,
-      4.0,
-      5.0
+      0.0015,
+      0.003,
+      0.0045000000000000005,
+      0.006,
+      0.0075
     ],
     "xscale": "linear",
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": 0.002118628635071218,
-    "marked_above_axis": false
+    "groups": [
+      "Z"
+    ]
   },
   {
     "panel": "slides/config_Z/close/clip_fraction",
@@ -261,8 +264,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "Z"
+    ]
   },
   {
     "panel": "slides/config_Z/open/reward",
@@ -294,8 +298,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "Z"
+    ]
   },
   {
     "panel": "slides/config_Z/open/approx_kl",
@@ -306,7 +311,7 @@
     ],
     "ylim": [
       0.0,
-      5.0
+      0.0075
     ],
     "xticks": [
       0.0,
@@ -317,18 +322,19 @@
     ],
     "yticks": [
       0.0,
-      1.0,
-      2.0,
-      3.0,
-      4.0,
-      5.0
+      0.0015,
+      0.003,
+      0.0045000000000000005,
+      0.006,
+      0.0075
     ],
     "xscale": "linear",
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": 0.005534710176289081,
-    "marked_above_axis": false
+    "groups": [
+      "Z"
+    ]
   },
   {
     "panel": "slides/config_Z/open/clip_fraction",
@@ -359,8 +365,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "Z"
+    ]
   },
   {
     "panel": "slides/config_G/close/reward",
@@ -393,8 +400,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "G"
+    ]
   },
   {
     "panel": "slides/config_G/close/approx_kl",
@@ -405,7 +413,7 @@
     ],
     "ylim": [
       0.0,
-      5.0
+      0.02
     ],
     "xticks": [
       0.0,
@@ -417,18 +425,19 @@
     ],
     "yticks": [
       0.0,
-      1.0,
-      2.0,
-      3.0,
-      4.0,
-      5.0
+      0.004,
+      0.008,
+      0.012,
+      0.016,
+      0.02
     ],
     "xscale": "linear",
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": 0.005987911392003298,
-    "marked_above_axis": false
+    "groups": [
+      "G"
+    ]
   },
   {
     "panel": "slides/config_G/close/clip_fraction",
@@ -460,8 +469,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "G"
+    ]
   },
   {
     "panel": "slides/config_G/open/reward",
@@ -493,8 +503,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "G"
+    ]
   },
   {
     "panel": "slides/config_G/open/approx_kl",
@@ -505,7 +516,7 @@
     ],
     "ylim": [
       0.0,
-      5.0
+      0.02
     ],
     "xticks": [
       0.0,
@@ -516,18 +527,19 @@
     ],
     "yticks": [
       0.0,
-      1.0,
-      2.0,
-      3.0,
-      4.0,
-      5.0
+      0.004,
+      0.008,
+      0.012,
+      0.016,
+      0.02
     ],
     "xscale": "linear",
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": 0.013129298388957978,
-    "marked_above_axis": false
+    "groups": [
+      "G"
+    ]
   },
   {
     "panel": "slides/config_G/open/clip_fraction",
@@ -558,8 +570,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "G"
+    ]
   },
   {
     "panel": "slides/config_F/close/reward",
@@ -592,8 +605,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "F"
+    ]
   },
   {
     "panel": "slides/config_F/close/approx_kl",
@@ -604,7 +618,7 @@
     ],
     "ylim": [
       0.0,
-      5.0
+      0.04
     ],
     "xticks": [
       0.0,
@@ -616,18 +630,19 @@
     ],
     "yticks": [
       0.0,
-      1.0,
-      2.0,
-      3.0,
-      4.0,
-      5.0
+      0.008,
+      0.016,
+      0.024,
+      0.032,
+      0.04
     ],
     "xscale": "linear",
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": 0.014599959552288055,
-    "marked_above_axis": false
+    "groups": [
+      "F"
+    ]
   },
   {
     "panel": "slides/config_F/close/clip_fraction",
@@ -659,8 +674,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "F"
+    ]
   },
   {
     "panel": "slides/config_F/open/reward",
@@ -692,8 +708,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "F"
+    ]
   },
   {
     "panel": "slides/config_F/open/approx_kl",
@@ -704,7 +721,7 @@
     ],
     "ylim": [
       0.0,
-      5.0
+      0.04
     ],
     "xticks": [
       0.0,
@@ -715,18 +732,19 @@
     ],
     "yticks": [
       0.0,
-      1.0,
-      2.0,
-      3.0,
-      4.0,
-      5.0
+      0.008,
+      0.016,
+      0.024,
+      0.032,
+      0.04
     ],
     "xscale": "linear",
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": 0.030185535177588464,
-    "marked_above_axis": false
+    "groups": [
+      "F"
+    ]
   },
   {
     "panel": "slides/config_F/open/clip_fraction",
@@ -757,8 +775,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "F"
+    ]
   },
   {
     "panel": "slides/config_A/close/reward",
@@ -791,8 +810,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "A"
+    ]
   },
   {
     "panel": "slides/config_A/close/approx_kl",
@@ -803,7 +823,7 @@
     ],
     "ylim": [
       0.0,
-      5.0
+      0.1
     ],
     "xticks": [
       0.0,
@@ -815,18 +835,19 @@
     ],
     "yticks": [
       0.0,
-      1.0,
-      2.0,
-      3.0,
-      4.0,
-      5.0
+      0.02,
+      0.04,
+      0.06,
+      0.08,
+      0.1
     ],
     "xscale": "linear",
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": 0.035949724912643435,
-    "marked_above_axis": false
+    "groups": [
+      "A"
+    ]
   },
   {
     "panel": "slides/config_A/close/clip_fraction",
@@ -858,8 +879,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "A"
+    ]
   },
   {
     "panel": "slides/config_A/open/reward",
@@ -891,8 +913,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "A"
+    ]
   },
   {
     "panel": "slides/config_A/open/approx_kl",
@@ -903,7 +926,7 @@
     ],
     "ylim": [
       0.0,
-      5.0
+      0.1
     ],
     "xticks": [
       0.0,
@@ -914,18 +937,19 @@
     ],
     "yticks": [
       0.0,
-      1.0,
-      2.0,
-      3.0,
-      4.0,
-      5.0
+      0.02,
+      0.04,
+      0.06,
+      0.08,
+      0.1
     ],
     "xscale": "linear",
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": 0.06923358738422394,
-    "marked_above_axis": false
+    "groups": [
+      "A"
+    ]
   },
   {
     "panel": "slides/config_A/open/clip_fraction",
@@ -956,8 +980,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "A"
+    ]
   },
   {
     "panel": "slides/config_B/close/reward",
@@ -990,8 +1015,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "B"
+    ]
   },
   {
     "panel": "slides/config_B/close/approx_kl",
@@ -1002,7 +1028,7 @@
     ],
     "ylim": [
       0.0,
-      5.0
+      0.3
     ],
     "xticks": [
       0.0,
@@ -1014,18 +1040,19 @@
     ],
     "yticks": [
       0.0,
-      1.0,
-      2.0,
-      3.0,
-      4.0,
-      5.0
+      0.06,
+      0.12,
+      0.18,
+      0.24,
+      0.3
     ],
     "xscale": "linear",
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": 0.12663069665431975,
-    "marked_above_axis": false
+    "groups": [
+      "B"
+    ]
   },
   {
     "panel": "slides/config_B/close/clip_fraction",
@@ -1057,8 +1084,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "B"
+    ]
   },
   {
     "panel": "slides/config_B/open/reward",
@@ -1090,8 +1118,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "B"
+    ]
   },
   {
     "panel": "slides/config_B/open/approx_kl",
@@ -1102,7 +1131,7 @@
     ],
     "ylim": [
       0.0,
-      5.0
+      0.3
     ],
     "xticks": [
       0.0,
@@ -1113,18 +1142,19 @@
     ],
     "yticks": [
       0.0,
-      1.0,
-      2.0,
-      3.0,
-      4.0,
-      5.0
+      0.06,
+      0.12,
+      0.18,
+      0.24,
+      0.3
     ],
     "xscale": "linear",
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": 0.18205361664295197,
-    "marked_above_axis": false
+    "groups": [
+      "B"
+    ]
   },
   {
     "panel": "slides/config_B/open/clip_fraction",
@@ -1155,8 +1185,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "B"
+    ]
   },
   {
     "panel": "slides/config_C/close/reward",
@@ -1189,8 +1220,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "C"
+    ]
   },
   {
     "panel": "slides/config_C/close/approx_kl",
@@ -1201,7 +1233,7 @@
     ],
     "ylim": [
       0.0,
-      5.0
+      0.7500000000000001
     ],
     "xticks": [
       0.0,
@@ -1213,18 +1245,19 @@
     ],
     "yticks": [
       0.0,
-      1.0,
-      2.0,
-      3.0,
-      4.0,
-      5.0
+      0.15000000000000002,
+      0.30000000000000004,
+      0.45000000000000007,
+      0.6000000000000001,
+      0.7500000000000001
     ],
     "xscale": "linear",
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": 0.24658890962600707,
-    "marked_above_axis": false
+    "groups": [
+      "C"
+    ]
   },
   {
     "panel": "slides/config_C/close/clip_fraction",
@@ -1256,8 +1289,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "C"
+    ]
   },
   {
     "panel": "slides/config_C/open/reward",
@@ -1289,8 +1323,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "C"
+    ]
   },
   {
     "panel": "slides/config_C/open/approx_kl",
@@ -1301,7 +1336,7 @@
     ],
     "ylim": [
       0.0,
-      5.0
+      0.7500000000000001
     ],
     "xticks": [
       0.0,
@@ -1312,18 +1347,19 @@
     ],
     "yticks": [
       0.0,
-      1.0,
-      2.0,
-      3.0,
-      4.0,
-      5.0
+      0.15000000000000002,
+      0.30000000000000004,
+      0.45000000000000007,
+      0.6000000000000001,
+      0.7500000000000001
     ],
     "xscale": "linear",
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": 0.42843017578125,
-    "marked_above_axis": false
+    "groups": [
+      "C"
+    ]
   },
   {
     "panel": "slides/config_C/open/clip_fraction",
@@ -1354,8 +1390,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "C"
+    ]
   },
   {
     "panel": "slides/config_E/close/reward",
@@ -1388,8 +1425,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "E"
+    ]
   },
   {
     "panel": "slides/config_E/close/approx_kl",
@@ -1399,7 +1437,7 @@
       250.0
     ],
     "ylim": [
-      0.0,
+      -1.0,
       5.0
     ],
     "xticks": [
@@ -1411,6 +1449,7 @@
       250.0
     ],
     "yticks": [
+      -1.0,
       0.0,
       1.0,
       2.0,
@@ -1422,8 +1461,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": 0.7298781752586365,
-    "marked_above_axis": false
+    "groups": [
+      "E"
+    ]
   },
   {
     "panel": "slides/config_E/close/clip_fraction",
@@ -1455,8 +1495,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "E"
+    ]
   },
   {
     "panel": "slides/config_E/open/reward",
@@ -1488,8 +1529,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "E"
+    ]
   },
   {
     "panel": "slides/config_E/open/approx_kl",
@@ -1499,7 +1541,7 @@
       800.0
     ],
     "ylim": [
-      0.0,
+      -1.0,
       5.0
     ],
     "xticks": [
@@ -1510,6 +1552,7 @@
       800.0
     ],
     "yticks": [
+      -1.0,
       0.0,
       1.0,
       2.0,
@@ -1521,8 +1564,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": 1.7852782249450683,
-    "marked_above_axis": false
+    "groups": [
+      "E"
+    ]
   },
   {
     "panel": "slides/config_E/open/clip_fraction",
@@ -1553,8 +1597,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "E"
+    ]
   },
   {
     "panel": "slides/config_D/close/reward",
@@ -1587,8 +1632,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "D"
+    ]
   },
   {
     "panel": "slides/config_D/close/approx_kl",
@@ -1598,8 +1644,8 @@
       250.0
     ],
     "ylim": [
-      0.0,
-      5.0
+      -30.0,
+      60.0
     ],
     "xticks": [
       0.0,
@@ -1610,19 +1656,21 @@
       250.0
     ],
     "yticks": [
+      -30.0,
+      -15.0,
       0.0,
-      1.0,
-      2.0,
-      3.0,
-      4.0,
-      5.0
+      15.0,
+      30.0,
+      45.0,
+      60.0
     ],
     "xscale": "linear",
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": 6.089782571792602,
-    "marked_above_axis": true
+    "groups": [
+      "D"
+    ]
   },
   {
     "panel": "slides/config_D/close/clip_fraction",
@@ -1654,8 +1702,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "close",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "D"
+    ]
   },
   {
     "panel": "slides/config_D/open/reward",
@@ -1687,8 +1736,9 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "D"
+    ]
   },
   {
     "panel": "slides/config_D/open/approx_kl",
@@ -1698,8 +1748,8 @@
       800.0
     ],
     "ylim": [
-      0.0,
-      5.0
+      -30.0,
+      60.0
     ],
     "xticks": [
       0.0,
@@ -1709,19 +1759,21 @@
       800.0
     ],
     "yticks": [
+      -30.0,
+      -15.0,
       0.0,
-      1.0,
-      2.0,
-      3.0,
-      4.0,
-      5.0
+      15.0,
+      30.0,
+      45.0,
+      60.0
     ],
     "xscale": "linear",
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": 18.085579490661623,
-    "marked_above_axis": true
+    "groups": [
+      "D"
+    ]
   },
   {
     "panel": "slides/config_D/open/clip_fraction",
@@ -1752,7 +1804,8 @@
     "yscale": "linear",
     "time_axis": true,
     "task": "open",
-    "peak_mean": null,
-    "marked_above_axis": false
+    "groups": [
+      "D"
+    ]
   }
 ]
