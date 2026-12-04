@@ -23,7 +23,7 @@ def main():
         if path.startswith(prefix):
             tail = path[len(prefix):]
             if path.endswith(('.pdf', '.png')):
-                destination = 'figures/individual/' + tail
+                destination = 'evidence/original_individual/' + tail
             else:
                 destination = 'data/curves/' + tail
         elif path in ['doc/final_report/evidence/eightclip/final_groups.csv', 'doc/final_report/evidence/eightclip/final_per_seed.csv',
@@ -51,7 +51,7 @@ def main():
         target.write_bytes(content)
         imported.append(dict(source_path=path, destination=destination, sha256=hashlib.sha256(content).hexdigest()))
     assert len(list((ROOT / 'data/audits').glob('*.json'))) == 80
-    assert len(list((ROOT / 'figures/individual').rglob('*.pdf'))) == 48
+    assert len(list((ROOT / 'evidence/original_individual').rglob('*.pdf'))) == 48
     manifest = dict(repository=source['repository'], commit=commit, files=imported)
     (ROOT / 'evidence/import_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     source['artifacts_imported'] = True

@@ -5,6 +5,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
+from figure_scales import apply_scale, AXIS_RECORDS, X_LIMITS, Y_LIMITS
 
 ROOT = Path(__file__).resolve().parents[1]
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9, 'axes.titlesize': 10,
@@ -45,7 +46,7 @@ def panels(conditions, stem):
                 series(ax, heldout, 'Held-out test (IDs 30–49)', '#487b3d', markers=True)
                 ax.lines[-1].set_linestyle(':')
                 ax.lines[-1].set_marker('s')
-                ax.legend(loc='upper left', fontsize=7)
+                # One legend above the panels keeps curves unobscured.
 
                 ax.set_ylabel('Mean episode return')
             else:
@@ -53,18 +54,40 @@ def panels(conditions, stem):
                 ax.set_ylabel('Approximate KL' if key == 'approx_kl' else 'Clip fraction (%)')
             ax.grid(alpha=.2)
             ax.spines[['top', 'right']].set_visible(False)
-            ax.set_xlim(0, run['endpoint'] / 1000)
+            apply_scale(ax, key, tag=f'{stem}:{col}:{key}')
             ax.set_title(f"({chr(97 + row * 2 + col)}) clip = {run['clip']} ({run['id'].split('-')[0]}) — {run['id'].split('-')[1].capitalize()}" + (' — reward' if row == 0 else ''))
         axes[2, col].set_xlabel('Environment steps (thousands)')
-    # Task budgets remain explicit; equalize scales only for any same-task inputs.
-    if conditions[0].split('-')[1] == conditions[1].split('-')[1]:
-        for row in range(3):
-            limits = [ax.get_ylim() for ax in axes[row]]
-            low = min(v[0] for v in limits); high = max(v[1] for v in limits)
-            for ax in axes[row]: ax.set_ylim(low, high)
+    fig.legend(*axes[0,0].get_legend_handles_labels(),loc='outside upper center',ncol=3,fontsize=7,frameon=False)
     for ext in ['pdf', 'png']:
         fig.savefig(ROOT / 'figures' / f'{stem}.{ext}', dpi=180, metadata={'CreationDate': None} if ext == 'pdf' else None)
     plt.close(fig)
+
+
+
+def individual_panels():
+    """Regenerate the 48 downloadable panels with the same shared axes."""
+    for group in ['Z','G','F','A','B','C','E','D']:
+        for task in ['close','open']:
+            condition=f'{group}-{task}'; run=data(condition)
+            folder=ROOT/'figures/individual'/condition;folder.mkdir(parents=True,exist_ok=True)
+            for metric,stem,label in [('return','return','Mean episode return'),('approx_kl','kl','Approximate KL'),('clip_fraction','clip','Clip fraction (%)')]:
+                fig,ax=plt.subplots(figsize=(5.4,3.5),layout='constrained')
+                if metric=='return':
+                    series(ax,run['curves']['training_return'],'Training (IDs 0–29)','#196b95')
+                    series(ax,run['curves']['evaluation_return'],'Evaluation (IDs 0–49)','#c35b25',markers=True)
+                    heldout=[]
+                    for step in sorted({r['steps'] for r in run['evaluation']}):
+                        v=[r['heldout_return'] for r in run['evaluation'] if r['steps']==step]
+                        heldout.append(dict(steps=step,n=5,mean=float(np.mean(v)),std=float(np.std(v,ddof=1))))
+                    series(ax,heldout,'Held-out test (IDs 30–49)','#487b3d',markers=True)
+                    ax.lines[-1].set_linestyle(':');ax.lines[-1].set_marker('s');fig.legend(*ax.get_legend_handles_labels(),loc='outside upper center',ncol=1,fontsize=7,frameon=False)
+                else:
+                    series(ax,run['curves'][metric],'','#196b95',scale=100 if metric=='clip_fraction' else 1)
+                apply_scale(ax,metric,tag=f'individual/{condition}/{stem}')
+                ax.set(title=f"clip = {run['clip']} ({group}) — {task.capitalize()}",xlabel='Environment steps (thousands)',ylabel=label)
+                ax.grid(alpha=.2);ax.spines[['top','right']].set_visible(False)
+                for ext in ['pdf','png']:fig.savefig(folder/f'{stem}.{ext}',dpi=180,metadata={'CreationDate':None} if ext=='pdf' else None)
+                plt.close(fig)
 
 
 def seed_reliability():
@@ -98,16 +121,20 @@ def main():
             run = data(f'{group}-{task}')
             vals = np.array([r['success_rate'] * 100 for r in run['evaluation'] if r['steps'] == run['endpoint']])
             means.append(vals.mean())
-            ax.scatter(np.full(5, i) + np.linspace(-.10, .10, 5), vals, s=17, color='#2673a6', alpha=.6)
-            ax.errorbar(i, vals.mean(), yerr=vals.std(ddof=1), fmt='D', markersize=5, color='#b64d24', capsize=5, lw=1.4)
+            ax.scatter(np.full(5, i) + np.linspace(-.10, .10, 5), vals, s=17, color='#2673a6', alpha=.6, clip_on=False)
+            ax.scatter(i, vals.mean(), marker='D', s=30, color='#b64d24', zorder=4, clip_on=False)
         ax.plot(range(8), means, color='#b64d24', lw=1.1, alpha=.75)
         ax.set(xticks=list(range(8)), xticklabels=['0.01\n(Z)','0.025\n(G)','0.05\n(F)','0.1\n(A)','0.2\n(B)','0.3\n(C)','0.5\n(E)','1.0\n(D)'], xlabel='PPO clip range', title=task.capitalize() + ' drawer')
+        apply_scale(ax, 'success', time_axis=False, tag=f'final_success/{task}')
+        ax.set_xlim(-.4,7.4)
         ax.grid(axis='y', alpha=.2);ax.spines[['top', 'right']].set_visible(False)
     axes[0].set_ylabel('Official success rate (%)')
     for ext in ['pdf', 'png']:
         fig.savefig(ROOT / 'figures' / f'final_success.{ext}', dpi=180, metadata={'CreationDate': None} if ext == 'pdf' else None)
     plt.close(fig)
     seed_reliability()
+    individual_panels()
+    (ROOT/'evidence/shared_axis_panels.json').write_text(json.dumps({'x_limits_thousands':X_LIMITS,'y_limits':Y_LIMITS,'panels':AXIS_RECORDS},indent=2)+'\n')
     print('Generated 48 metric panels and final success comparison; no training or evaluation executed.')
 
 

@@ -8,6 +8,7 @@ import statistics
 from pathlib import Path
 
 import pymupdf
+from verify_axes import verify_axes
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,6 +30,7 @@ def close(actual, expected):
 
 def main():
     """Check source integrity, independent-seed summaries, curves, references, and PDFs."""
+    axis_verification = verify_axes()
     imported = read_json('evidence/import_manifest.json')
     source = read_json('EXPERIMENT_SOURCE.json')
     assert imported['commit'] == source['commit']
@@ -137,7 +139,7 @@ def main():
     result = dict(passed=True, experiment_commit=source['commit'], imported_files_verified=len(imported['files']),
                   training_runs=80, checkpoint_evaluations=320, evaluation_episodes=16000,
                   group_summaries_recomputed=16, aggregate_curve_points_recomputed=checked_points,
-                  heldout_test_verified_as_subset=True, original_individual_panels=48,
+                  heldout_test_verified_as_subset=True, original_individual_panels=48, shared_axis_policy_verified=axis_verification['passed'],
                   real_video_frames_verified=4, overview_figures_verified=2,
                   primary_zg_comparison_verified=True, all_80_seed_counts_verified=True,
                   task_specific_winner_table_verified=True, matched_zg_frame_provenance_verified=True, pdfs=pdf_results,

@@ -1,0 +1,1558 @@
+[
+  {
+    "panel": "slides/smallest_rewards/0",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/smallest_rewards/1",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/diagnostics/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/diagnostics/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/budget_ranking",
+    "metric": "success",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      20.0,
+      40.0,
+      60.0,
+      80.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_Z/close/reward",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_Z/close/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_Z/close/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_Z/open/reward",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_Z/open/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_Z/open/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_G/close/reward",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_G/close/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_G/close/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_G/open/reward",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_G/open/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_G/open/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_F/close/reward",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_F/close/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_F/close/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_F/open/reward",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_F/open/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_F/open/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_A/close/reward",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_A/close/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_A/close/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_A/open/reward",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_A/open/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_A/open/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_B/close/reward",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_B/close/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_B/close/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_B/open/reward",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_B/open/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_B/open/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_C/close/reward",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_C/close/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_C/close/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_C/open/reward",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_C/open/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_C/open/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_E/close/reward",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_E/close/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_E/close/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_E/open/reward",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_E/open/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_E/open/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_D/close/reward",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_D/close/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_D/close/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_D/open/reward",
+    "metric": "return",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -1.0,
+      1.5
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_D/open/approx_kl",
+    "metric": "approx_kl",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      -20.0,
+      60.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      -20.0,
+      0.0,
+      20.0,
+      40.0,
+      60.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  },
+  {
+    "panel": "slides/config_D/open/clip_fraction",
+    "metric": "clip_fraction",
+    "xlim": [
+      0.0,
+      800.0
+    ],
+    "ylim": [
+      0.0,
+      100.0
+    ],
+    "xticks": [
+      0.0,
+      200.0,
+      400.0,
+      600.0,
+      800.0
+    ],
+    "yticks": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "xscale": "linear",
+    "yscale": "linear",
+    "time_axis": true
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "paper_axes_verified": 98,
+  "slide_axes_verified": 53,
+  "x_limits_thousands": [
+    0.0,
+    800.0
+  ],
+  "y_limits": {
+    "return": [
+      -1.0,
+      1.5
+    ],
+    "approx_kl": [
+      -20.0,
+      60.0
+    ],
+    "clip_fraction": [
+      0.0,
+      100.0
+    ],
+    "success": [
+      0.0,
+      100.0
+    ]
+  },
+  "full_mean_plus_minus_sd_bounds": {
+    "return": [
+      -0.8086603039032415,
+      1.1391052791899248
+    ],
+    "approx_kl": [
+      -15.050094964737951,
+      51.221253946061196
+    ],
+    "clip_fraction": [
+      2.7219507285601017,
+      87.8974300595987
+    ]
+  },
+  "all_imported_bytes_preserved": true,
+  "curve_data_sha256": {
+    "data/curves/A-close/data.json": "befb4f053164b898cc964c58821e126670f7c3548ff4c768fdc063fb7bb61165",
+    "data/curves/A-open/data.json": "5b23b30152f9f7f915d7983831eaafb5fb783bea6be8265ce09c85f23cc41f73",
+    "data/curves/B-close/data.json": "39fc272c630e8ad67272d3ca49cfe7abd0513812ab39212ea98e936c1e65f51b",
+    "data/curves/B-open/data.json": "9ca6cb9e17031c3e5ed87774b4ac6665ab2692e25261d3ea93d8cef3ce6c5b8f",
+    "data/curves/C-close/data.json": "ca86029a302440700b97a4b5ccaaba484fb6ee298f41ce211b0de28dffee57a8",
+    "data/curves/C-open/data.json": "827e05e413ebd1876f0282c9ccee08316e838191d43659dc3c12f979fb490ba7",
+    "data/curves/D-close/data.json": "3ede78150d84f0b5c3a61432f2bda02a6fa29126109d70387833f1c2d32460d2",
+    "data/curves/D-open/data.json": "8f1f8066602408c4d9c75367e95590ca256be448f4ac3d64efde3748068572f8",
+    "data/curves/E-close/data.json": "7b45560f3ced6de7295f260a28073bdedfd330eaa8f87f5bee8f4a4d9e7b794c",
+    "data/curves/E-open/data.json": "698c5b019e05cabb25860eeaf3913c00bcb8bf71ffc2032f98967f74cb8fcc37",
+    "data/curves/F-close/data.json": "7d7ce80659d83587d941ec1fe2f8ecd9f390ace5f1f3b7e207b967731526df1f",
+    "data/curves/F-open/data.json": "38e1b84013439ab8357c6f0b24082b0888f44b50214ee9f34a77830f692dfba0",
+    "data/curves/G-close/data.json": "a4ee887efc7594342b46391f264131c1d1120a8a1203fc2a246b78d4b2ae7fe7",
+    "data/curves/G-open/data.json": "99bf127031c40d7d48bab4058a9913998b5c39fe8e3a9a68062c7d1f67f4c7a9",
+    "data/curves/Z-close/data.json": "65fd919bfca9bfe5c1b96de2e750184d523f0dc698f0688a691c972dcf5ccdf3",
+    "data/curves/Z-open/data.json": "857b15870718c2c0686ae67cc89f31ffa9e7e8ba521f6be0e8a59046a206028a"
+  }
+}

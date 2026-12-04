@@ -904,12 +904,12 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/A-close/clip.pdf",
-      "destination": "figures/individual/A-close/clip.pdf",
+      "destination": "evidence/original_individual/A-close/clip.pdf",
       "sha256": "cd9b9e2343e278c5544354c0514edb77832aea15283eaa9dfb2a526c97eb4a29"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/A-close/clip.png",
-      "destination": "figures/individual/A-close/clip.png",
+      "destination": "evidence/original_individual/A-close/clip.png",
       "sha256": "5443f24bcdecdb5cd251276a78034fffc0d450bac80aa32d3f3f86e65e5b6a1e"
     },
     {
@@ -934,22 +934,22 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/A-close/kl.pdf",
-      "destination": "figures/individual/A-close/kl.pdf",
+      "destination": "evidence/original_individual/A-close/kl.pdf",
       "sha256": "6b5b92a9274baf480816ca41e05aefa6058669bfc6484836fb8467f21c2c461a"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/A-close/kl.png",
-      "destination": "figures/individual/A-close/kl.png",
+      "destination": "evidence/original_individual/A-close/kl.png",
       "sha256": "ab6e1513ca969e6029fbd2fb379a91c590497c675bc0d92c339c43ee1ef19edc"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/A-close/return.pdf",
-      "destination": "figures/individual/A-close/return.pdf",
+      "destination": "evidence/original_individual/A-close/return.pdf",
       "sha256": "4369feed89e819b048ae998d279203da7ac4cb6f94758e4b999359d2bdf83773"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/A-close/return.png",
-      "destination": "figures/individual/A-close/return.png",
+      "destination": "evidence/original_individual/A-close/return.png",
       "sha256": "32babd80bd3b2088d4456a940802d83a9ccc9975866f1ce35ecc72705180f7d3"
     },
     {
@@ -974,12 +974,12 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/A-open/clip.pdf",
-      "destination": "figures/individual/A-open/clip.pdf",
+      "destination": "evidence/original_individual/A-open/clip.pdf",
       "sha256": "e3d59694c0ac7b81e4b9b938bc48e4d2dacdbdbccb5c9063d6da8e0c27c34406"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/A-open/clip.png",
-      "destination": "figures/individual/A-open/clip.png",
+      "destination": "evidence/original_individual/A-open/clip.png",
       "sha256": "eed4e2602b27c33e5791b231c993807af88f0369cc8c696eaeb9ea4763034010"
     },
     {
@@ -1004,22 +1004,22 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/A-open/kl.pdf",
-      "destination": "figures/individual/A-open/kl.pdf",
+      "destination": "evidence/original_individual/A-open/kl.pdf",
       "sha256": "f1f112e1aa1fc3c9749f0039171990b3e52c853011d83da8a86e727c21d6f930"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/A-open/kl.png",
-      "destination": "figures/individual/A-open/kl.png",
+      "destination": "evidence/original_individual/A-open/kl.png",
       "sha256": "00d8a16cec90f8e6bdea83a81029a99c444d1229d74223c72bfdf0a307d2f908"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/A-open/return.pdf",
-      "destination": "figures/individual/A-open/return.pdf",
+      "destination": "evidence/original_individual/A-open/return.pdf",
       "sha256": "3594e79ec9dac12f024a0a6abcca2a0199a522dc83c46ae9b2ae8f635358c925"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/A-open/return.png",
-      "destination": "figures/individual/A-open/return.png",
+      "destination": "evidence/original_individual/A-open/return.png",
       "sha256": "eb2248ef6911f1f1c76b56c732fcbb9a9b27e5d557eb9855b370e4f613744964"
     },
     {
@@ -1044,12 +1044,12 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/B-close/clip.pdf",
-      "destination": "figures/individual/B-close/clip.pdf",
+      "destination": "evidence/original_individual/B-close/clip.pdf",
       "sha256": "c01dac878d39d7ce5d41d5a4eeb31b6cc6c5c4383a8d699cdc0da2ddf889aceb"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/B-close/clip.png",
-      "destination": "figures/individual/B-close/clip.png",
+      "destination": "evidence/original_individual/B-close/clip.png",
       "sha256": "03cde7dac6c8040929f00b879fd552bb597eab2cc274eba3126decbe0be849f3"
     },
     {
@@ -1074,22 +1074,22 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/B-close/kl.pdf",
-      "destination": "figures/individual/B-close/kl.pdf",
+      "destination": "evidence/original_individual/B-close/kl.pdf",
       "sha256": "4d39c85b04032b2f21eb983cdfc301c4eb71573459324383f79d1be3b8fa3775"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/B-close/kl.png",
-      "destination": "figures/individual/B-close/kl.png",
+      "destination": "evidence/original_individual/B-close/kl.png",
       "sha256": "d1bf5a598597756642e1db1e01dbbae324a850c626b0db89b7c52f15fc20b765"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/B-close/return.pdf",
-      "destination": "figures/individual/B-close/return.pdf",
+      "destination": "evidence/original_individual/B-close/return.pdf",
       "sha256": "c65d84939cd877e837b960742c4e19cd42387cf99354cfab1bdeb17ef0d7c2d1"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/B-close/return.png",
-      "destination": "figures/individual/B-close/return.png",
+      "destination": "evidence/original_individual/B-close/return.png",
       "sha256": "fc70fda27836a456eee4c766c6e0d4bd2862f356885346ec28ebfd1969594c69"
     },
     {
@@ -1114,12 +1114,12 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/B-open/clip.pdf",
-      "destination": "figures/individual/B-open/clip.pdf",
+      "destination": "evidence/original_individual/B-open/clip.pdf",
       "sha256": "e93fbd320501781711f02c4283c8c1d06f612c2785f40b099f104047c8b6f9b0"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/B-open/clip.png",
-      "destination": "figures/individual/B-open/clip.png",
+      "destination": "evidence/original_individual/B-open/clip.png",
       "sha256": "ad82e285096773a95b0ac9d5d5ca12a9f439e756532041ba275c460173c450ff"
     },
     {
@@ -1144,22 +1144,22 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/B-open/kl.pdf",
-      "destination": "figures/individual/B-open/kl.pdf",
+      "destination": "evidence/original_individual/B-open/kl.pdf",
       "sha256": "e4be669c84d82ba6b04270cecf0de6c956a74e6fa7d12998624e79266f60214d"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/B-open/kl.png",
-      "destination": "figures/individual/B-open/kl.png",
+      "destination": "evidence/original_individual/B-open/kl.png",
       "sha256": "2fdae43b043c4072a8838305871989e08680f3e3d43e2204919895fded84a453"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/B-open/return.pdf",
-      "destination": "figures/individual/B-open/return.pdf",
+      "destination": "evidence/original_individual/B-open/return.pdf",
       "sha256": "abd949abe47f1f637772afb29b5ce2c0ccf011ce6a3cc82c7e20349884cc7d16"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/B-open/return.png",
-      "destination": "figures/individual/B-open/return.png",
+      "destination": "evidence/original_individual/B-open/return.png",
       "sha256": "28a9d19745895755cfdf703a8d78e18e3e2fca935a3d715a7bdbf41b7220928b"
     },
     {
@@ -1184,12 +1184,12 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/C-close/clip.pdf",
-      "destination": "figures/individual/C-close/clip.pdf",
+      "destination": "evidence/original_individual/C-close/clip.pdf",
       "sha256": "2ceed64fec44f932af738fe67246574b596c0564ed046723d82dea4d529d6eb3"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/C-close/clip.png",
-      "destination": "figures/individual/C-close/clip.png",
+      "destination": "evidence/original_individual/C-close/clip.png",
       "sha256": "830d41937454e90422dfdaecc86ee3425dd2635a947eea0aa9226057bbec195e"
     },
     {
@@ -1214,22 +1214,22 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/C-close/kl.pdf",
-      "destination": "figures/individual/C-close/kl.pdf",
+      "destination": "evidence/original_individual/C-close/kl.pdf",
       "sha256": "6affaafda9eab1c298a775e396456fc4b4fc6aed2a9a7723205506b5e7f90099"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/C-close/kl.png",
-      "destination": "figures/individual/C-close/kl.png",
+      "destination": "evidence/original_individual/C-close/kl.png",
       "sha256": "bc8c53fb32c3a5b1d33b4ea8d0183880bb4eeb32d2a9b7811f93466380542757"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/C-close/return.pdf",
-      "destination": "figures/individual/C-close/return.pdf",
+      "destination": "evidence/original_individual/C-close/return.pdf",
       "sha256": "55aeb8cade8205a64fbb73b56da973adeda54d21d31ea546d758bd060c8031a7"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/C-close/return.png",
-      "destination": "figures/individual/C-close/return.png",
+      "destination": "evidence/original_individual/C-close/return.png",
       "sha256": "b5f841cd46931050080426433f1358dfe86ef05e6bc41c500de495adb8215aba"
     },
     {
@@ -1254,12 +1254,12 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/C-open/clip.pdf",
-      "destination": "figures/individual/C-open/clip.pdf",
+      "destination": "evidence/original_individual/C-open/clip.pdf",
       "sha256": "9dbad61377e053e3b240feb0044580f1b92e918e9b08150d92bfaa77787fc252"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/C-open/clip.png",
-      "destination": "figures/individual/C-open/clip.png",
+      "destination": "evidence/original_individual/C-open/clip.png",
       "sha256": "e91519c38eda397f14fd590b898d0a5d5667f559bbcf08d272ff3ad02776c6fd"
     },
     {
@@ -1284,22 +1284,22 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/C-open/kl.pdf",
-      "destination": "figures/individual/C-open/kl.pdf",
+      "destination": "evidence/original_individual/C-open/kl.pdf",
       "sha256": "d6864692ef71b5ce039cd2611f06faf2536c84672cbfaef07550eb5dd711f723"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/C-open/kl.png",
-      "destination": "figures/individual/C-open/kl.png",
+      "destination": "evidence/original_individual/C-open/kl.png",
       "sha256": "76dbe2411df6f060a774380a751795cb9c6abe5410c849d0db4bda614c168b0e"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/C-open/return.pdf",
-      "destination": "figures/individual/C-open/return.pdf",
+      "destination": "evidence/original_individual/C-open/return.pdf",
       "sha256": "d80cb2f58b4d2aea27e564560f9320b4858d354dde4ae75c3ca18a17535237da"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/C-open/return.png",
-      "destination": "figures/individual/C-open/return.png",
+      "destination": "evidence/original_individual/C-open/return.png",
       "sha256": "4310917ea90c9a180b645b64c0026c027fbc148bba771ea7910dc5cd0d30fadf"
     },
     {
@@ -1324,12 +1324,12 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/D-close/clip.pdf",
-      "destination": "figures/individual/D-close/clip.pdf",
+      "destination": "evidence/original_individual/D-close/clip.pdf",
       "sha256": "6f7455e1989d1c38b73529cd7612e8f5405df54469e953b16b46b896cfe827c9"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/D-close/clip.png",
-      "destination": "figures/individual/D-close/clip.png",
+      "destination": "evidence/original_individual/D-close/clip.png",
       "sha256": "cef71ed515deec1bf7b07428a35aef488a82dbf4c31939b170a5231258e5cb92"
     },
     {
@@ -1354,22 +1354,22 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/D-close/kl.pdf",
-      "destination": "figures/individual/D-close/kl.pdf",
+      "destination": "evidence/original_individual/D-close/kl.pdf",
       "sha256": "96b3a656a1f5e5e0e7428614db986b37b5d4a5e10642af3f180733bec15e2b42"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/D-close/kl.png",
-      "destination": "figures/individual/D-close/kl.png",
+      "destination": "evidence/original_individual/D-close/kl.png",
       "sha256": "d9fc3a64f1fdfc0883d2e74f65d37b6211878d6c3fba944a33b73cfdb9edfc09"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/D-close/return.pdf",
-      "destination": "figures/individual/D-close/return.pdf",
+      "destination": "evidence/original_individual/D-close/return.pdf",
       "sha256": "5f251c2448b7e5ab0219eef6685eb7fc2b06827bf7e9d92576de627d3fa8a0e6"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/D-close/return.png",
-      "destination": "figures/individual/D-close/return.png",
+      "destination": "evidence/original_individual/D-close/return.png",
       "sha256": "3db813affa316ce617393e7db33b5021fb2415f4127f14c0ce1bff9121a66dea"
     },
     {
@@ -1394,12 +1394,12 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/D-open/clip.pdf",
-      "destination": "figures/individual/D-open/clip.pdf",
+      "destination": "evidence/original_individual/D-open/clip.pdf",
       "sha256": "be1f12c3cbd4e12ce1285b147f7ed0863a4da35da8f5bf1c3f64b20257693b5c"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/D-open/clip.png",
-      "destination": "figures/individual/D-open/clip.png",
+      "destination": "evidence/original_individual/D-open/clip.png",
       "sha256": "ccfd229a5482221e2caad0aa37fbe5b0847c8fb19fea251c8ebc63a29e8888d2"
     },
     {
@@ -1424,22 +1424,22 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/D-open/kl.pdf",
-      "destination": "figures/individual/D-open/kl.pdf",
+      "destination": "evidence/original_individual/D-open/kl.pdf",
       "sha256": "5b76470521e518439d269b737b44deb24bd2459a192a1cbfc400c0fae41d1562"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/D-open/kl.png",
-      "destination": "figures/individual/D-open/kl.png",
+      "destination": "evidence/original_individual/D-open/kl.png",
       "sha256": "a0258ebd4720083c2691bbb0c43f78a5676a24046afe4d56495b6eceb0d259af"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/D-open/return.pdf",
-      "destination": "figures/individual/D-open/return.pdf",
+      "destination": "evidence/original_individual/D-open/return.pdf",
       "sha256": "19245cdcdd4166e3e99900c3792f1a49adba0f09ae739829e83a400b47fd8667"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/D-open/return.png",
-      "destination": "figures/individual/D-open/return.png",
+      "destination": "evidence/original_individual/D-open/return.png",
       "sha256": "8e13eda15cd1dfdfbea03ddd9d8b67847ac488601fa41b9b331b41ba8cb2a46a"
     },
     {
@@ -1464,12 +1464,12 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/E-close/clip.pdf",
-      "destination": "figures/individual/E-close/clip.pdf",
+      "destination": "evidence/original_individual/E-close/clip.pdf",
       "sha256": "97161a9b549113563a2ed26d712ab1f44af4b3572df67d7479ae1570eeb44869"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/E-close/clip.png",
-      "destination": "figures/individual/E-close/clip.png",
+      "destination": "evidence/original_individual/E-close/clip.png",
       "sha256": "08265f8d3cad5805114530c2d98f95d1c5ffb80807fff92059c4ea10648121a1"
     },
     {
@@ -1494,22 +1494,22 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/E-close/kl.pdf",
-      "destination": "figures/individual/E-close/kl.pdf",
+      "destination": "evidence/original_individual/E-close/kl.pdf",
       "sha256": "14f400c62c3181e9b78e167e893f44ba039cfc99a82c4cbe960aa82554ed2eb1"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/E-close/kl.png",
-      "destination": "figures/individual/E-close/kl.png",
+      "destination": "evidence/original_individual/E-close/kl.png",
       "sha256": "1fad94f8fcd56ff0ec05bd82690bad85dd718db3680237fb6acf2f1a52dbf2d4"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/E-close/return.pdf",
-      "destination": "figures/individual/E-close/return.pdf",
+      "destination": "evidence/original_individual/E-close/return.pdf",
       "sha256": "17a4412dd9de4d16657d23fbd97309872d75b34daa88dc61c7185505edea32d5"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/E-close/return.png",
-      "destination": "figures/individual/E-close/return.png",
+      "destination": "evidence/original_individual/E-close/return.png",
       "sha256": "4cf17533102eede6f4ef7f6eb87a30190d94e390fdf1343747ef17b181b1bb3e"
     },
     {
@@ -1534,12 +1534,12 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/E-open/clip.pdf",
-      "destination": "figures/individual/E-open/clip.pdf",
+      "destination": "evidence/original_individual/E-open/clip.pdf",
       "sha256": "02711ac4377a8fbeff7adfff9d61263c72f7d052e08bc7221f66ce5a93d21584"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/E-open/clip.png",
-      "destination": "figures/individual/E-open/clip.png",
+      "destination": "evidence/original_individual/E-open/clip.png",
       "sha256": "4717bdaa7065a36b4e11283ac2142759e00d74f2bbc0c39952201cb607ceb27e"
     },
     {
@@ -1564,22 +1564,22 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/E-open/kl.pdf",
-      "destination": "figures/individual/E-open/kl.pdf",
+      "destination": "evidence/original_individual/E-open/kl.pdf",
       "sha256": "b746a40b7951ac9fb070630917a1a2181f85ec7a585bc0b5a2a5a0b1de8d0a69"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/E-open/kl.png",
-      "destination": "figures/individual/E-open/kl.png",
+      "destination": "evidence/original_individual/E-open/kl.png",
       "sha256": "48cc571dcb92215eca097e2b67f3ffa4bb360e2157b91014a9c1083f0f885021"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/E-open/return.pdf",
-      "destination": "figures/individual/E-open/return.pdf",
+      "destination": "evidence/original_individual/E-open/return.pdf",
       "sha256": "cc55327b871ee6f71fe970d039e0e2846c2989c30d50e42a37cce28a2a97dae1"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/E-open/return.png",
-      "destination": "figures/individual/E-open/return.png",
+      "destination": "evidence/original_individual/E-open/return.png",
       "sha256": "c5ffcec0f0b0ed150a12d55d7cfb0b28613b3a2b953c657d27c91bdb5c9b5d83"
     },
     {
@@ -1604,12 +1604,12 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/F-close/clip.pdf",
-      "destination": "figures/individual/F-close/clip.pdf",
+      "destination": "evidence/original_individual/F-close/clip.pdf",
       "sha256": "7d80428b1c8f407505b7d72d190cf0d7a71fdca7d1bb5c2b9a5d587513d1abc5"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/F-close/clip.png",
-      "destination": "figures/individual/F-close/clip.png",
+      "destination": "evidence/original_individual/F-close/clip.png",
       "sha256": "a8a5f0047309241d75bf8d3af82068a9fc1db0729b4b012bb86f36ca50bc4d7b"
     },
     {
@@ -1634,22 +1634,22 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/F-close/kl.pdf",
-      "destination": "figures/individual/F-close/kl.pdf",
+      "destination": "evidence/original_individual/F-close/kl.pdf",
       "sha256": "eb300abcdd47fed9dac53752ded077ef990243e77efb11c09c98e67c685266c0"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/F-close/kl.png",
-      "destination": "figures/individual/F-close/kl.png",
+      "destination": "evidence/original_individual/F-close/kl.png",
       "sha256": "e0f00239d6bd07b75e6ffcd313866f581e074e7bb66fba3db2e1dd7143914136"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/F-close/return.pdf",
-      "destination": "figures/individual/F-close/return.pdf",
+      "destination": "evidence/original_individual/F-close/return.pdf",
       "sha256": "62d2d99e04a475190597bf648b4544b2fb81e3dc2aacdbb9e2c531ceba25f731"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/F-close/return.png",
-      "destination": "figures/individual/F-close/return.png",
+      "destination": "evidence/original_individual/F-close/return.png",
       "sha256": "539422a620902aa279a2bad0771c9ab948b04105c8a0ed944ef6b791423a9153"
     },
     {
@@ -1674,12 +1674,12 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/F-open/clip.pdf",
-      "destination": "figures/individual/F-open/clip.pdf",
+      "destination": "evidence/original_individual/F-open/clip.pdf",
       "sha256": "e8d0e4ad0c2d958e4a548d419e083958a16b4402f30df5d1730282b7a28d15b9"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/F-open/clip.png",
-      "destination": "figures/individual/F-open/clip.png",
+      "destination": "evidence/original_individual/F-open/clip.png",
       "sha256": "e6b517e408465f9864369deccb6a931dbfbcb4217e5146aeadd91aecddc87898"
     },
     {
@@ -1704,22 +1704,22 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/F-open/kl.pdf",
-      "destination": "figures/individual/F-open/kl.pdf",
+      "destination": "evidence/original_individual/F-open/kl.pdf",
       "sha256": "288dc0f10feb73175fb74928dd6764413924884588162624a2a6ac0f73f7a1f7"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/F-open/kl.png",
-      "destination": "figures/individual/F-open/kl.png",
+      "destination": "evidence/original_individual/F-open/kl.png",
       "sha256": "fd13869eb11391ee0d508b90f6cf2f2a4e2d6a3abaea33231a085767c4d57d5d"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/F-open/return.pdf",
-      "destination": "figures/individual/F-open/return.pdf",
+      "destination": "evidence/original_individual/F-open/return.pdf",
       "sha256": "0cde2659e272f32d955cb52d9acc4530c8cb0f35167ab8431eb718744e38cd34"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/F-open/return.png",
-      "destination": "figures/individual/F-open/return.png",
+      "destination": "evidence/original_individual/F-open/return.png",
       "sha256": "d6fc82deb2d08e17403324e3d88dbdd49af61873ffcb1e3e608b406aaffca163"
     },
     {
@@ -1744,12 +1744,12 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/G-close/clip.pdf",
-      "destination": "figures/individual/G-close/clip.pdf",
+      "destination": "evidence/original_individual/G-close/clip.pdf",
       "sha256": "b0c410ba8e4399d421c3532a76c9275c9350e39098c6fbf397779d4972606f58"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/G-close/clip.png",
-      "destination": "figures/individual/G-close/clip.png",
+      "destination": "evidence/original_individual/G-close/clip.png",
       "sha256": "394b47ea9467d4683449a754fa2d4410af7be8f67c897a066eaffe43d5245c09"
     },
     {
@@ -1774,22 +1774,22 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/G-close/kl.pdf",
-      "destination": "figures/individual/G-close/kl.pdf",
+      "destination": "evidence/original_individual/G-close/kl.pdf",
       "sha256": "6c1974366b1934fff4e039638378f160f2c34254e7c3cbbe8c3d656894af6cb5"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/G-close/kl.png",
-      "destination": "figures/individual/G-close/kl.png",
+      "destination": "evidence/original_individual/G-close/kl.png",
       "sha256": "5e56d3f0b18367aa0dcf831c7155da35bcfb28e532229beaad332d1a1fe76c41"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/G-close/return.pdf",
-      "destination": "figures/individual/G-close/return.pdf",
+      "destination": "evidence/original_individual/G-close/return.pdf",
       "sha256": "9a169c167471c0df59913dad044a8c775a887079987491aff371fba0f66dcb06"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/G-close/return.png",
-      "destination": "figures/individual/G-close/return.png",
+      "destination": "evidence/original_individual/G-close/return.png",
       "sha256": "5c79e0a30aece4c235c3ac89ae401aa5db45ea590666150103cbd93bdec615d2"
     },
     {
@@ -1814,12 +1814,12 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/G-open/clip.pdf",
-      "destination": "figures/individual/G-open/clip.pdf",
+      "destination": "evidence/original_individual/G-open/clip.pdf",
       "sha256": "1ad535f569530c60533254edc42f0fb71de2c187b245fdea151c64ebb50d9b01"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/G-open/clip.png",
-      "destination": "figures/individual/G-open/clip.png",
+      "destination": "evidence/original_individual/G-open/clip.png",
       "sha256": "9c6fa5418d149bd708c2ae72717deec08d3646f437dbac081b51723062b518eb"
     },
     {
@@ -1844,22 +1844,22 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/G-open/kl.pdf",
-      "destination": "figures/individual/G-open/kl.pdf",
+      "destination": "evidence/original_individual/G-open/kl.pdf",
       "sha256": "99ffab2f7bcff4882bccf1aa93f56db196020861b0b9bed991fdc31b65efa106"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/G-open/kl.png",
-      "destination": "figures/individual/G-open/kl.png",
+      "destination": "evidence/original_individual/G-open/kl.png",
       "sha256": "8064b8dc82dd0d324bd69240c6d1506c87094d210489602a6870af06877c3f71"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/G-open/return.pdf",
-      "destination": "figures/individual/G-open/return.pdf",
+      "destination": "evidence/original_individual/G-open/return.pdf",
       "sha256": "d5e1fd08d8290d6bda5c60a67d0bde1b851c551e4dfefcba6e5283866fd837a1"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/G-open/return.png",
-      "destination": "figures/individual/G-open/return.png",
+      "destination": "evidence/original_individual/G-open/return.png",
       "sha256": "c1c7e95a814f3a38d508645d7c25accfd8189d4f46f1b50f1d0f1b479c023419"
     },
     {
@@ -1884,12 +1884,12 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/Z-close/clip.pdf",
-      "destination": "figures/individual/Z-close/clip.pdf",
+      "destination": "evidence/original_individual/Z-close/clip.pdf",
       "sha256": "7a1672fe92fb0e32907d41b66385447fac23ba42b6936f8f7a8d31b22d238681"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/Z-close/clip.png",
-      "destination": "figures/individual/Z-close/clip.png",
+      "destination": "evidence/original_individual/Z-close/clip.png",
       "sha256": "602ee057974c2c76d55c1d18f70ac533d646b1d9b58bfed28300ac65c7350320"
     },
     {
@@ -1914,22 +1914,22 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/Z-close/kl.pdf",
-      "destination": "figures/individual/Z-close/kl.pdf",
+      "destination": "evidence/original_individual/Z-close/kl.pdf",
       "sha256": "9bd0e6490bb863f181cf38b524e8031a3757de2ccd7ccbeae2814a742e291e7a"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/Z-close/kl.png",
-      "destination": "figures/individual/Z-close/kl.png",
+      "destination": "evidence/original_individual/Z-close/kl.png",
       "sha256": "1c34f311868763daadc691b908c20a8c609cc4ebcff2091386c0ab960f7f96fe"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/Z-close/return.pdf",
-      "destination": "figures/individual/Z-close/return.pdf",
+      "destination": "evidence/original_individual/Z-close/return.pdf",
       "sha256": "5173cd9500124fa034d697ab05739b4dc267870b6d05f972280e4d26219f9dbc"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/Z-close/return.png",
-      "destination": "figures/individual/Z-close/return.png",
+      "destination": "evidence/original_individual/Z-close/return.png",
       "sha256": "ab8d125e611d901b9c82669d1a5d7e600becf42d31c5d1a0323e7c5aabbfbc5d"
     },
     {
@@ -1954,12 +1954,12 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/Z-open/clip.pdf",
-      "destination": "figures/individual/Z-open/clip.pdf",
+      "destination": "evidence/original_individual/Z-open/clip.pdf",
       "sha256": "39d0518434a327749e448f5fb9e708fbeddcf245c258c06f2ae5a3523b4b2b1e"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/Z-open/clip.png",
-      "destination": "figures/individual/Z-open/clip.png",
+      "destination": "evidence/original_individual/Z-open/clip.png",
       "sha256": "96ae9b57356209454279c4dd1d3202c98dbab1dcee6c5e854be90563f399683a"
     },
     {
@@ -1984,22 +1984,22 @@
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/Z-open/kl.pdf",
-      "destination": "figures/individual/Z-open/kl.pdf",
+      "destination": "evidence/original_individual/Z-open/kl.pdf",
       "sha256": "fc02412ef72e767b69be002e130ce9bb0d8cf2687f190dc640788492122584dd"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/Z-open/kl.png",
-      "destination": "figures/individual/Z-open/kl.png",
+      "destination": "evidence/original_individual/Z-open/kl.png",
       "sha256": "9d9591bc33b60897a2f6280431eb192dbdf27dedfa42cb82b931f0a18dbadd99"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/Z-open/return.pdf",
-      "destination": "figures/individual/Z-open/return.pdf",
+      "destination": "evidence/original_individual/Z-open/return.pdf",
       "sha256": "24f4c31136b463462ac8fe20bcf70e8cd0485c0e40710fcd76b53c6cb5cf1971"
     },
     {
       "source_path": "doc/final_report/evidence/eightclip/figures/Z-open/return.png",
-      "destination": "figures/individual/Z-open/return.png",
+      "destination": "evidence/original_individual/Z-open/return.png",
       "sha256": "816fd65183ebb039e9dbcd2c0400bf5b4efc613288c80bc9b32840824bcf68af"
     },
     {

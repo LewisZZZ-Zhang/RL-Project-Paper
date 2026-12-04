@@ -3,7 +3,7 @@
 The report centers on **clip 0.01 (Z) versus 0.025 (G)**, especially their contrasting opening behavior. All eight clipping configurations remain in the evidence. Historical letters and numerical values are unchanged.
 
 - [Paper PDF](main.pdf) · [LaTeX entry](main.tex)
-- [Current Google Slides](https://docs.google.com/presentation/d/1AA4HBBNhVrjlJvdgrLC9WvEbMQCF86KgbQI4C4cH7E0/edit) — 25 editable pages: 14 main slides with a 600-second speaking plan, plus 11 backup pages. Every page has English speaker notes; the Z/G comparison video is embedded.
+- [Current Google Slides](https://docs.google.com/presentation/d/12PMG29gd-y77a7cBq7rskVNhFI4bm8u6NR42OR4XC6c/edit) — 27 editable pages: 13 main slides with a 525-second speaking plan, plus 14 backup pages. English speaker notes and five looping GIFs are included; the task introduction uses official LIBERO demonstrations.
 - [Drive project folder](https://drive.google.com/drive/folders/1FWLJxks5JNp-_I1EoK-sp6FiZPwq3sLl) · [Videos and data](https://drive.google.com/drive/folders/1bF_iKhoGwwCN7MG7H-KFtqllSLuueLEH)
 - [Course requirements review](REQUIREMENTS_CHECK.md) · [Artifact verification](evidence/verification.json)
 
@@ -28,7 +28,8 @@ main.tex / sections/     English report and appendix
 main.pdf                Compiled report
 references.tex          Primary paper and implementation references
 figures/                Result plots, architecture and real rollout frames
-figures/individual/     48 original reward and diagnostic panels
+figures/individual/     48 regenerated metric panels with shared axes
+evidence/original_individual/  Immutable imported source plots
 tables/                 LaTeX tables generated from saved results
 data/                   Immutable results, protocols, curves and course requirements
 scripts/                Import, plotting, table generation and artifact verification
@@ -48,6 +49,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements-report.txt
 .venv/bin/python scripts/make_tables.py
 .venv/bin/python scripts/make_figures.py
+.venv/bin/python scripts/make_slide_figures.py
 .venv/bin/python scripts/make_overview_figures.py
 mkdir -p build
 tectonic --keep-logs --outdir build main.tex
@@ -58,3 +60,7 @@ cp build/main.pdf main.pdf
 Reproduction does not require retraining to compile or inspect the report. The historical experiment source is [rl_project](https://github.com/LewisZZZ-Zhang/rl_project), `report-clean-start`, locked to `e84d1a44279f38d11151849c128e2501aa28daee`. The organized code deliverable is [submission-eight-clips](https://github.com/LewisZZZ-Zhang/rl_project/tree/submission-eight-clips). `evidence/import_manifest.json` records Git blob sources and SHA256 hashes; do not replace them with live branch data. Raw checkpoints, traces and videos remain in experiment storage, with selected verified videos also on Drive.
 
 The experiment and paper are separate sibling repositories, not third-party dependencies or submodules. Synchronize the paper remote before editing to preserve Overleaf collaborators' changes. The report acknowledges SB3, LIBERO, PyTorch/torchvision and Codex assistance. Actual team membership, participation and course submission remain separate from preparing these artifacts.
+
+## Shared figure scales
+
+All eight configurations and both tasks share linear axes: 0–800k environment steps; return −1 to 1.5; approximate KL −20 to 60; clip fraction 0–100%. Shorter runs stop at their observed endpoints. KL bounds retain the full mean ± sample SD envelope, including D’s large variability. Success plots share 0–100% axes and show individual seeds and means; SD remains in the tables. `scripts/figure_scales.py` is the single source for paper and slide plotting. Original imported plots remain archived under `evidence/original_individual/`; regenerated deliverable plots are under `figures/individual/`.
