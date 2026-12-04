@@ -1,14 +1,71 @@
-\section{Results and interpretation}
-\subsection{Primary comparison: clip 0.01 (Z) versus 0.025 (G)}
-We center the course's two-configuration comparison on Z and G, especially on opening, where they exhibit clearly different learning outcomes. This is a presentation choice made after inspecting the completed experiments, not a preregistered hypothesis or a change to any configuration. Each configuration retains five independent training seeds and its complete reward and two sanity-check curves (Figs.~\ref{fig:extremez} and~\ref{fig:lowmidg}). All eight configurations remain in the broader analysis.
+\section{Results and discussion}
+\subsection{Finding 1: performance is not monotonic in clipping range}
+Figure~\ref{fig:success} shows the full eight-value sweep for both tasks. Opening rises from 3.2\% success at clip 0.01 to 99.6\% at 0.05, then falls to 0.4\% at 1.0. Closing rises from 66.4\% at 0.01 to 97.6\% at 0.5, then falls to 75.2\% at 1.0. Thus neither increasing nor decreasing clipping range consistently improves performance.
 
-On opening, Z reaches only $3.2\%\pm3.0$ official success, whereas G reaches $77.6\%\pm43.4$, a 74.4-percentage-point difference in observed means. The corresponding final all-state evaluation returns are $-0.504\pm0.110$ and $+0.519\pm0.620$. G is a substantially stronger observed configuration, but not a uniformly successful one: its seed counts are 48/50/49/47/0 out of 50, compared with Z's 4/0/1/2/1. On closing, the respective success means are $66.4\%\pm38.2$ and $80.4\%\pm21.2$; both contain successful policies, so the sharp good-versus-poor behavior is primarily an opening result.
+The learning curves and policy diagnostics suggest a trade-off between making useful progress and maintaining effective behavior. A narrow interval removes the incentive for favorable probability-ratio changes earlier in the PPO objective; a wide interval permits larger changes during repeated optimization on the same rollout \cite{ppo,sb3code}. In opening, the small-clip runs change slowly, while the largest-clip runs make large policy changes without acquiring successful behavior. The strongest configurations lie between these extremes. We examine both ends of this trade-off below.
+\begin{table}[htbp]
+\centering\small
+\caption{Official final success rate (percent) and raw undiscounted episode return, each shown as five-seed mean $\pm$ sample SD. Each seed contributes 50 evaluation trials.}
+\label{tab:final}\input{tables/final_results}
+\end{table}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/final_success.pdf}
+\caption{Finding 1: success is non-monotonic in clip for both tasks. Dots are individual training seeds; diamonds are means. Both tasks use a 0--100\% success axis. Clip values have equal display spacing. Lines connect the eight measured means; sample SD is reported in Table~\ref{tab:final}.}
+\label{fig:success}
+\end{figure}
 
-The two sanity checks contextualize this comparison. At the final opening update, mean approximate KL is 0.0055 for Z and 0.0125 for G, while clip fraction is 86.7\% and 77.8\%. On closing, KL is 0.0021 versus 0.0059 and clip fraction is 81.3\% versus 73.3\%. The narrower clip coincides with smaller measured policy changes and more ratios outside its narrower interval. This is consistent with overly restricted updates, but it does not prove the cause of failure. Clip fraction depends on the interval being measured, and PPO clipping is not a hard KL constraint. Neither diagnostic is itself a performance objective. Their full curves must be read together with reward and repeated-seed success, rather than treating one endpoint as a complete explanation.
+\subsection{Finding 2: different task settings favor different clips}
+Closing achieves its highest observed mean at clip 0.5 (E), $97.6\%\pm1.7$, whereas opening peaks at 0.05 (F), $99.6\%\pm0.9$ (Table~\ref{tab:best}). Applying the closing winner to opening yields 71.6\%; applying the opening winner to closing yields 89.2\%. The learning curves in Fig.~\ref{fig:tasklearning} show that these settings also differ in how they reach their final performance.
+\begin{table}[htbp]
+\centering\small
+\caption{Finding 2: each task favors a different tested clipping range. Values are success percentages, mean $\pm$ sample SD over five training seeds.}
+\label{tab:best}
+\begin{tabular}{@{}lll@{}}\toprule
+Clip (group) & Closing & Opening\\\midrule
+0.05 (F) & $89.2\pm13.0$ & $\mathbf{99.6}\pm0.9$\\
+0.5 (E) & $\mathbf{97.6}\pm1.7$ & $71.6\pm43.5$\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/discussion/task_learning.pdf}
+\caption{Learning at clips 0.05 and 0.5. Thick lines show five-seed mean success; faint lines retain individual seeds. The four points are saved-checkpoint evaluations. Closing uses 249,856 training steps and opening 786,432.}
+\label{fig:tasklearning}
+\end{figure}
 
-Figure~\ref{fig:zgvideo} illustrates the contrast at the same held-out initial state. Z times out after 400 actions with zero final normalized progress; G succeeds after 83 actions. This selected example explains observable behavior, not the aggregate effect size: the overall success comparison is 3.2\% versus 77.6\%, not 0\% versus 100\%.
+\paragraph{Interpretation: task structure changes the useful update size.}
+Closing can make progress by contacting and pushing the drawer. Opening requires coordinating approach, handle engagement, and pulling while maintaining contact. Its reward reflects this structure: drawer movement gives progress feedback, and the handle-distance potential provides feedback during approach. A policy must coordinate these behaviors across different observations. Larger updates can accelerate improvement in a direct pushing behavior, while smaller updates can help preserve the contact-sensitive sequence needed for opening.
 
-\clearpage
+The data support this interpretation through both performance and update size. At clip 0.5, final mean KL is 0.643 for closing and 0.785 for opening; closing is reliable, while opening retains a failed seed and a partly successful seed. At clip 0.05, opening reaches 99.6\% success with final mean KL 0.0287. The same update scale therefore has different practical consequences in the two task settings. Clip acts on the likelihood-ratio objective: estimated advantages guide changes to state-conditioned action probabilities, rather than increasing the reward for a pulling action.
+
+\paragraph{Training budget changes the ranking.}
+At 393,216 opening steps, clip 0.5 leads 0.05 by 54.4\% to 5.6\%. By 589,824 steps, 0.05 leads 64.0\% to 58.0\%; at the final checkpoint the scores are 99.6\% and 71.6\%. Larger updates produce faster early gains here, while the smaller clip reaches the stronger final policy ensemble. Selecting clip from an early checkpoint would favor a different configuration. The practical choice should therefore reflect the intended training budget as well as the task.
+
+\subsection{Finding 3: clip changes reliability across training seeds}
+The complete seed matrix (Fig.~\ref{fig:seeds}) shows what group means hide. On opening, clip 0.025 produces 48/50/49/47/0 successes out of 50: four strong policies and one failed training run. Clip 0.05 produces 50/50/50/49/50, succeeding consistently across all five seeds. At the extremes, opening counts are 4/0/1/2/1 for 0.01 and 0/0/0/1/0 for 1.0. Closing is more tolerant: its extreme settings still contain fully successful seeds.
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/seed_reliability.pdf}
+\caption{Finding 3: each cell is one trained policy's final successes out of 50. The matrix distinguishes consistently strong configurations, mixed outcomes, and uniformly weak opening results at the extremes.}
+\label{fig:seeds}
+\end{figure}
+
+\paragraph{Interpretation: on-policy learning amplifies differences in experience.}
+Initialization and sampled actions determine the early trajectories. PPO then collects its next batch using the policy learned from those trajectories, so differences in experience feed back into later learning. Clip affects how strongly each batch changes the policy. The checkpoint evidence makes this divergence concrete (Fig.~\ref{fig:seedlearning}): at clip 0.025, seed 2205 has zero success at all four evaluations, while the other four reach 94--100\% at the endpoint. At 0.05, seeds improve at different times but all reach at least 98\%. Reliability here concerns whether training repeatedly produces a successful policy, not just variation among trials of one policy.
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/discussion/seed_learning.pdf}
+\caption{Opening success for each training seed at clips 0.025 and 0.05. The zero-success G seed persists across all four checkpoints; all five F seeds reach 98--100\% at the endpoint.}
+\label{fig:seedlearning}
+\end{figure}
+
+\subsection{Why the smallest clip learns slowly: the Z/G comparison}
+The course's primary two-configuration comparison is clip 0.01 (Z) versus 0.025 (G). On opening, final success rises from $3.2\%\pm3.0$ to $77.6\%\pm43.4$, and final evaluation return rises from $-0.504\pm0.110$ to $+0.519\pm0.620$. The complete reward and two sanity-check panels appear in Figs.~\ref{fig:extremez} and~\ref{fig:lowmidg}.
+
+Figure~\ref{fig:smallupdates} connects the outcome to the learning process. Z has zero success at the first three checkpoints and only 3.2\% at the last. G reaches 14.4\% at the third checkpoint and 77.6\% at the last; F reaches 64.0\% and 99.6\%. Their final mean KL values increase from 0.0055 to 0.0125 to 0.0287. Z also has an 86.7\% final clip fraction, compared with 77.8\% for G. Together, low KL and delayed success indicate that the narrowest setting makes insufficient learning progress within the available budget. Clip fraction supplies context about its narrow interval; it is not a score to minimize.
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/discussion/small_updates.pdf}
+\caption{Small-clip opening comparison. Left: official success at four checkpoints. Right: mean approximate KL with sample SD. Increasing clip from 0.01 to 0.025 and 0.05 coincides with larger measured updates and earlier successful learning.}
+\label{fig:smallupdates}
+\end{figure}
+
 \begin{figure}[p]
 \centering\includegraphics[width=\textwidth]{figures/config_z.pdf}
 \caption{Clip $\epsilon=0.01$ (Z): closing (left) and opening (right). Reward (a,b), approximate KL (c,d), and clip fraction (e,f); five-seed mean and sample SD.}
@@ -19,55 +76,28 @@ Figure~\ref{fig:zgvideo} illustrates the contrast at the same held-out initial s
 \caption{Clip $\epsilon=0.025$ (G): closing (left) and opening (right). Reward (a,b), approximate KL (c,d), and clip fraction (e,f); five-seed mean and sample SD.}
 \label{fig:lowmidg}
 \end{figure}
-\clearpage
-\subsection{Finding 1: performance is not monotonic in clipping range}
-The most direct evidence is the two complete success-versus-clip profiles in Fig.~\ref{fig:success}, with all numerical values in Table~\ref{tab:final}. Opening rises from 3.2\% at 0.01 to 99.6\% at 0.05, then falls to 0.4\% at 1.0; closing rises from 66.4\% at 0.01 to 97.6\% at 0.5 and falls to 75.2\% at 1.0. The smaller fluctuations between intermediate points need not be statistically distinguishable to observe that the full tested profiles are non-monotonic. Increasing clip is not consistently beneficial, and decreasing it is not consistently beneficial either. Z/G alone shows only one local contrast; the full eight-point sweep supports this broader conclusion.
+
 \begin{figure}[htbp]
 \centering\includegraphics[width=\linewidth]{figures/zg_matched_rollout.png}
-\caption{Selected real opening rollouts: clip 0.01 (Z), left, and 0.025 (G), right; seed 2201, held-out initial state 30, final checkpoint 786,432. Each side contains both camera views. The successful side holds its final frame after 83 actions while the Z episode continues to 400. The synchronized native-speed video is embedded in the accompanying Google Slides.}
+\caption{Selected opening rollouts at seed 2201 and held-out initial state 30, final checkpoint 786,432. Z times out after 400 actions; G succeeds after 83. Each side shows both camera views. Aggregate success over all five seeds is 3.2\% versus 77.6\%.}
 \label{fig:zgvideo}
 \end{figure}
 
-\begin{table}[htbp]
-\centering\small
-\caption{Official final success rate (percent) and raw undiscounted episode return, each shown as five-seed mean $\pm$ sample SD. Success-rate SD is in percentage points. Each seed contributes 50 evaluation trials.}
-\label{tab:final}\input{tables/final_results}
-\end{table}
+\subsection{Why the largest clip fails on opening}
+Clip 1.0 (D) shows the opposite pattern: large policy changes but almost no successful learning (Fig.~\ref{fig:largeupdates}). Mean success is zero at the first three checkpoints and 0.4\% at the last. Final mean KL is 2.976, compared with 0.0287 for clip 0.05; a larger earlier spike is visible in the curve. D's final clip fraction is only 8.5\%, versus 73.2\% for F, because its clipping interval is much wider.
+
+\paragraph{Interpretation: aggressive updates can disrupt acquisition of coordinated behavior.}
+A wide clipping interval keeps more likelihood-ratio changes active in the surrogate objective. With ten optimization epochs per rollout and no target-KL early stop, this allows substantial policy shifts while reusing the collected experience. For opening, changing approach and contact actions too aggressively can prevent a useful sequence from consolidating. The combination of large KL and near-zero success throughout training supports a failure to acquire reliable behavior, rather than a late collapse of an already successful policy. Low clip fraction in this setting means fewer ratios cross a wider threshold; it does not mean that learning is stable.
 \begin{figure}[htbp]
-\centering\includegraphics[width=\linewidth]{figures/final_success.pdf}
-\caption{Finding 1: final official success versus clipping range for both tasks. Dots are all five seeds; diamonds are means. Both tasks use a 0--100\% success axis. Lines connect observed means to show the profile, not intermediate measurements. Clip values are ordered at equal display spacing. Sample SD is reported in Table~\ref{tab:final}.}
-\label{fig:success}
+\centering\includegraphics[width=\linewidth]{figures/discussion/large_updates.pdf}
+\caption{Large-clip opening comparison. Clip 1.0 remains near zero success despite much larger KL than clip 0.05. Both curves use the same scale within each panel, and the full KL uncertainty band is retained.}
+\label{fig:largeupdates}
 \end{figure}
 
-\subsection{Finding 2: the best observed clip differs between task settings}
-A cross-task comparison of the two observed winners is the most direct evidence (Table~\ref{tab:best}). Closing achieves its highest tested mean at clip 0.5 (E), $97.6\%\pm1.7$; opening achieves its highest at clip 0.05 (F), $99.6\%\pm0.9$. No tested value achieves the highest mean on both tasks. F closes at 89.2\%, while E opens at 71.6\%; thus selecting the best observed setting for one task does not select the best mean for the other. This describes the two task \emph{settings}, including their different scenes, rewards, and budgets; it does not isolate motion direction as the cause. Five seeds and a sequentially extended sweep do not establish significance, a unique population optimum, or a universally optimal clip.
-\begin{table}[htbp]
-\centering\small
-\caption{Finding 2: compare the observed winners on both tasks. Values are success percentages, mean $\pm$ sample SD over five seeds. Bold identifies the highest observed mean among all eight tested clips within a task.}
-\label{tab:best}
-\begin{tabular}{@{}lll@{}}\toprule
-Clip (group) & Closing & Opening\\\midrule
-0.05 (F) & $89.2\pm13.0$ & $\mathbf{99.6}\pm0.9$\\
-0.5 (E) & $\mathbf{97.6}\pm1.7$ & $71.6\pm43.5$\\\bottomrule
-\end{tabular}
-\end{table}
+\subsection{Why positive reward can still end in failure}
+Figure~\ref{fig:failure} compares final opening policies at clips 0.1 and 0.3, using seed 2201 and the same held-out initial state 30. A succeeds in 34 actions with return $+0.896$. C times out after 400 actions with return $+0.557$ and final normalized progress 0.889.
 
-\subsection{Finding 3: clip affects reliability across training seeds}
-The most direct evidence is the complete seed-level success matrix (Fig.~\ref{fig:seeds}), rather than only group means. On opening, G contains four strong seeds (47--50 successes out of 50) and one 0/50 seed. F is consistently strong (50/50/50/49/50). B, C, and E each mix strong policies with a seed at 0/50, 2/50, and 0/50, respectively. At the two extremes, every opening seed is near failure: Z gives 4/0/1/2/1 and D gives 0/0/0/1/0. These outcomes distinguish mixed seed reliability from uniformly poor learning, even when both lower the mean.
-
-This pattern supports the claim that clipping range affects reliability as well as average performance. It does \emph{not} establish a smooth progression in which seeds fail one by one as clip changes. The same seed can behave differently across values, and the sweep samples only eight discrete values. Nor is ``all seeds fail at the extremes'' true for closing: Z still has a 50/50 seed, and D has three 50/50 seeds. The opening-specific extreme-failure pattern must not be generalized to both tasks.
-\begin{figure}[htbp]
-\centering\includegraphics[width=\linewidth]{figures/seed_reliability.pdf}
-\caption{Finding 3: successful final evaluation trials out of 50 for every training seed and clipping range. Color encodes the same count in both tasks; each cell is one independently trained policy. All 80 policies are retained. The opening extremes are uniformly weak; closing extremes retain successful seeds.}
-\label{fig:seeds}
-\end{figure}
-
-\subsection{What the three findings jointly establish}
-Z/G supplies an interpretable course comparison of poor and stronger learning, with reward, two diagnostics, and a matched rollout. The broader sweep provides three distinct views: the full mean profiles establish non-monotonicity; the cross-task winner table establishes different best observed settings; and individual seed outcomes establish reliability differences. Together, they support selecting and assessing clipping range by \emph{task-specific performance and seed reliability}, rather than assuming a larger or smaller clip is universally better. Diagnostics provide update context and videos illustrate behavior; neither replaces repeated-run outcome evidence. The remaining A/B/C/D/E/F results are therefore necessary evidence, not discarded experiments.
-
-\subsection{A failure with positive reward}
-Figure~\ref{fig:failure} shows a controlled illustration using the final opening policies for A and C, seed 2201, and the same held-out initial state 30. A succeeds in 34 actions. C times out at 400 actions with final normalized progress about 0.889 and return $+0.557$; A's return is $+0.896$. The failed episode therefore makes substantial rewarded progress without satisfying the native success predicate. It illustrates why shaped return and official success must be reported separately. These examples were selected after evaluation to explain a failure; they are not additional statistical evidence or a replacement for all-state results.
-
+The reward gives credit for incremental movement, so a partly opened drawer can yield positive return without crossing the official success threshold. This explains why a favorable return alone can overstate completion. It also illustrates the distinction between improving a component of the task and executing the full behavior: useful drawer movement must still be carried through to completion. We therefore use official success and return as complementary measurements.
 \begin{figure}[htbp]
 \centering
 \begin{minipage}{.48\linewidth}\centering
@@ -76,16 +106,11 @@ Figure~\ref{fig:failure} shows a controlled illustration using the final opening
 \begin{minipage}{.48\linewidth}\centering
 \includegraphics[width=\linewidth]{figures/open-c-end.png}\\\small Clip 0.3 (C): timeout at 400 actions; $p_T=0.889$
 \end{minipage}
-\caption{Final recorded frames for the same opening-task seed and held-out initial state. Each image contains both policy cameras. The numerical outcome is verified by the saved trace and official predicate; image appearance alone is not used to infer success or the cause of failure.}
+\caption{Successful and incomplete opening at the same seed and initial state. Both camera views are shown. The saved trace confirms positive return for the incomplete episode.}
 \label{fig:failure}
 \end{figure}
 
-\subsection{Limitations and what the study does not establish}
-\begin{enumerate}
-\item \textbf{Small sample and limited task coverage.} Five seeds meet the repeated-run requirement but leave substantial uncertainty. Two drawer tasks do not establish results for pick-and-place, all LIBERO tasks, or physical robots. We did not conduct a formal significance test.
-\item \textbf{Task-specific supervision.} Rewards depend on simulator drawer and handle information. No formal sparse-reward, reward-shaping, encoder, or BC ablation was run in this matrix. We cannot attribute successful learning to any one of those components or claim a general learned reward.
-\item \textbf{Partial observation and representation.} The feedforward policy lacks temporal memory and object truth. The frozen encoder is not adapted to manipulation, and we did not compare its capacity with alternative visual backbones or larger heads.
-\item \textbf{Restricted generalization.} Only IDs 30--49 are unseen during training; the other 30 evaluated states are from the training pool. The split is fixed, not a distribution-shift benchmark. Appendix~\ref{app:split} reports both subsets without using them to retune the formal runs.
-\item \textbf{Budget and implementation scope.} The two tasks have different fixed budgets and rewards. The constant learning rate, Gaussian action clipping, absent entropy bonus, and ten optimization epochs may interact with clip. Changing them requires a new controlled study; longer training or another hyperparameter could alter the ranking.
-\item \textbf{Wall-clock time is confounded.} The original A/B/C campaign took about 18 hours 49 minutes; the Z/D extension was run later on GPUs 4--7, with GPU parallelism changing across execution. Frequent simulator resets and other workloads affect speed. We compare learning by environment steps, not infer algorithmic efficiency from unequal wall times. Exact bitwise replay across GPUs is not claimed.
-\end{enumerate}
+\subsection{Scope and follow-up}
+These results cover two task settings, five training seeds, and fixed budgets. Opening and closing differ in scene, reward and budget, so their different preferred clips reflect the complete task settings. The sweep was extended sequentially, and the reported maxima are the best observed values among the tested configurations. The formal matrix varies clip; it does not separately vary reward design, encoder capacity, learning rate or optimization epochs.
+
+The next controlled comparison should measure approach, contact and drawer-progress events while varying clip, then test whether reducing optimization epochs or using KL feedback improves the large-clip runs. This would connect the update diagnostics more directly to the acquisition of each manipulation behavior. Longer training would also show whether the smallest clips eventually catch up. The present results already support choosing clip through task success, consistency across seeds, and learning curves at the intended budget.

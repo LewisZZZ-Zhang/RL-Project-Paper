@@ -3,7 +3,7 @@
 The report centers on **clip 0.01 (Z) versus 0.025 (G)**, especially their contrasting opening behavior. All eight clipping configurations remain in the evidence. Historical letters and numerical values are unchanged.
 
 - [Paper PDF](main.pdf) · [LaTeX entry](main.tex)
-- [Current Google Slides](https://docs.google.com/presentation/d/12PMG29gd-y77a7cBq7rskVNhFI4bm8u6NR42OR4XC6c/edit) — 27 editable pages: 13 main slides with a 525-second speaking plan, plus 14 backup pages. English speaker notes and five looping GIFs are included; the task introduction uses official LIBERO demonstrations.
+- [Current Google Slides](https://docs.google.com/presentation/d/12PMG29gd-y77a7cBq7rskVNhFI4bm8u6NR42OR4XC6c/edit) — 29 editable pages: 14 main slides with a 525-second speaking plan, plus 15 backup pages. English speaker notes and five looping GIFs are included; the task introduction uses official LIBERO demonstrations.
 - [Drive project folder](https://drive.google.com/drive/folders/1FWLJxks5JNp-_I1EoK-sp6FiZPwq3sLl) · [Videos and data](https://drive.google.com/drive/folders/1bF_iKhoGwwCN7MG7H-KFtqllSLuueLEH)
 - [Course requirements review](REQUIREMENTS_CHECK.md) · [Artifact verification](evidence/verification.json)
 
@@ -50,6 +50,7 @@ python3 -m venv .venv
 .venv/bin/python scripts/make_tables.py
 .venv/bin/python scripts/make_figures.py
 .venv/bin/python scripts/make_slide_figures.py
+.venv/bin/python scripts/make_discussion_figures.py
 .venv/bin/python scripts/make_overview_figures.py
 mkdir -p build
 tectonic --keep-logs --outdir build main.tex

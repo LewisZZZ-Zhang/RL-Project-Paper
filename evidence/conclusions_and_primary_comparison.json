@@ -18,7 +18,8 @@
   "findings": [
     {
       "claim": "Performance does not improve monotonically with PPO clipping range.",
-      "evidence": "figures/final_success.pdf; data/final_groups.csv"
+      "evidence": "figures/final_success.pdf; data/final_groups.csv",
+      "interpretation": "Narrow clipping limits favorable likelihood-ratio changes earlier; very wide clipping permits large policy shifts. Opening checkpoint success and KL support slow learning versus failure to acquire reliable behavior at the two extremes."
     },
     {
       "claim": "The best observed clipping range differs between the two task settings.",
@@ -32,12 +33,14 @@
         "clip": 0.05,
         "success_percent": 99.6
       },
-      "evidence": "Cross-task winner table in Results; data/final_groups.csv"
+      "evidence": "tables/final_results.tex; figures/discussion/task_learning.pdf; evidence/discussion_evidence.json",
+      "interpretation": "Opening coordinates approach, handle engagement and pulling. Smaller updates can preserve this sequence; closing tolerates larger changes. Task learning curves show early and final rankings differ."
     },
     {
       "claim": "Clipping range affects reliability across training seeds, as well as average performance.",
-      "evidence": "figures/seed_reliability.pdf; data/final_per_seed.csv",
-      "scope": "All opening seeds are near failure at Z/D, but closing retains successful seeds there. No smooth sequence of seed collapses is established."
+      "evidence": "figures/seed_reliability.pdf; figures/discussion/seed_learning.pdf; data/final_per_seed.csv",
+      "scope": "All opening seeds are near failure at Z/D, but closing retains successful seeds there. No smooth sequence of seed collapses is established.",
+      "interpretation": "On-policy collection feeds seed-dependent experience back into subsequent learning. G seed 2205 has zero success at every measured checkpoint; all F seeds finish at 98\u2013100%."
     }
   ],
   "success_counts_out_of_50": {
@@ -154,7 +157,7 @@
       0
     ]
   },
-  "google_slides_url": "https://docs.google.com/presentation/d/1AA4HBBNhVrjlJvdgrLC9WvEbMQCF86KgbQI4C4cH7E0/edit",
+  "google_slides_url": "https://docs.google.com/presentation/d/12PMG29gd-y77a7cBq7rskVNhFI4bm8u6NR42OR4XC6c/edit",
   "raw_data_changed": false,
   "training_rerun": false
 }
