@@ -56,8 +56,8 @@ Initialization and sampled actions determine the early trajectories. PPO then co
 \label{fig:seedlearning}
 \end{figure}
 
-\subsection{Why the smallest clip learns slowly: the Z/G comparison}
-The course's primary two-configuration comparison is clip 0.01 (Z) versus 0.025 (G). On opening, final success rises from $3.2\%\pm3.0$ to $77.6\%\pm43.4$, and final evaluation return rises from $-0.504\pm0.110$ to $+0.519\pm0.620$. The complete reward and two sanity-check panels appear in Figs.~\ref{fig:extremez} and~\ref{fig:lowmidg}.
+\subsection{Small clipping ranges: delayed learning}
+The lower end of the sweep shows how learning changes as clipping becomes less restrictive. Between clips 0.01 and 0.025, opening success rises from $3.2\%\pm3.0$ to $77.6\%\pm43.4$, and final evaluation return rises from $-0.504\pm0.110$ to $+0.519\pm0.620$. Their reward, KL, and clip-fraction panels appear in Figs.~\ref{fig:extremez} and~\ref{fig:lowmidg}.
 
 Figure~\ref{fig:smallupdates} connects the outcome to the learning process. Z has zero success at the first three checkpoints and only 3.2\% at the last. G reaches 14.4\% at the third checkpoint and 77.6\% at the last; F reaches 64.0\% and 99.6\%. Their final mean KL values increase from 0.0055 to 0.0125 to 0.0287. Z also has an 86.7\% final clip fraction, compared with 77.8\% for G. Together, low KL and delayed success indicate that the narrowest setting makes insufficient learning progress within the available budget. Clip fraction supplies context about its narrow interval; it is not a score to minimize.
 \begin{figure}[htbp]

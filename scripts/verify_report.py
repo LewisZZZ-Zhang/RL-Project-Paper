@@ -80,8 +80,10 @@ def main():
             final = next(r for r in record['evaluation'] if r['steps'] == record['endpoint'] and r['seed'] == int(row['seed']))
             close(final['mean_return'], row['mean_return'])
             close(final['success_rate'], row['success_rate'])
-    narrative = read_json('evidence/conclusions_and_primary_comparison.json')
-    assert narrative['primary_comparison'] == ['Z', 'G']
+    narrative = read_json('evidence/conclusions.json')
+    assert narrative['all_groups_retained'] == ['Z','G','F','A','B','C','E','D']
+    assert narrative['study_design']['trained_policies'] == len(seeds)
+    assert sorted({float(row['clip']) for row in groups}) == narrative['study_design']['clip_values']
     for condition, counts in narrative['success_counts_out_of_50'].items():
         recorded = [int(r['successes']) for r in sorted(seeds, key=lambda r: int(r['seed'])) if r['condition'] == condition]
         assert counts == recorded, condition
@@ -141,7 +143,7 @@ def main():
                   group_summaries_recomputed=16, aggregate_curve_points_recomputed=checked_points,
                   heldout_test_verified_as_subset=True, original_individual_panels=48, shared_axis_policy_verified=axis_verification['passed'],
                   real_video_frames_verified=4, overview_figures_verified=2,
-                  primary_zg_comparison_verified=True, all_80_seed_counts_verified=True,
+                  eight_configuration_evidence_verified=True, all_80_seed_counts_verified=True,
                   task_specific_winner_table_verified=True, matched_zg_frame_provenance_verified=True, pdfs=pdf_results,
                   scope='Integrity, arithmetic, source references, and readable PDF checks; visual review recorded separately; no statistical significance or actual presentation completion asserted.')
     (ROOT / 'evidence/verification.json').write_text(json.dumps(result, indent=2) + '\n')

@@ -1,9 +1,9 @@
 # Visual PPO — Final Report
 
-The report centers on **clip 0.01 (Z) versus 0.025 (G)**, especially their contrasting opening behavior. All eight clipping configurations remain in the evidence. Historical letters and numerical values are unchanged.
+The report studies **eight PPO clipping ranges across two tasks and five training seeds**. Each finding uses the relevant evidence from this 80-policy sweep: full success profiles, task and budget comparisons, seed outcomes, and policy-update diagnostics.
 
 - [Paper PDF](main.pdf) · [LaTeX entry](main.tex)
-- [Current Google Slides](https://docs.google.com/presentation/d/12PMG29gd-y77a7cBq7rskVNhFI4bm8u6NR42OR4XC6c/edit) — 29 editable pages: 14 main slides with a 525-second speaking plan, plus 15 backup pages. English speaker notes and five looping GIFs are included; the task introduction uses official LIBERO demonstrations.
+- [Current Google Slides](https://docs.google.com/presentation/d/12PMG29gd-y77a7cBq7rskVNhFI4bm8u6NR42OR4XC6c/edit) — 35 editable pages: the original 27 pages followed by eight added discussion pages, with English speaker notes. The added section has no fixed speaking-time target; the task introduction uses official LIBERO demonstration GIFs.
 - [Drive project folder](https://drive.google.com/drive/folders/1FWLJxks5JNp-_I1EoK-sp6FiZPwq3sLl) · [Videos and data](https://drive.google.com/drive/folders/1bF_iKhoGwwCN7MG7H-KFtqllSLuueLEH)
 - [Course requirements review](REQUIREMENTS_CHECK.md) · [Artifact verification](evidence/verification.json)
 
@@ -17,7 +17,7 @@ The old `slides/` files are archived drafts, **not the presentation deliverable*
 | The best observed clip differs by task setting. | Cross-task comparison of F and E: closing peaks at 0.5 (E), 97.6%; opening at 0.05 (F), 99.6%. No tested value has the highest mean on both. |
 | Clip affects seed reliability as well as the mean. | [All 80 seed outcomes](figures/seed_reliability.pdf) and [counts](data/final_per_seed.csv). Opening has mixed strong/failed seeds at several intermediate values and uniformly weak seeds at Z/D; closing retains successful extreme-clip seeds. |
 
-The overall conclusion is to assess clip using task-specific mean performance **and** seed reliability. Reward and update diagnostics contextualize the Z/G contrast; selected videos illustrate behavior rather than estimate population success. These are descriptive results from five seeds and a sequentially extended sweep, not significance claims or a universal optimum. [Evidence map](evidence/conclusions_and_primary_comparison.json).
+The overall conclusion is to assess clip using task-specific mean performance **and** seed reliability. Learning curves and update diagnostics explain differences among small, intermediate, and large clips. Task comparisons, seed trajectories, and recorded behavior provide complementary evidence. [Evidence map](evidence/conclusions.json).
 
 ## Scope and organization
 

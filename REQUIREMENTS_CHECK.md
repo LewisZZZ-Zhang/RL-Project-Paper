@@ -6,7 +6,7 @@ The submitted experimental content meets these texts. Actual team membership, pa
 
 ## Reviewed versions
 
-- Current paper: the Z/G narrative revision in this checkout; its compiled hash is recorded in `evidence/verification.json`. Historical reviews remain preserved separately.
+- Current paper: the eight-configuration study in this checkout; its compiled hash is recorded in `evidence/verification.json`. Historical reviews remain preserved separately.
 - Clean source submission: [submission-eight-clips](https://github.com/LewisZZZ-Zhang/rl_project/tree/submission-eight-clips), commit `9430d3bef9288373ed9a5df9b0a8614d4269cb53`.
 - Historical experiment evidence: `e84d1a44279f38d11151849c128e2501aa28daee`, unchanged.
 
@@ -20,12 +20,12 @@ Use the clean submission branch for the code deliverable. Its [configuration ind
 | Environment and MDP formulation | Met: tasks, observations, actions, transitions, initial-state distribution, reward, discount and termination are described. Full simulator state is distinguished from the agent's partial observation. |
 | At least one algorithm, explanation and pseudocode | Met: PPO-Clip objective, critic, GAE, bootstrap handling and Algorithm 1. Existing SB3 code is explicitly attributed; classroom notes permit existing repositories and generative AI with process disclosure. |
 | Fixed environment/algorithm with parameter lists | Met: fixed-settings table, equations and implementation appendix. Within each task, only clip varies; task-specific rewards and budgets are disclosed. |
-| Two hyperparameter configurations | Met: Z=0.01 and G=0.025 are the primary comparison; all eight configurations are retained. The notes use A/B as generic configuration labels, not mandatory historical experiment IDs. No labels or values have been reassigned. The focus was selected after seeing results. |
+| Two hyperparameter configurations | Met: eight clipping configurations are evaluated on both tasks, exceeding the two-configuration requirement. Each finding draws on the relevant configurations. |
 | Good and bad behavior, interpreted using reward and diagnostics | Met with explicit scope: opening Z has 3.2% mean success versus G at 77.6%; G still has one 0/50 seed. Both have five-seed reward, approximate-KL and clip-fraction curves in the main Results section. Closing also remains reported. Selected matched videos illustrate behavior, not aggregate success. |
 | At least five independent training runs, mean and standard deviation | Met: five seeds per task/configuration, 16 conditions and 80 runs. All seeds are retained. Tables and bands use sample SD across training seeds, not trial-level SD or standard error. |
 | Training and test reward in one plot per condition | Met: 16 reward panels combine stochastic training, all-50-state evaluation and the held-out 20-state test subset. Axes are environment steps and episode return. Only four evaluation checkpoints were measured; no extra measurements are implied. |
 | Two sanity-check plots per condition | Met: approximate KL and clip fraction against environment steps, with mean and sample SD. Interpretations and limitations of both diagnostics are stated. |
-| Six panels for the base two-configuration comparison | Met: opening Z/G provides two configurations times three metrics. Including closing yields 12 Z/G panels; all eight configurations yield 48 panels. Each configuration has its own six-panel figure. |
+| Six panels for the base two-configuration comparison | Met: all eight configurations have a six-panel figure covering reward, approximate KL and clip fraction for both tasks, for 48 panels in total. |
 | Performance, failures, interpretation and limitations | Met: full seed outcomes, reward-versus-success failure example, extreme clips, uncertainty, sequential extensions and scope limitations are discussed. No significance or universal-optimum claim is made. |
 | Conclusion | Met: summarizes task-dependent clipping results and limits. |
 | Structured, commented source; every class/function documented | Met for documentation coverage in the clean submission: all 72 owned Python classes/functions in src/, scripts/ and tests/ have docstrings. All 19 paper-script definitions also have docstrings. Representative core documentation was inspected; coverage is not a claim of exhaustive documentation quality or correctness. Third-party code is excluded from these counts. |
@@ -44,8 +44,8 @@ See [machine-readable review](evidence/submission_requirements_review_2026-12-03
 
 ## Corrections to the previous checklist
 
-The previous checklist evaluated the larger research branch and reported 32 undocumented helper definitions out of 131. That finding does not describe the current clean submission: all 72 retained definitions have docstrings. Page counts are version-specific: the earlier organization had 19 pages; the current Z/G-focused report has 20 portrait pages. This review supersedes those checklist statements without changing the historical experiment records.
+The previous checklist evaluated the larger research branch and reported 32 undocumented helper definitions out of 131. That finding does not describe the current clean submission: all 72 retained definitions have docstrings. Page counts are version-specific: the earlier organization had 19 pages; the current paper is verified as a portrait PDF. This review supersedes those checklist statements without changing the historical experiment records.
 
-## Narrative revision: primary Z/G comparison
+## Narrative: findings from the eight-configuration sweep
 
-Three conclusions now have distinct supporting evidence: all-eight mean profiles for non-monotonicity; the F/E cross-task winner table for different best observed values; and the 80-policy seed matrix for reliability. The uniform-extreme-failure observation is restricted to opening, with closing counterexamples stated explicitly. The original instructor requirements and imported experiment records are unchanged. See `evidence/conclusions_and_primary_comparison.json` for the numerical evidence map.
+Three conclusions now have distinct supporting evidence: all-eight mean profiles for non-monotonicity; the F/E cross-task winner table for different best observed values; and the 80-policy seed matrix for reliability. The uniform-extreme-failure observation is restricted to opening, with closing counterexamples stated explicitly. The original instructor requirements and imported experiment records are unchanged. See `evidence/conclusions.json` for the numerical evidence map.

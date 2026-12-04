@@ -12,14 +12,14 @@
   "shared_axis_policy_verified": true,
   "real_video_frames_verified": 4,
   "overview_figures_verified": 2,
-  "primary_zg_comparison_verified": true,
+  "eight_configuration_evidence_verified": true,
   "all_80_seed_counts_verified": true,
   "task_specific_winner_table_verified": true,
   "matched_zg_frame_provenance_verified": true,
   "pdfs": {
     "main.pdf": {
       "pages": 21,
-      "sha256": "72593d5db0f1262c2b70cb8c2369648992a66b028252d5ce0c3c4610a3615e88"
+      "sha256": "039b0253cd8d2f1101654fb84d667ebd2781cbd3908c606a20dbd5da14d92a4f"
     }
   },
   "scope": "Integrity, arithmetic, source references, and readable PDF checks; visual review recorded separately; no statistical significance or actual presentation completion asserted."

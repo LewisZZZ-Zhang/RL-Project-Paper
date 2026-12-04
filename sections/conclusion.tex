@@ -1,5 +1,5 @@
 \section{Conclusion}
-Across 80 trained policies, clipping range changes both the average outcome and the consistency of visual PPO learning. Performance is non-monotonic; closing reaches its highest observed mean at clip 0.5 (97.6\%), while opening peaks at 0.05 (99.6\%). On opening, a 77.6\% average at 0.025 hides four strong policies and one failed seed, whereas all five seeds at 0.05 achieve at least 98\%.
+Across eight clipping ranges and 80 trained policies, clipping range changes both the average outcome and the consistency of visual PPO learning. Performance is non-monotonic; closing reaches its highest observed mean at clip 0.5 (97.6\%), while opening peaks at 0.05 (99.6\%). On opening, a 77.6\% average at 0.025 hides four strong policies and one failed seed, whereas all five seeds at 0.05 achieve at least 98\%.
 
 The learning curves explain why one clipping range does not suit every setting. Very small clips coincide with small policy changes and delayed success. The largest clip produces large KL but fails to acquire reliable opening behavior. Between these extremes, the preferred update scale depends on task structure and training budget: clip 0.5 leads opening early, but 0.05 finishes stronger. These results are consistent with a trade-off between rapid improvement and preserving coordinated contact behavior.
 
