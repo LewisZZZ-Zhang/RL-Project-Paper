@@ -1,4 +1,5 @@
+\newpage
 \section{Conclusion}
-Across eight clipping ranges and 80 trained policies, visual PPO performance is non-monotonic in clipping range, and the two drawer task settings favor different tested values. Closing achieves its highest mean success at 0.5 (97.6\%), while opening peaks at 0.05 (99.6\%). Clipping also changes training reliability: similar configurations can produce consistently strong policies or a mixture of successful and failed seeds.
+The eight-value sweep shows that PPO clipping range affects both performance and training reliability in visual drawer manipulation. Success is non-monotonic in clip, and the best observed values differ: 0.5 for closing and 0.05 for opening. Seed-level results show how a high group average can combine strong policies with a completely failed training run.
 
-Learning curves and policy diagnostics reveal slow progress at the smallest clips and large updates without reliable opening at the largest clip. Intermediate values can also change rank as training proceeds. A useful clipping range therefore depends on task success, consistency across training seeds, and the intended training budget.
+Learning curves and policy diagnostics connect these outcomes to the pace and magnitude of policy changes. Selecting a clipping range should therefore consider task success and consistency across training seeds at the intended training budget.

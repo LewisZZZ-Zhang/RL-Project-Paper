@@ -1,78 +1,126 @@
 {
-  "date": "2026-12-05",
-  "base_commit": "f46b58f613d8eceadb5ab6af12978c17f233b9fa",
-  "scope": "Complete English report rewrite following the approved narrative plan; presentation unchanged.",
+  "date": "2026-12-06",
+  "base_commit": "ea3c3812a14561f02a41cb72fc4709546c9fcf95",
+  "scope": "Complete English report rewrite and repeated review against the approved seven-part plan.",
+  "plan_review": "REWRITE_PLAN_REVIEW.md",
   "pdf": {
     "pages": 17,
-    "sha256": "5ab2bba4fb73371e17a6490e49e7b5031bca4c8c9ebaddf6c47e892109d07cae"
+    "sha256": "3cba5ee578864ae17a0d8cdc1d5e202bad6ad6549472c601a35247e48f58f66a"
   },
-  "length": {
-    "previous_pages": 22,
-    "main_text_words_including_figure_labels_before": 4972,
-    "main_text_words_including_figure_labels_after": 2986,
-    "reduction_percent": 39.9
-  },
-  "organization": {
-    "main_sections": [
-      "Introduction",
-      "Tasks and problem formulation",
-      "Model and PPO",
-      "Experimental setup",
-      "Results and discussion",
-      "Conclusion"
+  "review_rounds": [
+    {
+      "focus": "Narrative and method",
+      "changes": [
+        "Rewrote all report sections and the abstract around the eight-value study.",
+        "Connected the critic prediction, intuitive advantage, fixed rollout references, GAE, normalized actor advantages, and repeated PPO epochs.",
+        "Used a named Algorithm float and separated the two complete reward definitions."
+      ]
+    },
+    {
+      "focus": "Evidence and interpretation",
+      "changes": [
+        "Linked clipping to action reinforcement or suppression, subsequent rollouts, and accumulated seed differences.",
+        "Clarified that cross-task comparisons use separately trained policies at the same clip value.",
+        "Connected small and large clips to recorded success, return, approximate KL, and clip fraction.",
+        "Explained the opening checkpoint ranking reversal and task coordination next to the learning curves.",
+        "Corrected clip-fraction wording to describe likelihood ratios outside the clipping interval."
+      ]
+    },
+    {
+      "focus": "Writing",
+      "changes": [
+        "Removed reverse contrasts and repeated exclusion clauses.",
+        "Removed repeated numerical conclusions from captions and repeated settings from the method.",
+        "Shortened the task and extreme-clip interpretations while retaining supporting measurements.",
+        "Restricted the abstract to the study, main observations, and one discussion sentence."
+      ]
+    },
+    {
+      "focus": "Actual PDF",
+      "changes": [
+        "Kept the clipping equations and explanation on one page.",
+        "Kept the seed-count comparison and matched episode comparison intact.",
+        "Placed result figures next to their discussion and complete numerical tables in the appendix.",
+        "Removed an isolated bibliography entry page and kept the conclusion together."
+      ]
+    }
+  ],
+  "technical_checks": {
+    "sources": [
+      "e84d1a4:src/ppo_report/env.py",
+      "e84d1a4:src/ppo_report/run.py",
+      "e84d1a4:src/ppo_report/vision.py",
+      "data/protocol/a_open_seed2201.json",
+      "evidence/implementation_check.json",
+      "evidence/discussion_evidence.json",
+      "data/final_per_seed.csv",
+      "data/final_groups.csv"
     ],
-    "result_sections": [
-      "Non-monotonic performance with small- and large-clip analysis",
-      "Task-dependent best observed values and budget ranking",
-      "Seed reliability",
-      "Reward improvement versus completion"
-    ],
-    "appendices": [
-      "Complete numerical results",
-      "Implementation details",
-      "All eight configuration figures"
+    "details": [
+      "Full simulator state, deterministic transition, observations, action/controller and termination defined.",
+      "Training seed effects and deterministic frozen evaluation separated.",
+      "Raw GAE targets and minibatch-normalized policy advantages use distinct notation.",
+      "Positive and negative advantage saturation described; combined parameter updates can move ratios beyond thresholds.",
+      "Approximate KL described as action-distribution change.",
+      "Mean and sample SD aggregation, all-50 evaluation and held-out-20 subset specified."
     ]
   },
-  "manual_content_review": {
-    "three_findings_supported_by_full_sweep_task_curves_and_seed_results": true,
-    "mdp_objective_deterministic_transition_and_partial_observation_defined": true,
-    "closing_and_opening_rewards_written_separately": true,
-    "seed_effects_and_frozen_evaluation_explained_once": true,
-    "gae_timeout_bootstrap_and_sign_dependent_clipping_checked": true,
-    "configuration_letters_and_all_results_preserved": true,
-    "interpretations_kept_next_to_evidence_without_repeated_defensive_qualifiers": true,
-    "operational_history_and_redundant_audit_prose_removed_from_report": true,
-    "course_required_content_cross_checked": true
-  },
-  "technical_sources_inspected": [
-    "e84d1a44279f38d11151849c128e2501aa28daee:src/ppo_report/env.py",
-    "e84d1a44279f38d11151849c128e2501aa28daee:src/ppo_report/run.py",
-    "evidence/implementation_check.json",
-    "data/protocol/a_open_seed2201.json",
-    "evidence/discussion_evidence.json",
-    "data/final_per_seed.csv",
-    "data/final_groups.csv"
-  ],
   "visual_review": {
-    "all_pages_rendered_and_reviewed": true,
-    "full_size_pages_inspected": [
+    "all_pages_reviewed": [
+      1,
       2,
       3,
       4,
       5,
+      6,
       7,
       8,
       9,
+      10,
+      11,
+      12,
       13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "full_size_pages_inspected": [
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
       14
     ],
+    "final_changed_pages_reinspected": [
+      5,
+      9,
+      10
+    ],
     "portrait_pages": 17,
-    "result_tables_separated_from_figures": true,
-    "standalone_plot_guide_page_removed": true,
-    "final_pdf_pages_identical_to_reviewed_renders": 17
+    "result_tables_separate_from_result_figures": true,
+    "complete_configuration_figures_in_order": [
+      "Z",
+      "G",
+      "F",
+      "A",
+      "B",
+      "C",
+      "E",
+      "D"
+    ],
+    "clipping_explanation_page": 5,
+    "seed_count_comparison_page": 8,
+    "matched_episode_page": 9,
+    "conclusion_and_references_page": 10
   },
   "immutable_artifacts": {
-    "data_figures_tables_references_scripts_slides_unchanged": true
+    "data_figures_tables_scripts_slides_unchanged": true,
+    "bibliography_entries_unchanged": true
   },
-  "verification": "evidence/verification.json"
+  "course_requirements_review": "REQUIREMENTS_CHECK.md",
+  "verification": "evidence/verification.json",
+  "unresolved_report_rewrite_items": []
 }

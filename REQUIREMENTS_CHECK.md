@@ -1,6 +1,6 @@
 # Paper requirements review
 
-Reviewed on 2026-12-05 against the repository copies of the [formal instructions](data/course_requirements/RL_Fall_2026_Final_Project_Instructions.md) and [classroom notes](data/course_requirements/FinalProject-20260103.md).
+Reviewed on 2026-12-06 against the repository copies of the [formal instructions](data/course_requirements/RL_Fall_2026_Final_Project_Instructions.md) and [classroom notes](data/course_requirements/FinalProject-20260103.md).
 
 ## Content coverage
 
@@ -8,7 +8,7 @@ Reviewed on 2026-12-05 against the repository copies of the [formal instructions
 |---|---|
 | Introduction and choice justification | Section 1 motivates clipping-range sensitivity and explains the choice of PPO and LIBERO drawer tasks. |
 | Environment definition and MDP | Section 2 defines the tasks, observations, actions, transition model, initial-state distribution, discount, rewards, and termination. It distinguishes deterministic simulator transitions from partial policy observations. |
-| Algorithm understanding and pseudocode | Section 3 explains the visual actor–critic, GAE, critic targets, and the sign-dependent PPO clipping objective. Algorithm 1 gives the training procedure. |
+| Algorithm understanding and pseudocode | Section 3 connects the visual actor–critic, fixed rollout references, GAE, critic targets, normalized actor advantages, and the sign-dependent PPO clipping objective. Algorithm 1 gives the training procedure. |
 | Fixed settings and hyperparameter comparison | Section 4 lists the eight clips, fixed PPO settings, task budgets, checkpoints, and five training seeds. Each task has a separate controlled comparison. |
 | Mean and standard deviation over at least five training runs | Five seeds are used for every task/configuration. Section 4 defines aggregation; result tables and curve bands report sample SD across seeds. |
 | Training and test reward together | Appendix C has all eight configuration figures. Each task's reward panel includes training, all-50-start evaluation, and the held-out 20-start subset. |
@@ -22,7 +22,7 @@ The study reports eight configurations on two tasks, totaling 80 policies. Each 
 
 ## Verification
 
-The [report verifier](scripts/verify_report.py) checks imported evidence hashes, all 80 final seed outcomes, group statistics, learning curves, plot scales, citations, and the compiled PDF. Current results and the PDF hash are recorded in [verification.json](evidence/verification.json). The rewrite preserves the experiment data and figures; verification of the rewritten prose and page layout is recorded in [report_rewrite_review.json](evidence/report_rewrite_review.json).
+The [report verifier](scripts/verify_report.py) checks imported evidence hashes, all 80 final seed outcomes, group statistics, learning curves, plot scales, citations, and the compiled PDF. Current results and the PDF hash are recorded in [verification.json](evidence/verification.json). The rewrite preserves the experiment data and figures; the seven-part writing and content plan is reviewed in [REWRITE_PLAN_REVIEW.md](REWRITE_PLAN_REVIEW.md), with the detailed prose and page-layout record in [report_rewrite_review.json](evidence/report_rewrite_review.json).
 
 ## Related deliverables
 

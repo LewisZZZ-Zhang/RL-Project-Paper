@@ -1,48 +1,59 @@
 \section{Complete numerical results}\label{app:split}
 \begin{table}[H]
 \centering\small
-\caption{Final official success (percent) and undiscounted episode return: mean $\pm$ sample SD across five training seeds, each evaluated on 50 starts.}
+\caption{Full-budget success percentages and undiscounted episode returns: mean $\pm$ sample SD across five training seeds, each evaluated on 50 starts.}
 \label{tab:final}\input{tables/final_results}
 \end{table}
 
 \begin{table}[H]
 \centering\small
-\caption{Final success counts out of 50 for each training seed.}
+\caption{Successful evaluation trials out of 50 for each trained policy.}
 \input{tables/seeds}
 \end{table}
 
 \begin{table}[H]
 \centering\small
-\caption{Final success percentages by initial-state exposure: mean $\pm$ sample SD across five seeds. The 30 training-pool and 20 held-out starts partition each seed's 50 evaluations.}
+\caption{Success percentages on the 30 training-pool and 20 held-out starts: mean $\pm$ sample SD across five training seeds.}
 \input{tables/initial_state_split}
 \end{table}
 
 \begin{table}[H]
 \centering\small
-\caption{Evaluation length and timeout rate, averaged within seed and then across five seeds. Length includes timeouts at 400 actions and excludes settling; each action represents 0.05\,s of nominal control time.}
+\caption{Mean episode length and timeout rate across all evaluation trials, averaged within each seed and then across seeds. Length counts policy actions, including 400-action timeouts; one action represents 0.05\,s of nominal control time.}
 \input{tables/durations}
 \end{table}
 
 \clearpage
 \section{Implementation details}\label{app:reproduce}
-The task IDs are
+The two LIBERO tasks are
 \begin{itemize}
 \item \path{libero_90/KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet};
 \item \path{libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet}.
 \end{itemize}
-Training used RTX 6000 Ada 48\,GB GPUs with Python 3.10, PyTorch 2.7.1+cu126, torchvision 0.22.1, SB3 2.4.1, NumPy 1.23.5, MuJoCo 2.3.7, and robosuite 1.4.0. LIBERO is pinned to commit \texttt{f78abd68ee283de9f9be3c8f7e2a9ad60246e95c}.
+Training used RTX 6000 Ada 48\,GB GPUs, Python 3.10, PyTorch 2.7.1+cu126, torchvision 0.22.1, SB3 2.4.1, NumPy 1.23.5, MuJoCo 2.3.7, and robosuite 1.4.0. The LIBERO version is commit \texttt{f78abd68ee283de9f9be3c8f7e2a9ad60246e95c}.
 
-Additional optimizer settings are Adam $\beta_1=0.9$, $\beta_2=0.999$, numerical $\varepsilon=10^{-5}$, and zero weight decay. Robot normalization uses $\varepsilon=10^{-8}$ and clips normalized features to $\pm10$; rewards are unnormalized. The controller uses fixed impedance, $k_p=150$, damping ratio 1, decoupled position/orientation control, and no interpolation. The frozen encoder uses \texttt{ResNet18\_Weights.IMAGENET1K\_V1}.
+\begin{table}[H]
+\centering\small
+\caption{Additional implementation settings.}
+\label{tab:implementation}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Component & Setting\\\midrule
+Adam & $\beta_1=0.9$, $\beta_2=0.999$, $\varepsilon=10^{-5}$; weight decay 0\\
+Robot normalization & $\varepsilon=10^{-8}$; normalized features clipped to $[-10,10]$\\
+Reward scale & Raw task reward\\
+Controller & Fixed impedance; $k_p=150$; damping ratio 1; decoupled position/orientation control\\
+Controller interpolation & Disabled\\
+Encoder weights & \texttt{ResNet18\_Weights.IMAGENET1K\_V1}\\
+\bottomrule\end{tabularx}
+\end{table}
 
-Code and run configurations are available in the \href{https://github.com/LewisZZZ-Zhang/rl_project/tree/submission-eight-clips}{\texttt{submission-eight-clips} branch}. The \href{https://github.com/LewisZZZ-Zhang/RL-Project-Paper}{report repository} contains result tables, curve data, figures, and build scripts, with experiment evidence pinned to commit \texttt{e84d1a44279f38d11151849c128e2501aa28daee}.
+The \href{https://github.com/LewisZZZ-Zhang/rl_project/tree/submission-eight-clips}{code repository} provides training configurations and reproduction instructions. The \href{https://github.com/LewisZZZ-Zhang/RL-Project-Paper}{report repository} provides result tables, curve data, figures, and build scripts. Experiment evidence is pinned to commit \texttt{e84d1a44279f38d11151849c128e2501aa28daee}.
 
-\paragraph{Code sources and assistance.}
-We use LIBERO and MuJoCo/robosuite for simulation, PyTorch/torchvision for the model, and SB3 for PPO. Project code provides observation processing, rewards, visual projections, experiment execution, evaluation, and analysis. Codex assisted implementation, experiment operation, verification, figures, and writing.
+\paragraph{Code and assistance.}
+The project uses LIBERO and MuJoCo/robosuite for simulation, PyTorch/torchvision for the networks, and SB3 for PPO. Our code implements observation processing, rewards, visual projections, experiment execution, evaluation, and analysis. Codex assisted coding, experiment operation, verification, figures, and writing.
 
 \section{Learning curves and policy diagnostics}\label{app:curves}
-Each figure shows one clipping configuration: closing on the left, opening on the right; episode return, approximate KL, and clip fraction from top to bottom. Reward curves distinguish stochastic training, evaluation on all 50 starts, and the held-out 20-start subset. Shading shows sample SD across five training seeds.
-
-Time axes are fixed within task: 0--250k steps for closing and 0--800k for opening. Return and clip fraction share vertical ranges across all configurations. KL uses a separate range per configuration, shared by its two task panels; negative lower limits accommodate the SD band. Curves end at the measured training budgets.
+Each figure contains one clipping configuration, with closing on the left and opening on the right. Rows show episode return, approximate KL, and clip fraction. Reward curves show training, evaluation on all 50 starts, and the held-out 20-start subset; shading shows sample SD across five seeds. Time axes share a range within each task. Return and clip fraction share vertical scales across configurations. Approximate-KL scales are shared between tasks within each figure and cover the full mean $\pm$ SD band.
 
 \begin{figure}[p]
 \centering\includegraphics[width=\textwidth]{figures/config_z.pdf}

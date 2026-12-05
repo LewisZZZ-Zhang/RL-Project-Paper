@@ -5,7 +5,7 @@ The report studies **eight PPO clipping ranges across two tasks and five trainin
 - [Paper PDF](main.pdf) · [LaTeX entry](main.tex)
 - [Current Google Slides](https://docs.google.com/presentation/d/12PMG29gd-y77a7cBq7rskVNhFI4bm8u6NR42OR4XC6c/edit) — 35 editable pages: the original 27 pages followed by eight added discussion pages, with English speaker notes. The added section has no fixed speaking-time target; the task introduction uses official LIBERO demonstration GIFs.
 - [Drive project folder](https://drive.google.com/drive/folders/1FWLJxks5JNp-_I1EoK-sp6FiZPwq3sLl) · [Videos and data](https://drive.google.com/drive/folders/1bF_iKhoGwwCN7MG7H-KFtqllSLuueLEH)
-- [Course requirements review](REQUIREMENTS_CHECK.md) · [Artifact verification](evidence/verification.json)
+- [Course requirements review](REQUIREMENTS_CHECK.md) · [Rewrite plan review](REWRITE_PLAN_REVIEW.md) · [Artifact verification](evidence/verification.json)
 
 The old `slides/` files are archived drafts, **not the presentation deliverable**. Edit the native Google Slides rather than rebuilding or distributing those drafts.
 

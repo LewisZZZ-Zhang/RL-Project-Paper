@@ -1,15 +1,25 @@
 \section{Tasks and problem formulation}
-\subsection{Environment, observations, and actions}
-A Panda arm with a parallel gripper learns to close or open the top drawer of a cabinet in two LIBERO scenes (Fig.~\ref{fig:tasks}). LIBERO supplies the tasks, initial states, and success predicates; robosuite supplies the robot and controller; MuJoCo simulates the physics.
+\subsection{Environment and MDP}
+A Panda arm with a parallel gripper learns to close or open the top drawer of a cabinet in two LIBERO scenes (Fig.~\ref{fig:tasks}). LIBERO defines the tasks and initial states, robosuite supplies the robot and controller, and MuJoCo simulates the physics.
 
-The policy observation is
+The simulator defines an MDP $(\mathcal S,\mathcal A,P,r,\rho_0,\gamma)$. Its state $s_t$ contains robot and object configurations and velocities, controller state, and the initial drawer coordinate $q_0$ used by the reward. For fixed task parameters, transitions are deterministic:
+\begin{equation}
+ s_{t+1}=f(s_t,a_t).
+\end{equation}
+The initial-state distribution $\rho_0$ is uniform over the training-state pool. Each episode begins with ten settling actions, followed by at most 400 policy actions. Official success terminates the episode; reaching the action limit truncates it. The learning objective is expected discounted return,
+\begin{equation}
+ J(\theta)=\E_{\pi_\theta}\left[\sum_{t\geq0}\gamma^t r_t\right],\qquad \gamma=0.99.
+\end{equation}
+
+\subsection{Observations and actions}
+The policy acts on two RGB images and eight proprioceptive features:
 \begin{equation}
  o_t=(I_t^{\mathrm{external}},I_t^{\mathrm{wrist}},z_t),\qquad
- z_t=[x_t^{\mathrm{eef}},\omega_t^{\mathrm{eef}},g_t]\in\mathbb R^8,
+ z_t=[x_t^{\mathrm{eef}},\omega_t^{\mathrm{eef}},g_t]\in\mathbb R^8.
 \end{equation}
-where $x_t^{\mathrm{eef}}$ is the three-dimensional end-effector position, $\omega_t^{\mathrm{eef}}$ its three-dimensional axis-angle orientation, and $g_t$ the two gripper finger positions. Each camera renders $256\times256$ RGB, rotated by $180^\circ$, bilinearly resized to $224\times224$, and normalized with ImageNet statistics. Training and evaluation use the same image pipeline. Robot features use running training normalization statistics, frozen at evaluation.
+The end-effector position $x_t^{\mathrm{eef}}$ and axis-angle orientation $\omega_t^{\mathrm{eef}}$ each have three components; $g_t$ contains the two gripper finger positions. These sensor observations provide a partial view of the simulator state, and the policy uses the current observation at each step.
 
-The seven-dimensional action commands three position increments, three orientation increments, and gripper opening or closing. Commands are clipped to $[-1,1]$ and executed by the \texttt{OSC\_POSE} controller at 20\,Hz, with maximum commanded increments of 0.05\,m and 0.5\,rad. Episodes end on official success or after 400 policy actions. Ten settling actions precede each episode.
+Both cameras render $256\times256$ RGB. Images are rotated by $180^\circ$, bilinearly resized to $224\times224$, and normalized with ImageNet statistics. Robot features use running training means and variances. The seven-dimensional action consists of three end-effector position increments, three orientation increments, and a gripper command. The \texttt{OSC\_POSE} controller executes bounded commands at 20\,Hz, with maximum commanded increments of 0.05\,m and 0.5\,rad.
 
 \begin{figure}[htbp]
 \centering
@@ -21,32 +31,32 @@ The seven-dimensional action commands three position increments, three orientati
 \includegraphics[width=\linewidth]{figures/open-start.png}\\[-1pt]
 \small Opening
 \end{minipage}
-\caption{Policy camera views in the two LIBERO scenes: external camera on the left of each pair, wrist camera on the right.}
+\caption{Camera observations in the two drawer tasks. Each pair contains the external view on the left and wrist view on the right.}
 \label{fig:tasks}
 \end{figure}
 
-\subsection{MDP formulation}
-The underlying simulator is an MDP $(\mathcal S,\mathcal A,P,r,\rho_0,\gamma)$ with discount $\gamma=0.99$. The agent maximizes expected discounted return, $J(\theta)=\E_{\pi_\theta}[\sum_{t\geq0}\gamma^t r_t]$. The state $s_t$ comprises robot and object configurations and velocities, controller state, and the episode's initial drawer coordinate $q_0$, used by the reward. For fixed task parameters, the full state and executed action determine the next state, $s_{t+1}=f(s_t,a_t)$; no process noise is added. Training starts are sampled uniformly with replacement from 30 saved initial states. Success terminates the episode; the 400-action limit truncates it. The policy receives images and proprioception through $o_t$, giving a partially observed control problem modeled by a memoryless policy $\pi_\theta(a\mid o_t)$.
-
 \subsection{Rewards and success conditions}
-Let $q_t$ denote the drawer joint coordinate and $q_0$ its value after settling. Define normalized progress as
+Let $q_t$ be the drawer joint coordinate and $q_0$ its value after settling. Normalized progress toward a task's goal is
 \begin{equation}
  p_t=\clip\left(\frac{q_t-q_0}{q_{\mathrm{goal}}-q_0},0,1\right).
  \label{eq:progress}
 \end{equation}
-For \textbf{closing}, $q_{\mathrm{goal}}=0$ and the reward is
+
+\paragraph{Closing.}
+With $q_{\mathrm{goal}}=0$, the reward is
 \begin{equation}
  r_t^{\mathrm{close}}=(p_{t+1}-p_t)-10^{-4}.
  \label{eq:close-reward}
 \end{equation}
-The progress increment rewards drawer movement toward closure; the per-action penalty favors faster completion.
+The progress increment rewards movement toward closure, and the per-action penalty favors faster completion. LIBERO declares success when $q>0$.
 
-For \textbf{opening}, $q_{\mathrm{goal}}=-0.14$\,m and the reward is
+\paragraph{Opening.}
+With $q_{\mathrm{goal}}=-0.14$\,m, the reward is
 \begin{align}
  r_t^{\mathrm{open}}&=(p_{t+1}-p_t)-10^{-4}
-        +0.25(\gamma\widetilde\Phi_{t+1}-\Phi_t),\label{eq:open-reward}\\
+             +0.25(\gamma\widetilde\Phi_{t+1}-\Phi_t),\label{eq:open-reward}\\
  \Phi_t&=\frac{1}{1+d_t/(0.10\,\mathrm m)}.
 \end{align}
-Here $d_t$ is the distance between the gripper grasp center and the handle bar's center. The distance term provides feedback before the drawer moves. It uses a discounted potential difference \cite{shaping}, while the drawer-progress term uses an undiscounted difference. The successor potential $\widetilde\Phi_{t+1}$ is zero on success and retains its physical value on a timeout.
+Here $d_t$ is the distance from the gripper grasp center to the handle bar's center. Progress rewards opening, the time penalty favors shorter episodes, and the distance potential guides approach before the drawer moves. LIBERO declares success when $q<-0.14$\,m. The successor potential $\widetilde\Phi_{t+1}$ is zero on success and retains its physical value on a timeout.
 
-Rewards are computed from simulator drawer and handle measurements; policy inputs are the images and robot features defined above. Completion follows LIBERO's official predicates: $q>0$ for closing and $q<-0.14$ for opening. These predicates determine success and termination; the training rewards are Eqs.~\eqref{eq:close-reward} and~\eqref{eq:open-reward}.
+Rewards use the simulated drawer coordinate and gripper--handle distance. The handle term follows a discounted potential-difference construction \cite{shaping}; the progress term uses the change in normalized drawer displacement.

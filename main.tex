@@ -5,6 +5,8 @@
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,booktabs,graphicx,array,tabularx}
 \usepackage{enumitem,float}
+\newfloat{algorithm}{htbp}{loa}
+\floatname{algorithm}{Algorithm}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
@@ -16,7 +18,6 @@
 
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\clip}{\operatorname{clip}}
-\newcommand{\sd}{\operatorname{SD}}
 \setlist{nosep,leftmargin=*}
 \setlength{\emergencystretch}{2em}
 \clubpenalty=10000
@@ -33,7 +34,7 @@
 \label{fig:teaser}
 \end{figure}
 \begin{abstract}
-We study how PPO's clipping range affects performance and reliability in visual drawer manipulation. A Panda arm learns separate closing and opening tasks in LIBERO using a frozen ResNet-18 encoder and trainable actor--critic networks. We compare eight clipping ranges from 0.01 to 1.0, with five training seeds per task and configuration, yielding 80 policies. Model, reward, and training budget are fixed within each task; each policy is evaluated on 50 official initial states. Three patterns emerge. Performance is non-monotonic in clipping range. The best observed value differs between task settings: closing reaches 97.6\% mean success at 0.5, while opening reaches 99.6\% at 0.05. Clipping also affects reliability across seeds: some settings produce a mixture of strong and failed policies, whereas others learn consistently. We discuss these results using learning curves, policy-update diagnostics, and recorded behavior.
+We examine how PPO's clipping range affects visual manipulation across two LIBERO drawer tasks. A frozen ResNet-18 encoder supplies visual features to trainable actor and critic networks. We compare eight clipping ranges from 0.01 to 1.0 with five training seeds per task, yielding 80 separately trained policies. Architecture, reward, and training budget are fixed within each task, and final policies are evaluated on 50 official initial states. Performance is non-monotonic in clipping range. Closing reaches its highest mean success at 0.5 (97.6\%), while opening peaks at 0.05 (99.6\%). Clipping also affects training reliability: several settings combine strong and failed seeds, whereas the best opening setting succeeds consistently across all five runs. We discuss these findings using checkpoint learning curves, policy-update diagnostics, and recorded behavior.
 \end{abstract}
 \clearpage
 \input{sections/introduction}
@@ -42,7 +43,7 @@ We study how PPO's clipping range affects performance and reliability in visual 
 \input{sections/experiments}
 \input{sections/results}
 \input{sections/conclusion}
-\input{references}
+{\small\input{references}}
 \clearpage
 \appendix
 \input{sections/appendix}

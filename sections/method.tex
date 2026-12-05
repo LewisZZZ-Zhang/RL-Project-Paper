@@ -1,52 +1,59 @@
 \section{Model and PPO}
 \subsection{Visual actor--critic}
-Both camera images pass through a shared, frozen ImageNet-pretrained ResNet-18 \cite{resnet}. Adaptive $2\times2$ average pooling of its final convolutional map produces 2,048 features per view. A separate trainable Linear$(2048,128)$--Tanh projection compresses each view. Concatenating the two projections and eight robot features gives a 264-dimensional representation (Fig.~\ref{fig:architecture}).
+A shared ImageNet-pretrained ResNet-18 \cite{resnet} encodes both camera images. Its final convolutional map is pooled to $2\times2$, giving 2,048 features per view. Separate trainable Linear$(2048,128)$--Tanh projections compress the views; concatenating them with the eight robot features produces a 264-dimensional representation. The encoder's weights and BatchNorm statistics remain fixed. Frozen features are cached before the projections during rollout collection.
 
 \begin{figure}[H]
 \centering\includegraphics[width=\linewidth]{figures/actor_critic_architecture.pdf}
-\caption{Visual PPO architecture. The frozen encoder serves both cameras. Actor and critic have separate hidden layers, and both losses update the visual projections.}
+\caption{Network dimensions, parameter counts, and gradient paths for the visual actor--critic.}
 \label{fig:architecture}
 \end{figure}
 
-The actor MLP has dimensions $264\!\rightarrow\!256\!\rightarrow\!256\!\rightarrow\!7$; the critic has dimensions $264\!\rightarrow\!256\!\rightarrow\!256\!\rightarrow\!1$. Both use Tanh hidden activations. The actor outputs the mean of a diagonal Gaussian and learns seven state-independent log standard deviations, initialized to zero. During training, it samples a command $u_t$ and stores its Gaussian log probability; the executed action is $a_t=\clip(u_t,-1,1)$. Evaluation executes the clipped mean. The critic estimates expected discounted return from the same observation.
+Separate Tanh MLPs map this representation to action means and a value estimate: $264\!\rightarrow\!256\!\rightarrow\!256\!\rightarrow\!7$ for the actor and $264\!\rightarrow\!256\!\rightarrow\!256\!\rightarrow\!1$ for the critic. Both losses update the visual projections. The actor defines a diagonal Gaussian $\pi_\theta(u\mid o)$ with seven learned, state-independent log standard deviations, initially zero. It samples $u_t$ during training and executes $a_t=\clip(u_t,-1,1)$. PPO stores the Gaussian sample and its log probability for optimization.
 
-The model has 0.794M trainable parameters: 0.525M in the projections, 0.135M in the actor, and 0.134M in the critic. ResNet contributes 11.177M frozen parameters, giving 11.970M total. Its weights and BatchNorm statistics remain fixed, and its features are cached before the trainable projections for PPO updates. The trainable layers use random orthogonal initialization and learn through PPO without behavior cloning.
+The trainable layers use random orthogonal initialization and learn through PPO. They contain 0.794M parameters: 0.525M in the projections, 0.135M in the actor, and 0.134M in the critic. The frozen encoder contributes 11.177M, giving 11.970M total.
 
-\subsection{Advantage estimation and policy updates}
-PPO-Clip \cite{ppo} alternates interaction with minibatch optimization. The critic provides a baseline for generalized advantage estimation (GAE) \cite{gae}:
+\subsection{From rewards to advantages}
+The critic estimates the future discounted reward from an observation. An advantage measures how well a sampled action performed relative to that prediction. PPO first collects a rollout using $\pi_{\mathrm{old}}$, the policy at the start of the iteration. Its stored log probabilities and value estimates $V_{\mathrm{old}}$ provide fixed references throughout the subsequent optimization epochs.
+
+Generalized advantage estimation (GAE) \cite{gae} combines temporal-difference residuals:
 \begin{align}
  \delta_t&=r_t+\gamma b_tV_{\mathrm{old}}(o_{t+1})-V_{\mathrm{old}}(o_t),\\
- \widehat A_t&=\delta_t+\gamma\lambda c_t\widehat A_{t+1},\qquad\lambda=0.95.
+ \widehat A_t&=\delta_t+\gamma\lambda c_t\widehat A_{t+1}.
 \end{align}
-The bootstrap mask $b_t$ is zero on success and one otherwise, including timeouts. The continuation mask $c_t$ ends the recursion at episode and rollout boundaries. Thus timeouts use the successor value without linking to the reset episode. The critic target is $\widehat R_t=\widehat A_t+V_{\mathrm{old}}(o_t)$; actor advantages are normalized within each minibatch.
+The residual compares the received reward plus estimated continuation value with the previous prediction. The bootstrap mask $b_t$ is zero on success and one otherwise, including timeouts. The continuation mask $c_t$ ends the GAE recursion at episode and rollout boundaries. Timeouts bootstrap from the episode's final observation.
 
-For likelihood ratio $\rho_t(\theta)=\pi_\theta(u_t\mid o_t)/\pi_{\mathrm{old}}(u_t\mid o_t)$, the combined loss is
+The critic learns the return target $\widehat R_t=\widehat A_t+V_{\mathrm{old}}(o_t)$. The actor uses advantages normalized within each minibatch, denoted $\widetilde A_t$, to increase the probability of better-than-expected actions and decrease that of worse-than-expected actions.
+
+\newpage
+\subsection{Clipped policy updates}
+For a stored command $u_t$, the likelihood ratio
 \begin{equation}
- \mathcal L=-\E_t\left[\min\left(\rho_t\widehat A_t,
- \clip(\rho_t,1-\epsilon,1+\epsilon)\widehat A_t\right)\right]
- +\tfrac12\E_t\left[(V_\theta(o_t)-\widehat R_t)^2\right].
+ \rho_t(\theta)=\frac{\pi_\theta(u_t\mid o_t)}{\pi_{\mathrm{old}}(u_t\mid o_t)}
+\end{equation}
+measures how its probability changes during optimization. PPO-Clip \cite{ppo} combines the policy objective with a critic loss:
+\begin{equation}
+ \mathcal L=-\E_t\left[\min\left(\rho_t\widetilde A_t,
+ \clip(\rho_t,1-\epsilon,1+\epsilon)\widetilde A_t\right)\right]
+ +c_V\E_t\left[(V_\theta(o_t)-\widehat R_t)^2\right].
  \label{eq:ppo}
 \end{equation}
-Positive advantage favors increasing an action's likelihood; the sample's policy objective stops increasing once $\rho_t>1+\epsilon$. Negative advantage favors decreasing its likelihood; the objective stops increasing once $\rho_t<1-\epsilon$. Clipping therefore removes the incentive for further changes in the favorable direction beyond these thresholds. Shared parameters still receive gradients from other samples and the critic, so clipping is not a hard bound on actual probability ratios or KL divergence.
+For positive advantage, the sample's objective contribution saturates when $\rho_t>1+\epsilon$; for negative advantage, it saturates when $\rho_t<1-\epsilon$. A smaller $\epsilon$ reaches these plateaus sooner, while a larger value allows a wider range of favorable probability changes. Combined gradients from the minibatch and critic can move ratios beyond these saturation thresholds. We track changes in the action distributions using approximate KL, defined in Section~\ref{sec:diagnostics}.
 
-We use Stable-Baselines3 (SB3) 2.4.1's PPO update \cite{sb3,sb3code}. Adam minimizes Eq.~\eqref{eq:ppo} at learning rate $3\times10^{-4}$ with gradient-norm clipping at 0.5. Gaussian action sampling supplies exploration; the entropy coefficient is zero. Value clipping and KL early stopping are disabled. Algorithm~1 summarizes the procedure.
+Stable-Baselines3 (SB3) 2.4.1 implements the PPO updates~\cite{sb3,sb3code}. Table~\ref{tab:settings} gives the settings, and Algorithm~\ref{alg:ppo} summarizes training.
 
-\begin{figure}[htbp]
-\centering
+\begin{algorithm}[htbp]
+\caption{PPO training and evaluation}\label{alg:ppo}
 \fbox{\begin{minipage}{.94\linewidth}\small
-\textbf{Algorithm 1: PPO training}\par\medskip
 \begin{enumerate}[label=\arabic*.,leftmargin=1.8em]
-\item Initialize the actor, critic, visual projections, and robot normalization; freeze the pretrained encoder.
+\item Initialize the trainable layers and robot normalization; freeze the pretrained encoder.
 \item Until the task's training budget is reached:
 \begin{enumerate}[label=\alph*.,leftmargin=1.5em]
-\item Collect 512 transitions from each of 8 environments using the current Gaussian policy. Store rewards, sampled commands, log probabilities, values, and frozen image features.
-\item Compute GAE and critic targets for the 4,096-transition rollout.
-\item Shuffle the rollout into minibatches of 512 and optimize Eq.~\eqref{eq:ppo} for 10 epochs.
-\item Log update diagnostics and save weights and normalization statistics at scheduled checkpoints.
+\item Collect a rollout with $\pi_{\mathrm{old}}$, storing observations, sampled commands, rewards, log probabilities, and values.
+\item Compute GAE advantages $\widehat A_t$ and critic targets $\widehat R_t$.
+\item For each PPO epoch, shuffle the rollout into minibatches, normalize actor advantages, and minimize Eq.~\eqref{eq:ppo}.
+\item Record diagnostics and save scheduled checkpoints with their normalization statistics.
 \end{enumerate}
-\item Evaluate each saved checkpoint on the 50 prescribed initial states using the policy mean and frozen normalization.
+\item Evaluate the saved checkpoints using the protocol in Section~\ref{sec:evaluation}.
 \end{enumerate}
 \end{minipage}}
-\caption{Each rollout supplies 80 minibatch updates. Checkpoint evaluation takes place after training finishes.}
-\label{alg:ppo}
-\end{figure}
+\end{algorithm}
