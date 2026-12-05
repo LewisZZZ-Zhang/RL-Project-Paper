@@ -1,11 +1,11 @@
 {
   "date": "2026-12-06",
   "base_commit": "ea3c3812a14561f02a41cb72fc4709546c9fcf95",
-  "scope": "Complete English report rewrite, followed by expanded environment/algorithm rationale, discussion, and a dedicated limitations section.",
+  "scope": "Complete English report rewrite, followed by expanded environment/algorithm rationale, discussion, and a dedicated limitations section. The algorithm was subsequently expanded to include all implemented equations and update steps.",
   "plan_review": "REWRITE_PLAN_REVIEW.md",
   "pdf": {
-    "pages": 19,
-    "sha256": "e122de571e0e4c780ae10005c950f618b253346d2d208689ecbb6ae001dd1563"
+    "pages": 23,
+    "sha256": "98a8e1792538bdc4558477d0e38cc11e4bd9cc6bb64d593b0235a34551027896"
   },
   "review_rounds": [
     {
@@ -56,6 +56,16 @@
         "Explained the epsilon=1 interval [0,2] and how likelihood decreases can raise approximate KL while clip fraction remains low."
       ],
       "evidence": "evidence/discussion_expansion_review.json"
+    },
+    {
+      "focus": "Complete algorithm equations and procedure",
+      "base_commit": "88cf6e1c4e09b44409b64b9d5e01960f08cefc98",
+      "changes": [
+        "Expanded Section 3 to nine subsections with forward equations, Gaussian likelihood, GAE targets, clipped gradients, joint loss, gradient clipping, and Adam.",
+        "Moved diagnostic definitions into Section 3.8 to keep algorithm coverage complete and avoid repetition.",
+        "Numerically checked the equations and reviewed the six method pages."
+      ],
+      "evidence": "evidence/algorithm_expansion_review.json"
     }
   ],
   "technical_checks": {
@@ -67,7 +77,8 @@
       "evidence/implementation_check.json",
       "evidence/discussion_evidence.json",
       "data/final_per_seed.csv",
-      "data/final_groups.csv"
+      "data/final_groups.csv",
+      "evidence/algorithm_expansion_review.json"
     ],
     "details": [
       "Full simulator state, deterministic transition, observations, action/controller and termination defined.",
@@ -98,21 +109,21 @@
       16,
       17,
       18,
-      19
+      19,
+      20,
+      21,
+      22,
+      23
     ],
     "full_size_pages_inspected": [
-      2,
-      3,
+      4,
       5,
+      6,
+      7,
       8,
-      9,
-      10,
-      11,
-      12
+      9
     ],
     "final_changed_pages_reinspected": [
-      2,
-      3,
       4,
       5,
       6,
@@ -128,9 +139,13 @@
       16,
       17,
       18,
-      19
+      19,
+      20,
+      21,
+      22,
+      23
     ],
-    "portrait_pages": 19,
+    "portrait_pages": 23,
     "result_tables_separate_from_result_figures": true,
     "complete_configuration_figures_in_order": [
       "Z",
@@ -142,11 +157,12 @@
       "E",
       "D"
     ],
-    "clipping_explanation_page": 5,
-    "seed_count_comparison_page": 9,
-    "matched_episode_page": 10,
-    "conclusion_and_references_page": 12,
-    "limitations_page": 11
+    "clipping_explanation_page": 7,
+    "seed_count_comparison_page": 13,
+    "matched_episode_page": 14,
+    "conclusion_and_references_page": 16,
+    "limitations_page": 15,
+    "detailed_latest_review": "evidence/algorithm_expansion_review.json"
   },
   "immutable_artifacts": {
     "data_figures_tables_scripts_slides_unchanged": true,

@@ -30,11 +30,3 @@ Training samples official initial-state IDs 0--29 with replacement. After traini
 \end{samepage}
 
 We measure official success and undiscounted episode return. For each seed, evaluation scores average over its 50 trials; held-out scores use the 20-start subset. Training returns are averaged within 16,384-step bins for each seed. Group statistics then give equal weight to the five seeds and report their mean and sample standard deviation (SD). Evaluation curves connect the four measured checkpoints. Appendix~\ref{app:split} contains the full result tables.
-
-\subsection{Policy diagnostics}\label{sec:diagnostics}
-Approximate KL describes changes in the action distribution relative to the rollout policy. Clip fraction measures the proportion of sampled likelihood ratios outside $[1-\epsilon,1+\epsilon]$. For $\ell_t=\log\pi_\theta(u_t\mid o_t)-\log\pi_{\mathrm{old}}(u_t\mid o_t)$, the recorded estimates are
-\begin{equation}
- \widehat D_{\mathrm{KL}}=\operatorname{mean}_t\left[(e^{\ell_t}-1)-\ell_t\right],
- \qquad f_{\mathrm{clip}}=\operatorname{mean}_t\left[\mathds{1}\{|e^{\ell_t}-1|>\epsilon\}\right].
-\end{equation}
-SB3 computes these estimates before each minibatch update. Its logged approximate KL averages the last epoch; clip fraction averages all epochs. Plots show the recorded statistics at each rollout endpoint. Appendix~\ref{app:curves} presents reward, approximate KL, and clip fraction for every configuration.

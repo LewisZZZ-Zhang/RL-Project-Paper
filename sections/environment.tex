@@ -11,7 +11,7 @@ The initial-state distribution $\rho_0$ is uniform over the training-state pool.
  J(\theta)=\E_{\pi_\theta}\left[\sum_{t\geq0}\gamma^t r_t\right],\qquad \gamma=0.99.
 \end{equation}
 
-\subsection{Observations and actions}
+\subsection{Observations and actions}\label{sec:observations}
 The policy acts on two RGB images and eight proprioceptive features:
 \begin{equation}
  o_t=(I_t^{\mathrm{external}},I_t^{\mathrm{wrist}},z_t),\qquad
@@ -35,7 +35,7 @@ Both cameras render $256\times256$ RGB. Images are rotated by $180^\circ$, bilin
 \label{fig:tasks}
 \end{figure}
 
-\subsection{Rewards and success conditions}
+\subsection{Rewards and success conditions}\label{sec:rewards}
 Let $q_t$ be the drawer joint coordinate and $q_0$ its value after the settling actions. Each task uses continuous progress feedback and its own official completion condition.
 
 \paragraph{Closing reward.}

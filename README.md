@@ -40,6 +40,8 @@ EXPERIMENT_SOURCE.json  Locked experiment source commit
 
 Each `config_*.pdf` figure represents one configuration, with closing left and opening right, and reward/KL/clip-fraction rows. All eight complete configuration figures appear together in the appendix, ordered by clipping range. The main text develops the three findings, then examines training-budget effects, reward and completion, interaction cost, and held-out initial states. A dedicated Limitations section covers task scope, optimization context, statistical resolution, and physical transfer. The success profile and seed matrix compare all configurations separately.
 
+The algorithm section (Section 3, PDF pages 4–9) gives the full visual policy, Gaussian likelihood, rollout collection, GAE boundary handling, minibatch normalization, clipped actor loss, critic and entropy terms, gradient clipping, Adam updates, and diagnostics. Algorithm 1 combines them into the complete procedure. Formula checks against SB3 2.4.1 are recorded in [algorithm_expansion_review.json](evidence/algorithm_expansion_review.json).
+
 ## Build and verify
 
 Overleaf uses `main.tex`; pdfLaTeX and Tectonic are supported. This revision was compiled with Tectonic. Overleaf synchronization must be triggered through Overleaf; a GitHub push alone does not establish that its editor has refreshed.

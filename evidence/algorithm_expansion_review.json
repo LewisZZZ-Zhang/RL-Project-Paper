@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-06",
+  "base_commit": "88cf6e1c4e09b44409b64b9d5e01960f08cefc98",
+  "scope": "Expand the report algorithm to specify the complete implemented visual PPO training and evaluation procedure.",
+  "sources": [
+    {
+      "repository": "rl_project",
+      "commit": "e84d1a44279f38d11151849c128e2501aa28daee",
+      "path": "src/ppo_report/run.py",
+      "sha256": "f24634206f2844ebabf61df3af4914a80742d94bea399d17efbe1122f1f1d98a"
+    },
+    {
+      "repository": "rl_project",
+      "commit": "e84d1a44279f38d11151849c128e2501aa28daee",
+      "path": "src/ppo_report/vision.py",
+      "sha256": "2915fe284918d2243a3574cc60760659cd690d80a02af60dedc8fe4937c62080"
+    },
+    {
+      "repository": "rl_project",
+      "commit": "e84d1a44279f38d11151849c128e2501aa28daee",
+      "path": "src/ppo_report/env.py",
+      "sha256": "a78497763670123803fe04ae81fc52c4114c91fcf9a5b855402d7d206b14e610"
+    },
+    {
+      "package": "stable_baselines3",
+      "version": "2.4.1",
+      "path": "ppo/ppo.py",
+      "sha256": "d5b82b35f33ec62ec24a742ed3ec7884228c4ed5c59c01c4e76ad28c2123e9c8"
+    },
+    {
+      "package": "stable_baselines3",
+      "version": "2.4.1",
+      "path": "common/policies.py",
+      "sha256": "c02eafcf436e23a9f129c3ba093dae3ee5f424f74abfbab87db09b8af93dd3a6"
+    },
+    {
+      "package": "stable_baselines3",
+      "version": "2.4.1",
+      "path": "common/distributions.py",
+      "sha256": "9707b97e6bfc172f2fe3b83dc701fcba1657916faa18d4b7e972babd6a06823a"
+    },
+    {
+      "package": "stable_baselines3",
+      "version": "2.4.1",
+      "path": "common/buffers.py",
+      "sha256": "d82e01e767f1daacb2b61b42ab1e72b914a54836966e7b9fd683b5cdb93cb55e"
+    },
+    {
+      "package": "stable_baselines3",
+      "version": "2.4.1",
+      "path": "common/on_policy_algorithm.py",
+      "sha256": "514ab7ffa626af28b8d52929df148b6cf9140b770faa1fa6986cee0702abcecc"
+    },
+    {
+      "package": "stable_baselines3",
+      "version": "2.4.1",
+      "path": "common/vec_env/vec_normalize.py",
+      "sha256": "0e73695f88f016e596630b57864673af94cf368c86015421a54d9304fc45138c"
+    }
+  ],
+  "saved_checkpoint_settings": "evidence/implementation_check.json",
+  "representative_protocol": "data/protocol/a_open_seed2201.json",
+  "primary_references": [
+    "https://arxiv.org/abs/1707.06347",
+    "https://arxiv.org/abs/1506.02438",
+    "https://stable-baselines3.readthedocs.io/en/v2.4.1/_modules/stable_baselines3/ppo/ppo.html",
+    "https://stable-baselines3.readthedocs.io/en/v2.4.1/_modules/stable_baselines3/common/on_policy_algorithm.html"
+  ],
+  "coverage": [
+    {
+      "section": "3.1",
+      "title": "Visual representation and actor--critic networks"
+    },
+    {
+      "section": "3.2",
+      "title": "Gaussian policy and continuous commands"
+    },
+    {
+      "section": "3.3",
+      "title": "Rollout collection and fixed references"
+    },
+    {
+      "section": "3.4",
+      "title": "Value targets and generalized advantage estimation"
+    },
+    {
+      "section": "3.5",
+      "title": "Likelihood ratios and the clipped actor objective"
+    },
+    {
+      "section": "3.6",
+      "title": "Critic loss, entropy, and the joint objective"
+    },
+    {
+      "section": "3.7",
+      "title": "Minibatch optimization"
+    },
+    {
+      "section": "3.8",
+      "title": "Policy-update diagnostics"
+    },
+    {
+      "section": "3.9",
+      "title": "Complete training procedure"
+    }
+  ],
+  "equation_checks": {
+    "sb3_version": "2.4.1",
+    "gaussian_log_density_and_entropy": "match SB3 diagonal Gaussian",
+    "piecewise_surrogate_and_log_ratio_derivative": {
+      "cases": 240,
+      "passed": true
+    },
+    "minibatch_advantage_standard_deviation": "sample SD with denominator B-1",
+    "gae_boundary_masks_and_timeout_reward_bootstrap": {
+      "passed": true,
+      "boundaries": [
+        "success within rollout",
+        "success at endpoint",
+        "timeout",
+        "continuing rollout endpoint"
+      ],
+      "max_absolute_error": 0.0
+    },
+    "global_gradient_norm_and_adam": {
+      "passed": true,
+      "optimizer_steps": 3
+    },
+    "training_update_counts": {
+      "transitions_per_rollout": 4096,
+      "minibatches_per_epoch": 8,
+      "optimizer_steps_per_rollout": 80,
+      "closing_rollouts": 61,
+      "opening_rollouts": 192,
+      "closing_optimizer_steps": 4880,
+      "opening_optimizer_steps": 15360
+    }
+  },
+  "implementation_details_verified": [
+    "Two shared-encoder views, independent 2048-to-128 projections, 264-dimensional shared input, separate 256x256 actor/critic MLPs.",
+    "State-independent seven-dimensional Gaussian log standard deviation; unsquashed samples stored for likelihoods, clipped commands executed.",
+    "Fixed cached rollout inputs, log probabilities, values, advantages, and return targets during each update.",
+    "Success zero bootstrap; timeout final-observation bootstrap; rollout boundary bootstrap with ended GAE recursion.",
+    "Raw GAE for critic targets; per-minibatch sample-SD normalization for actor advantages.",
+    "Actor surrogate, MSE value loss with coefficient 0.5, entropy coefficient 0, both losses update the projections.",
+    "Global gradient norm 0.5, one Adam optimizer, constant learning rate and clip, ten full epochs.",
+    "Approximate KL averages final-epoch pre-update minibatch values; clip fraction averages all epochs.",
+    "Deterministic clipped-mean evaluation with frozen checkpoint weights and normalization."
+  ],
+  "pdf": {
+    "pages": 23,
+    "sha256": "98a8e1792538bdc4558477d0e38cc11e4bd9cc6bb64d593b0235a34551027896"
+  },
+  "visual_review": {
+    "all_pages_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "final_full_size_pages": [
+      4,
+      5,
+      8,
+      9
+    ],
+    "GAE_and_clipping_content_full_size_reviewed": [
+      6,
+      7
+    ],
+    "method_pages": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "portrait_pages": 23,
+    "GAE_equations_and_boundary_table_page": 6,
+    "clipped_objective_and_derivative_page": 7,
+    "joint_loss_and_optimizer_page": 8,
+    "diagnostics_and_complete_pseudocode_page": 9,
+    "layout_warnings": []
+  },
+  "preserved": [
+    "Experiment data and configurations",
+    "All result tables and figures",
+    "Discussion, limitations, and conclusions",
+    "Presentation files"
+  ],
+  "artifact_verification": "evidence/verification.json"
+}
