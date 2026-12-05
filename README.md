@@ -38,7 +38,7 @@ slides/                 Superseded repository presentation drafts
 EXPERIMENT_SOURCE.json  Locked experiment source commit
 ```
 
-Each `config_*.pdf` figure represents one configuration, with closing left and opening right, and reward/KL/clip-fraction rows. Z/G are presented in the main Results section; the other six are in the appendix. The success profile and seed matrix compare all configurations separately.
+Each `config_*.pdf` figure represents one configuration, with closing left and opening right, and reward/KL/clip-fraction rows. All eight complete configuration figures appear together in the appendix, ordered by clipping range. The main text groups evidence and interpretation under the three findings, followed by a reward-versus-completion example. The success profile and seed matrix compare all configurations separately.
 
 ## Build and verify
 

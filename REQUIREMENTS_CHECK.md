@@ -1,51 +1,29 @@
-# Final-project requirements review
+# Paper requirements review
 
-Reviewed on 2026-12-03 against the existing [formal instructions](data/course_requirements/RL_Fall_2026_Final_Project_Instructions.md) and [classroom notes](data/course_requirements/FinalProject-20260103.md). The original PDFs were unavailable, so this review covers the repository texts and cannot rule out additional LMS or classroom instructions. Neither text specifies a page limit or mandatory paper template.
+Reviewed on 2026-12-05 against the repository copies of the [formal instructions](data/course_requirements/RL_Fall_2026_Final_Project_Instructions.md) and [classroom notes](data/course_requirements/FinalProject-20260103.md).
 
-The submitted experimental content meets these texts. Actual team membership, participation in a ten-minute presentation, and course submission remain unverified. No additional experiment is needed to meet the documented experimental requirements.
+## Content coverage
 
-## Reviewed versions
-
-- Current paper: the eight-configuration study in this checkout; its compiled hash is recorded in `evidence/verification.json`. Historical reviews remain preserved separately.
-- Clean source submission: [submission-eight-clips](https://github.com/LewisZZZ-Zhang/rl_project/tree/submission-eight-clips), commit `9430d3bef9288373ed9a5df9b0a8614d4269cb53`.
-- Historical experiment evidence: `e84d1a44279f38d11151849c128e2501aa28daee`, unchanged.
-
-Use the clean submission branch for the code deliverable. Its [configuration index](https://github.com/LewisZZZ-Zhang/rl_project/blob/submission-eight-clips/configs/README.md) and environment instructions are the current entry points. The paper's historical reproduction example explicitly refers to the original experiment repository and its old paths; it does not describe the reorganized submission tree.
-
-## Requirement-by-requirement check
-
-| Requirement | Evidence and assessment |
+| Requirement | Location in the rewritten report |
 |---|---|
-| Introduction and motivation | Met: Introduction explains the clipping-range question and why PPO and LIBERO are suitable. |
-| Environment and MDP formulation | Met: tasks, observations, actions, transitions, initial-state distribution, reward, discount and termination are described. Full simulator state is distinguished from the agent's partial observation. |
-| At least one algorithm, explanation and pseudocode | Met: PPO-Clip objective, critic, GAE, bootstrap handling and Algorithm 1. Existing SB3 code is explicitly attributed; classroom notes permit existing repositories and generative AI with process disclosure. |
-| Fixed environment/algorithm with parameter lists | Met: fixed-settings table, equations and implementation appendix. Within each task, only clip varies; task-specific rewards and budgets are disclosed. |
-| Two hyperparameter configurations | Met: eight clipping configurations are evaluated on both tasks, exceeding the two-configuration requirement. Each finding draws on the relevant configurations. |
-| Good and bad behavior, interpreted using reward and diagnostics | Met with explicit scope: opening Z has 3.2% mean success versus G at 77.6%; G still has one 0/50 seed. Both have five-seed reward, approximate-KL and clip-fraction curves in the main Results section. Closing also remains reported. Selected matched videos illustrate behavior, not aggregate success. |
-| At least five independent training runs, mean and standard deviation | Met: five seeds per task/configuration, 16 conditions and 80 runs. All seeds are retained. Tables and bands use sample SD across training seeds, not trial-level SD or standard error. |
-| Training and test reward in one plot per condition | Met: 16 reward panels combine stochastic training, all-50-state evaluation and the held-out 20-state test subset. Axes are environment steps and episode return. Only four evaluation checkpoints were measured; no extra measurements are implied. |
-| Two sanity-check plots per condition | Met: approximate KL and clip fraction against environment steps, with mean and sample SD. Interpretations and limitations of both diagnostics are stated. |
-| Six panels for the base two-configuration comparison | Met: all eight configurations have a six-panel figure covering reward, approximate KL and clip fraction for both tasks, for 48 panels in total. |
-| Performance, failures, interpretation and limitations | Met: full seed outcomes, reward-versus-success failure example, extreme clips, uncertainty, sequential extensions and scope limitations are discussed. No significance or universal-optimum claim is made. |
-| Conclusion | Met: summarizes task-dependent clipping results and limits. |
-| Structured, commented source; every class/function documented | Met for documentation coverage in the clean submission: all 72 owned Python classes/functions in src/, scripts/ and tests/ have docstrings. All 19 paper-script definitions also have docstrings. Representative core documentation was inspected; coverage is not a claim of exhaustive documentation quality or correctness. Third-party code is excluded from these counts. |
-| Presentation slides | Prepared: [native Google Slides](https://docs.google.com/presentation/d/1AA4HBBNhVrjlJvdgrLC9WvEbMQCF86KgbQI4C4cH7E0/edit) has 25 pages (14 main, 11 backup), English notes on every page and a 600-second main speaking plan. Includes the matched Z/G video. Repository slides are obsolete. |
-| Ten-minute video or in-person presentation; all members participate | Unverified: slides and an outline do not establish that a presentation occurred. |
-| Group of 3–4 students; one submission per group | Unverified: the current author field lists Lewis Zhang only. Actual membership, contribution and submission details must reflect the real team. |
-| Deliver paper, slides, source and presentation to the course | Unverified: availability on GitHub does not establish delivery to the instructor/LMS. |
+| Introduction and choice justification | Section 1 motivates clipping-range sensitivity and explains the choice of PPO and LIBERO drawer tasks. |
+| Environment definition and MDP | Section 2 defines the tasks, observations, actions, transition model, initial-state distribution, discount, rewards, and termination. It distinguishes deterministic simulator transitions from partial policy observations. |
+| Algorithm understanding and pseudocode | Section 3 explains the visual actor–critic, GAE, critic targets, and the sign-dependent PPO clipping objective. Algorithm 1 gives the training procedure. |
+| Fixed settings and hyperparameter comparison | Section 4 lists the eight clips, fixed PPO settings, task budgets, checkpoints, and five training seeds. Each task has a separate controlled comparison. |
+| Mean and standard deviation over at least five training runs | Five seeds are used for every task/configuration. Section 4 defines aggregation; result tables and curve bands report sample SD across seeds. |
+| Training and test reward together | Appendix C has all eight configuration figures. Each task's reward panel includes training, all-50-start evaluation, and the held-out 20-start subset. |
+| Two sanity-check plots per configuration | Each task/configuration has approximate-KL and clip-fraction panels. Section 4 defines the diagnostics; Section 5 interprets them alongside performance. |
+| Successful and unsuccessful settings | Section 5 compares opening at small, intermediate, and large clips, including 3.2%, 99.6%, and 0.4% mean success. Complete reward and diagnostic curves are in Appendix C. |
+| Performance, interpretation, and algorithm limitations | Section 5 connects the full sweep, task learning curves, seed outcomes, and failure examples to slow learning, large policy changes, seed sensitivity, and incomplete reward optimization. |
+| Conclusion | Section 6 summarizes the three findings and their implications for selecting a clipping range. |
+| Existing code and AI assistance explained | Appendix B identifies reused libraries, project contributions, and Codex assistance. |
 
-## Verification rerun
+The study reports eight configurations on two tasks, totaling 80 policies. Each of the 16 task/configuration conditions has one reward panel and two diagnostic panels. The eight figures retain the historical experiment letters and contain all 48 panels.
 
-The submission verifier passed in the earlier structural review; the paper verifier was rerun for this narrative revision. No new source-code or training changes were made. The paper audit checked 406 imported file hashes, 80 runs, 320 checkpoint evaluations, 16,000 evaluation episodes, 16 numerical summaries and 4,624 aggregate curve points. The paper and clean submission retain byte-identical final result tables and campaign audit. This narrative revision adds a seed matrix and connecting mean profiles; its derived figure PDFs therefore need not be byte-identical to the earlier submission figures. The main PDF has 20 portrait pages; the native Google Slides has 25 pages. PDF readability and references passed automated checks, and a representative six-panel configuration figure was visually inspected.
+## Verification
 
-All 80 canonical configuration files passed provenance/hash and protocol validation. The 13 unit tests had passed in the original normal Conda environment after configuration reorganization; this review reran the artifact verifiers, not those environment-dependent unit tests. No training or evaluation was rerun. The current verification script excludes the obsolete repository slides; native Slides notes, structure, exports and embedded video are checked separately. Raw checkpoints/videos remain external; this review validates the saved audit records rather than rereading all external artifacts. Fresh Conda installation of the packaged recipe remains untested and is disclosed in the environment instructions; that is a reproducibility-check limitation, not a new course requirement.
+The [report verifier](scripts/verify_report.py) checks imported evidence hashes, all 80 final seed outcomes, group statistics, learning curves, plot scales, citations, and the compiled PDF. Current results and the PDF hash are recorded in [verification.json](evidence/verification.json). The rewrite preserves the experiment data and figures; verification of the rewritten prose and page layout is recorded in [report_rewrite_review.json](evidence/report_rewrite_review.json).
 
-See [machine-readable review](evidence/submission_requirements_review_2026-12-03.json) and [paper verification](evidence/verification.json).
+## Related deliverables
 
-## Corrections to the previous checklist
-
-The previous checklist evaluated the larger research branch and reported 32 undocumented helper definitions out of 131. That finding does not describe the current clean submission: all 72 retained definitions have docstrings. Page counts are version-specific: the earlier organization had 19 pages; the current paper is verified as a portrait PDF. This review supersedes those checklist statements without changing the historical experiment records.
-
-## Narrative: findings from the eight-configuration sweep
-
-Three conclusions now have distinct supporting evidence: all-eight mean profiles for non-monotonicity; the F/E cross-task winner table for different best observed values; and the 80-policy seed matrix for reliability. The uniform-extreme-failure observation is restricted to opening, with closing counterexamples stated explicitly. The original instructor requirements and imported experiment records are unchanged. See `evidence/conclusions.json` for the numerical evidence map.
+The code deliverable is the [submission-eight-clips branch](https://github.com/LewisZZZ-Zhang/rl_project/tree/submission-eight-clips), and the presentation is the [native Google Slides deck](https://docs.google.com/presentation/d/12PMG29gd-y77a7cBq7rskVNhFI4bm8u6NR42OR4XC6c/edit). This review covers the paper rewrite; earlier code and presentation checks remain in the dated evidence files. Team participation and delivery to the course are separate submission requirements.

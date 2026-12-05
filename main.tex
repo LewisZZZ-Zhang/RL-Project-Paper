@@ -10,7 +10,6 @@
 \usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
 \usepackage{xurl}
 
-\usepackage{amsmath}
 % Vector blackboard-bold indicator font for both Overleaf and Tectonic.
 \usepackage{dsfont}
 
@@ -20,18 +19,21 @@
 \newcommand{\sd}{\operatorname{SD}}
 \setlist{nosep,leftmargin=*}
 \setlength{\emergencystretch}{2em}
-\title{Clipping Range, Learning Dynamics, and Seed Sensitivity\\in Visual PPO for Drawer Manipulation}
+\clubpenalty=10000
+\widowpenalty=10000
+\brokenpenalty=10000
+\title{PPO Clipping Range in Visual Drawer Manipulation}
 \author{Lewis Zhang\\\small New York University Shanghai\\\small \texttt{tz2668@nyu.edu}}
 \date{CSCI-SHU 375 Reinforcement Learning\\Final Project --- December 2026}
 \begin{document}
 \maketitle
 \begin{figure}[H]
 \centering\includegraphics[width=\linewidth]{figures/teaser.pdf}
-\caption{Study overview. Two drawer tasks, eight PPO clipping ranges, and five seeds per condition. Success values are final-checkpoint means over 50 official initial states per seed; variability is reported in the results.}
+\caption{Study overview: two drawer tasks, eight clipping ranges, and five training seeds per setting. Values show final mean success over 50 initial states per seed.}
 \label{fig:teaser}
 \end{figure}
 \begin{abstract}
-We investigate how PPO's clipping range affects performance and reliability in visual manipulation. A Panda arm learns separate LIBERO drawer-closing and drawer-opening tasks using a frozen ResNet-18 encoder and trainable actor--critic networks, without behavior cloning. We test eight clipping ranges from 0.01 to 1.0 with five training seeds per task and configuration, yielding 80 independently trained policies. Architecture, reward, and training budget are fixed within each task, and each policy is evaluated on 50 official initial states. The results support three findings. First, success does not improve monotonically with clipping range in either task. Second, the highest observed mean success occurs at different values: 0.5 for closing (97.6\%) and 0.05 for opening (99.6\%); no tested value achieves the highest mean on both tasks. Third, clipping range affects consistency across training seeds as well as average performance. For example, opening at 0.025 produces four policies with 94--100\% success and one with 0\%, whereas all five policies at 0.05 achieve 98--100\%. We discuss these findings using checkpoint learning curves, PPO diagnostics, and recorded behavior.
+We study how PPO's clipping range affects performance and reliability in visual drawer manipulation. A Panda arm learns separate closing and opening tasks in LIBERO using a frozen ResNet-18 encoder and trainable actor--critic networks. We compare eight clipping ranges from 0.01 to 1.0, with five training seeds per task and configuration, yielding 80 policies. Model, reward, and training budget are fixed within each task; each policy is evaluated on 50 official initial states. Three patterns emerge. Performance is non-monotonic in clipping range. The best observed value differs between task settings: closing reaches 97.6\% mean success at 0.5, while opening reaches 99.6\% at 0.05. Clipping also affects reliability across seeds: some settings produce a mixture of strong and failed policies, whereas others learn consistently. We discuss these results using learning curves, policy-update diagnostics, and recorded behavior.
 \end{abstract}
 \clearpage
 \input{sections/introduction}

@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-05",
+  "base_commit": "f46b58f613d8eceadb5ab6af12978c17f233b9fa",
+  "scope": "Complete English report rewrite following the approved narrative plan; presentation unchanged.",
+  "pdf": {
+    "pages": 17,
+    "sha256": "5ab2bba4fb73371e17a6490e49e7b5031bca4c8c9ebaddf6c47e892109d07cae"
+  },
+  "length": {
+    "previous_pages": 22,
+    "main_text_words_including_figure_labels_before": 4972,
+    "main_text_words_including_figure_labels_after": 2986,
+    "reduction_percent": 39.9
+  },
+  "organization": {
+    "main_sections": [
+      "Introduction",
+      "Tasks and problem formulation",
+      "Model and PPO",
+      "Experimental setup",
+      "Results and discussion",
+      "Conclusion"
+    ],
+    "result_sections": [
+      "Non-monotonic performance with small- and large-clip analysis",
+      "Task-dependent best observed values and budget ranking",
+      "Seed reliability",
+      "Reward improvement versus completion"
+    ],
+    "appendices": [
+      "Complete numerical results",
+      "Implementation details",
+      "All eight configuration figures"
+    ]
+  },
+  "manual_content_review": {
+    "three_findings_supported_by_full_sweep_task_curves_and_seed_results": true,
+    "mdp_objective_deterministic_transition_and_partial_observation_defined": true,
+    "closing_and_opening_rewards_written_separately": true,
+    "seed_effects_and_frozen_evaluation_explained_once": true,
+    "gae_timeout_bootstrap_and_sign_dependent_clipping_checked": true,
+    "configuration_letters_and_all_results_preserved": true,
+    "interpretations_kept_next_to_evidence_without_repeated_defensive_qualifiers": true,
+    "operational_history_and_redundant_audit_prose_removed_from_report": true,
+    "course_required_content_cross_checked": true
+  },
+  "technical_sources_inspected": [
+    "e84d1a44279f38d11151849c128e2501aa28daee:src/ppo_report/env.py",
+    "e84d1a44279f38d11151849c128e2501aa28daee:src/ppo_report/run.py",
+    "evidence/implementation_check.json",
+    "data/protocol/a_open_seed2201.json",
+    "evidence/discussion_evidence.json",
+    "data/final_per_seed.csv",
+    "data/final_groups.csv"
+  ],
+  "visual_review": {
+    "all_pages_rendered_and_reviewed": true,
+    "full_size_pages_inspected": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      13,
+      14
+    ],
+    "portrait_pages": 17,
+    "result_tables_separated_from_figures": true,
+    "standalone_plot_guide_page_removed": true,
+    "final_pdf_pages_identical_to_reviewed_renders": 17
+  },
+  "immutable_artifacts": {
+    "data_figures_tables_references_scripts_slides_unchanged": true
+  },
+  "verification": "evidence/verification.json"
+}
