@@ -3,20 +3,23 @@
 Figure~\ref{fig:success} shows the full eight-value sweep for both tasks. Opening rises from 3.2\% success at clip 0.01 to 99.6\% at 0.05, then falls to 0.4\% at 1.0. Closing rises from 66.4\% at 0.01 to 97.6\% at 0.5, then falls to 75.2\% at 1.0. Thus neither increasing nor decreasing clipping range consistently improves performance.
 
 The learning curves and policy diagnostics suggest a trade-off between making useful progress and maintaining effective behavior. A narrow interval removes the incentive for favorable probability-ratio changes earlier in the PPO objective; a wide interval permits larger changes during repeated optimization on the same rollout \cite{ppo,sb3code}. In opening, the small-clip runs change slowly, while the largest-clip runs make large policy changes without acquiring successful behavior. The strongest configurations lie between these extremes. We examine both ends of this trade-off below.
-\begin{table}[htbp]
-\centering\small
-\caption{Official final success rate (percent) and raw undiscounted episode return, each shown as five-seed mean $\pm$ sample SD. Each seed contributes 50 evaluation trials.}
-\label{tab:final}\input{tables/final_results}
-\end{table}
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering\includegraphics[width=\linewidth]{figures/final_success.pdf}
 \caption{Finding 1: success is non-monotonic in clip for both tasks. Dots are individual training seeds; diamonds are means. Both tasks use a 0--100\% success axis. Clip values have equal display spacing. Lines connect the eight measured means; sample SD is reported in Table~\ref{tab:final}.}
 \label{fig:success}
 \end{figure}
 
+% Keep the result tables with their explanation, separate from the learning curves.
+\clearpage
+\begin{table}[H]
+\centering\small
+\caption{Official final success rate (percent) and raw undiscounted episode return, each shown as five-seed mean $\pm$ sample SD. Each seed contributes 50 evaluation trials.}
+\label{tab:final}\input{tables/final_results}
+\end{table}
+
 \subsection{Finding 2: different task settings favor different clips}
 Closing achieves its highest observed mean at clip 0.5 (E), $97.6\%\pm1.7$, whereas opening peaks at 0.05 (F), $99.6\%\pm0.9$ (Table~\ref{tab:best}). Applying the closing winner to opening yields 71.6\%; applying the opening winner to closing yields 89.2\%. The learning curves in Fig.~\ref{fig:tasklearning} show that these settings also differ in how they reach their final performance.
-\begin{table}[htbp]
+\begin{table}[H]
 \centering\small
 \caption{Finding 2: each task favors a different tested clipping range. Values are success percentages, mean $\pm$ sample SD over five training seeds.}
 \label{tab:best}
@@ -26,7 +29,10 @@ Clip (group) & Closing & Opening\\\midrule
 0.5 (E) & $\mathbf{97.6}\pm1.7$ & $71.6\pm43.5$\\\bottomrule
 \end{tabular}
 \end{table}
-\begin{figure}[htbp]
+
+% Start the learning-curve figure and its discussion on the following page.
+\clearpage
+\begin{figure}[H]
 \centering\includegraphics[width=\linewidth]{figures/discussion/task_learning.pdf}
 \caption{Learning at clips 0.05 and 0.5. Thick lines show five-seed mean success; faint lines retain individual seeds. The four points are saved-checkpoint evaluations. Closing uses 249,856 training steps and opening 786,432.}
 \label{fig:tasklearning}
