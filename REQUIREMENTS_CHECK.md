@@ -6,7 +6,7 @@ Reviewed on 2026-12-06 against the repository copies of the [formal instructions
 
 | Requirement | Location in the rewritten report |
 |---|---|
-| Introduction and choice justification | Section 1 motivates clipping-range sensitivity and explains the choice of PPO and LIBERO drawer tasks. |
+| Introduction and choice justification | Section 1 motivates clipping-range sensitivity and explains the choice of PPO and LIBERO using ready-built environments, demonstrations, official success predicates, saved starts, and contrasting task coordination demands. |
 | Environment definition and MDP | Section 2 defines the tasks, observations, actions, transition model, initial-state distribution, discount, rewards, and termination. It distinguishes deterministic simulator transitions from partial policy observations. |
 | Algorithm understanding and pseudocode | Section 3 connects the visual actor–critic, fixed rollout references, GAE, critic targets, normalized actor advantages, and the sign-dependent PPO clipping objective. Algorithm 1 gives the training procedure. |
 | Fixed settings and hyperparameter comparison | Section 4 lists the eight clips, fixed PPO settings, task budgets, checkpoints, and five training seeds. Each task has a separate controlled comparison. |
@@ -14,8 +14,8 @@ Reviewed on 2026-12-06 against the repository copies of the [formal instructions
 | Training and test reward together | Appendix C has all eight configuration figures. Each task's reward panel includes training, all-50-start evaluation, and the held-out 20-start subset. |
 | Two sanity-check plots per configuration | Each task/configuration has approximate-KL and clip-fraction panels. Section 4 defines the diagnostics; Section 5 interprets them alongside performance. |
 | Successful and unsuccessful settings | Section 5 compares opening at small, intermediate, and large clips, including 3.2%, 99.6%, and 0.4% mean success. Complete reward and diagnostic curves are in Appendix C. |
-| Performance, interpretation, and algorithm limitations | Section 5 connects the full sweep, task learning curves, seed outcomes, and failure examples to slow learning, large policy changes, seed sensitivity, and incomplete reward optimization. |
-| Conclusion | Section 6 summarizes the three findings and their implications for selecting a clipping range. |
+| Performance, interpretation, and algorithm limitations | Section 5 analyzes the full sweep, task coordination, seed reliability, budget-dependent ranking, reward/completion, interaction cost, and held-out starts. Section 6 addresses task/reward scope, fixed optimization settings, statistical resolution, and physical transfer. |
+| Conclusion | Section 7 summarizes the three findings and their implications for selecting a clipping range. |
 | Existing code and AI assistance explained | Appendix B identifies reused libraries, project contributions, and Codex assistance. |
 
 The study reports eight configurations on two tasks, totaling 80 policies. Each of the 16 task/configuration conditions has one reward panel and two diagnostic panels. The eight figures retain the historical experiment letters and contain all 48 panels.
@@ -27,3 +27,5 @@ The [report verifier](scripts/verify_report.py) checks imported evidence hashes,
 ## Related deliverables
 
 The code deliverable is the [submission-eight-clips branch](https://github.com/LewisZZZ-Zhang/rl_project/tree/submission-eight-clips), and the presentation is the [native Google Slides deck](https://docs.google.com/presentation/d/12PMG29gd-y77a7cBq7rskVNhFI4bm8u6NR42OR4XC6c/edit). This review covers the paper rewrite; earlier code and presentation checks remain in the dated evidence files. Team participation and delivery to the course are separate submission requirements.
+
+The expanded discussion and environment rationale were checked against official sources and the saved group results; see [discussion_expansion_review.json](evidence/discussion_expansion_review.json).

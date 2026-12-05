@@ -24,7 +24,6 @@ The residual compares the received reward plus estimated continuation value with
 
 The critic learns the return target $\widehat R_t=\widehat A_t+V_{\mathrm{old}}(o_t)$. The actor uses advantages normalized within each minibatch, denoted $\widetilde A_t$, to increase the probability of better-than-expected actions and decrease that of worse-than-expected actions.
 
-\newpage
 \subsection{Clipped policy updates}
 For a stored command $u_t$, the likelihood ratio
 \begin{equation}

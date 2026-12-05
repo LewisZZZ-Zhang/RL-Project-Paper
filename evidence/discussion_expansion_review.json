@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-06",
+  "scope": "Environment and PPO rationale, independent reward definitions, expanded discussion, and limitations.",
+  "verified_group_measurements": {
+    "F-open": {
+      "success_rate_mean": 0.996,
+      "success_rate_sample_std": 0.008944271909999166,
+      "mean_return_mean": 0.855669762513972,
+      "train_success_rate_mean": 0.9933333333333333,
+      "heldout_success_rate_mean": 1.0,
+      "all_episode_steps_mean": 52.128,
+      "timeout_rate_mean": 0.004
+    },
+    "E-close": {
+      "success_rate_mean": 0.976,
+      "success_rate_sample_std": 0.016733200530681527,
+      "mean_return_mean": 0.9929933090413142,
+      "train_success_rate_mean": 0.9733333333333334,
+      "heldout_success_rate_mean": 0.98,
+      "all_episode_steps_mean": 43.52,
+      "timeout_rate_mean": 0.024
+    },
+    "G-open": {
+      "success_rate_mean": 0.776,
+      "success_rate_sample_std": 0.4343731115066861,
+      "mean_return_mean": 0.5188145843609574,
+      "train_success_rate_mean": 0.7866666666666666,
+      "heldout_success_rate_mean": 0.76,
+      "all_episode_steps_mean": 140.764,
+      "timeout_rate_mean": 0.224
+    },
+    "Z-open": {
+      "success_rate_mean": 0.032,
+      "success_rate_sample_std": 0.030331501776206204,
+      "mean_return_mean": -0.5041596761646479,
+      "train_success_rate_mean": 0.026666666666666665,
+      "heldout_success_rate_mean": 0.04,
+      "all_episode_steps_mean": 395.644,
+      "timeout_rate_mean": 0.968
+    },
+    "D-open": {
+      "success_rate_mean": 0.004,
+      "success_rate_sample_std": 0.00894427190999916,
+      "mean_return_mean": -0.26038297339004,
+      "train_success_rate_mean": 0.006666666666666666,
+      "heldout_success_rate_mean": 0.0,
+      "all_episode_steps_mean": 399.308,
+      "timeout_rate_mean": 0.996
+    },
+    "B-open": {
+      "success_rate_mean": 0.708,
+      "success_rate_sample_std": 0.42061859207600416,
+      "mean_return_mean": 0.4899643836677952,
+      "train_success_rate_mean": 0.7,
+      "heldout_success_rate_mean": 0.72,
+      "all_episode_steps_mean": 149.544,
+      "timeout_rate_mean": 0.292
+    },
+    "C-open": {
+      "success_rate_mean": 0.708,
+      "success_rate_sample_std": 0.4043760625952036,
+      "mean_return_mean": 0.5785824376486066,
+      "train_success_rate_mean": 0.7133333333333334,
+      "heldout_success_rate_mean": 0.7,
+      "all_episode_steps_mean": 139.452,
+      "timeout_rate_mean": 0.292
+    },
+    "Z-close": {
+      "success_rate_mean": 0.664,
+      "success_rate_sample_std": 0.38194240403495394,
+      "mean_return_mean": 0.8222731737204136,
+      "train_success_rate_mean": 0.6666666666666666,
+      "heldout_success_rate_mean": 0.66,
+      "all_episode_steps_mean": 214.12,
+      "timeout_rate_mean": 0.336
+    }
+  },
+  "G_open_strong_seed_mean_success": 0.97,
+  "LIBERO_task_counts": {
+    "libero_spatial": 10,
+    "libero_object": 10,
+    "libero_goal": 10,
+    "libero_10": 10,
+    "libero_90": 90
+  },
+  "LIBERO_total_tasks": 130,
+  "sources": [
+    "https://github.com/Lifelong-Robot-Learning/LIBERO",
+    "https://mujoco.readthedocs.io/en/stable/overview.html",
+    "https://spinningup.openai.com/en/latest/algorithms/ppo.html",
+    "data/final_groups.csv",
+    "data/final_per_seed.csv",
+    "evidence/discussion_evidence.json"
+  ],
+  "opening_behavior_observation": {
+    "source": "User description of the presentation demonstration, 2026-12-06",
+    "sequence": [
+      "approach",
+      "create initial opening",
+      "reposition hand into opening",
+      "continue opening"
+    ]
+  },
+  "interpretive_angles": [
+    "update conservatism and training progress",
+    "large action-distribution changes",
+    "intermediate update balance",
+    "task coordination demands",
+    "cross-seed reliability",
+    "ranking reversal with budget",
+    "reward versus completion",
+    "interaction cost including timeouts",
+    "held-out initial-state performance"
+  ],
+  "limitations": [
+    "two task settings and different scene/reward/budget",
+    "fixed optimization settings and finite clip grid",
+    "five seeds and four evaluation checkpoints",
+    "same-scene held-out starts and simulation-to-physical transfer"
+  ],
+  "pdf": {
+    "pages": 19,
+    "sha256": "e122de571e0e4c780ae10005c950f618b253346d2d208689ecbb6ae001dd1563"
+  },
+  "visual_review": {
+    "all_pages_rendered_and_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "full_size_pages": [
+      2,
+      3,
+      5,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "diagnostic_formula_check": {
+    "epsilon": 1,
+    "ratio_interval": [
+      0,
+      2
+    ],
+    "outside_interval_for_positive_ratio": "ratio > 2",
+    "example_ratio": 0.01,
+    "example_clip_indicator": false,
+    "example_KL_term": 3.6151701859880907
+  }
+}

@@ -1,11 +1,11 @@
 {
   "date": "2026-12-06",
   "base_commit": "ea3c3812a14561f02a41cb72fc4709546c9fcf95",
-  "scope": "Complete English report rewrite and repeated review against the approved seven-part plan.",
+  "scope": "Complete English report rewrite, followed by expanded environment/algorithm rationale, discussion, and a dedicated limitations section.",
   "plan_review": "REWRITE_PLAN_REVIEW.md",
   "pdf": {
-    "pages": 17,
-    "sha256": "3cba5ee578864ae17a0d8cdc1d5e202bad6ad6549472c601a35247e48f58f66a"
+    "pages": 19,
+    "sha256": "e122de571e0e4c780ae10005c950f618b253346d2d208689ecbb6ae001dd1563"
   },
   "review_rounds": [
     {
@@ -43,6 +43,19 @@
         "Placed result figures next to their discussion and complete numerical tables in the appendix.",
         "Removed an isolated bibliography entry page and kept the conclusion together."
       ]
+    },
+    {
+      "focus": "User-requested rationale and analytical expansion",
+      "base_commit": "a14ca303329a6c9c7a1cc55b5495c587173c39f9",
+      "changes": [
+        "Explained the choice of LIBERO, MuJoCo-based simulation, official success criteria, saved starts, and contrasting drawer tasks.",
+        "Confirmed 130 official tasks and added authoritative references.",
+        "Wrote independent progress and complete reward equations for closing and opening.",
+        "Expanded six discussion subsections with interpretations of extreme/intermediate clips, task coordination, seed reliability, budget effects, reward/completion, interaction cost, and initial-state generalization.",
+        "Added Section 6, Limitations, covering task scope, fixed optimization context, five-seed/four-checkpoint resolution, and physical transfer.",
+        "Explained the epsilon=1 interval [0,2] and how likelihood decreases can raise approximate KL while clip fraction remains low."
+      ],
+      "evidence": "evidence/discussion_expansion_review.json"
     }
   ],
   "technical_checks": {
@@ -83,23 +96,41 @@
       14,
       15,
       16,
-      17
+      17,
+      18,
+      19
     ],
     "full_size_pages_inspected": [
-      4,
+      2,
+      3,
       5,
-      6,
       8,
       9,
       10,
-      14
+      11,
+      12
     ],
     "final_changed_pages_reinspected": [
+      2,
+      3,
+      4,
       5,
+      6,
+      7,
+      8,
       9,
-      10
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
     ],
-    "portrait_pages": 17,
+    "portrait_pages": 19,
     "result_tables_separate_from_result_figures": true,
     "complete_configuration_figures_in_order": [
       "Z",
@@ -112,13 +143,18 @@
       "D"
     ],
     "clipping_explanation_page": 5,
-    "seed_count_comparison_page": 8,
-    "matched_episode_page": 9,
-    "conclusion_and_references_page": 10
+    "seed_count_comparison_page": 9,
+    "matched_episode_page": 10,
+    "conclusion_and_references_page": 12,
+    "limitations_page": 11
   },
   "immutable_artifacts": {
     "data_figures_tables_scripts_slides_unchanged": true,
-    "bibliography_entries_unchanged": true
+    "existing_bibliography_entries_preserved": true,
+    "added_references": [
+      "liberorepo",
+      "mujoco"
+    ]
   },
   "course_requirements_review": "REQUIREMENTS_CHECK.md",
   "verification": "evidence/verification.json",

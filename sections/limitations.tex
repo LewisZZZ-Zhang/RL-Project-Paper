@@ -1,0 +1,12 @@
+\section{Limitations}
+\paragraph{Task and reward scope.}
+The study covers two drawer settings with different scenes, rewards, and training budgets. The controlled comparisons isolate clipping within each task; the cross-task interpretation concerns these complete settings. Additional manipulation tasks, matched budgets, and reward ablations would separate the contributions of coordination demands, scene geometry, and reward design.
+
+\paragraph{Optimization context.}
+The preferred clips are the best observed values on an eight-point grid, using a fixed learning rate, rollout size, and number of optimization epochs. These settings jointly determine policy change. Finer clip sweeps, longer runs, and combinations with learning rate or epoch count would clarify how the preferred interval shifts. The observed large-KL failures also motivate a comparison with updates regulated by KL feedback.
+
+\paragraph{Statistical and behavioral resolution.}
+Five seeds expose substantial training variation, but estimates of rare failures remain coarse. More seeds would improve estimates of reliability and the precision of nearby configurations' rankings. Four checkpoint evaluations show broad learning trends; denser evaluations would better locate when learning accelerates or stalls. Tracking approach, contact, and pulling separately would make the behavioral explanation more precise.
+
+\paragraph{Transfer to physical robots.}
+The held-out evaluation covers 20 initial states within each existing task scene. New objects, layouts, and real robot trials would test broader transfer. Our current-frame visual policy learns in simulation, where reward computation uses drawer position and handle distance. Physical deployment would require suitable measurements or reward estimates, together with evaluation under camera variation, control delay, and contact-model differences.

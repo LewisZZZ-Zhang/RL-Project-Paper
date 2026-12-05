@@ -36,27 +36,23 @@ Both cameras render $256\times256$ RGB. Images are rotated by $180^\circ$, bilin
 \end{figure}
 
 \subsection{Rewards and success conditions}
-Let $q_t$ be the drawer joint coordinate and $q_0$ its value after settling. Normalized progress toward a task's goal is
-\begin{equation}
- p_t=\clip\left(\frac{q_t-q_0}{q_{\mathrm{goal}}-q_0},0,1\right).
- \label{eq:progress}
-\end{equation}
+Let $q_t$ be the drawer joint coordinate and $q_0$ its value after the settling actions. Each task uses continuous progress feedback and its own official completion condition.
 
-\paragraph{Closing.}
-With $q_{\mathrm{goal}}=0$, the reward is
-\begin{equation}
- r_t^{\mathrm{close}}=(p_{t+1}-p_t)-10^{-4}.
- \label{eq:close-reward}
-\end{equation}
-The progress increment rewards movement toward closure, and the per-action penalty favors faster completion. LIBERO declares success when $q>0$.
-
-\paragraph{Opening.}
-With $q_{\mathrm{goal}}=-0.14$\,m, the reward is
+\paragraph{Closing reward.}
+Closing progress is the fraction of displacement from the initial position toward $q=0$. The full reward is
 \begin{align}
- r_t^{\mathrm{open}}&=(p_{t+1}-p_t)-10^{-4}
+ p_t^{\mathrm{close}}&=\clip\left(\frac{q_t-q_0}{0-q_0},0,1\right),\label{eq:progress-close}\\
+ r_t^{\mathrm{close}}&=(p_{t+1}^{\mathrm{close}}-p_t^{\mathrm{close}})-10^{-4}.
+ \label{eq:close-reward}
+\end{align}
+Positive progress rewards pushing the drawer toward closure. The per-action penalty favors faster completion. LIBERO declares success when $q>0$.
+
+\paragraph{Opening reward.}
+Opening progress is the fraction of displacement toward $q=-0.14$\,m. The full reward is
+\begin{align}
+ p_t^{\mathrm{open}}&=\clip\left(\frac{q_t-q_0}{-0.14\,\mathrm m-q_0},0,1\right),\label{eq:progress-open}\\
+ r_t^{\mathrm{open}}&=(p_{t+1}^{\mathrm{open}}-p_t^{\mathrm{open}})-10^{-4}
              +0.25(\gamma\widetilde\Phi_{t+1}-\Phi_t),\label{eq:open-reward}\\
  \Phi_t&=\frac{1}{1+d_t/(0.10\,\mathrm m)}.
 \end{align}
-Here $d_t$ is the distance from the gripper grasp center to the handle bar's center. Progress rewards opening, the time penalty favors shorter episodes, and the distance potential guides approach before the drawer moves. LIBERO declares success when $q<-0.14$\,m. The successor potential $\widetilde\Phi_{t+1}$ is zero on success and retains its physical value on a timeout.
-
-Rewards use the simulated drawer coordinate and gripper--handle distance. The handle term follows a discounted potential-difference construction \cite{shaping}; the progress term uses the change in normalized drawer displacement.
+Here $d_t$ is the distance from the gripper grasp center to the handle bar's center. The progress increment rewards opening, the per-action penalty favors faster completion, and the distance potential guides approach before the drawer moves. The potential term follows discounted potential-based shaping~\cite{shaping}, with $\gamma=0.99$. LIBERO declares success when $q<-0.14$\,m. The successor potential $\widetilde\Phi_{t+1}$ is zero on success and retains its physical value on a timeout.
