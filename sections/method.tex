@@ -29,7 +29,9 @@ With $\rho_t(\theta)=\pi_\theta(u_t\mid o_t)/\pi_{\mathrm{old}}(u_t\mid o_t)$ fo
 \end{equation}
 We set $c_V=0.5$ and $c_H=0$. Exploration still occurs through Gaussian sampling despite the absence of an entropy bonus. Value predictions are not clipped. Adam uses a constant learning rate $3\times10^{-4}$ and global gradient-norm clipping at 0.5.
 
-Clipping removes incentives for some probability-ratio changes in the surrogate objective; it is neither action clipping nor gradient-norm clipping. Shared parameters, multiple epochs, and the critic term can still change the policy beyond the interval. We do not treat $\epsilon$ as a hard KL bound and do not use KL early stopping. Our implementation reuses SB3 2.4.1's PPO update \cite{sb3,sb3code}; the custom subclass adds post-update logging without modifying the loss.
+The sign of the advantage determines which direction improves the policy objective. For $\widehat A_t>0$, PPO favors increasing the sampled action's likelihood; once $\rho_t>1+\epsilon$, that sample's objective contribution saturates at $(1+\epsilon)\widehat A_t$. For $\widehat A_t<0$, PPO favors decreasing its likelihood; once $\rho_t<1-\epsilon$, the contribution saturates at $(1-\epsilon)\widehat A_t$. In either case, further movement in the favorable direction gives no additional objective gain from that sample. Changes in the opposite direction remain penalized.
+
+This clips the surrogate objective, not the executed action or the gradient norm. Other samples and the critic loss can still change shared parameters and move a sample's likelihood ratio outside the interval. Thus $\epsilon$ is not a hard bound on ratios or KL; we do not use KL early stopping. Our implementation reuses SB3 2.4.1's PPO update \cite{sb3,sb3code}; the custom subclass adds post-update logging without modifying the loss.
 
 \begin{figure}[htbp]
 \centering

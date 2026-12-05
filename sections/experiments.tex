@@ -2,6 +2,8 @@
 \subsection{Controlled configurations and budgets}
 Table~\ref{tab:settings} lists the fixed environment and algorithm settings. For each task, Z, G, F, A, B, C, E, and D differ only in $\epsilon\in\{0.01,0.025,0.05,0.1,0.2,0.3,0.5,1.0\}$. Seeds 2201--2205 define five independent training repetitions per condition. Within a task and seed, the eight runs have matching initial-policy hashes and use the same initial-state pool; their subsequent state trajectories can diverge because their policies differ. Across all 80 runs, audits verify byte-identical training, environment, vision, and asset-loading core files, task assets within each task, and software versions. The encoder is pretrained, but each actor--critic and its projections start anew.
 
+The run seed initializes the Python, NumPy, and PyTorch random generators. It controls initialization of the trainable network weights, Gaussian action sampling, and minibatch shuffling at each PPO epoch. Environment worker $j\in\{0,\ldots,7\}$ receives seed $\texttt{seed}+j$, which initializes its training initial-state sampler and LIBERO reset generator. Thus seeds change both the starting policy and the experience used to train it. The pretrained encoder weights, task parameters, and reward remain fixed. Evaluation uses a common environment seed of 7, visits the same 50 prescribed initial states, and executes policy means rather than sampled actions.
+
 \begin{table}[htbp]
 \centering\small
 \caption{Fixed settings. Only PPO's probability-ratio clipping range varies within a task. Additional implementation defaults are in Appendix~\ref{app:reproduce}.}
