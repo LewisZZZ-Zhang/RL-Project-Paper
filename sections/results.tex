@@ -110,7 +110,9 @@ The reward gives credit for incremental movement, so a partly opened drawer can 
 \label{fig:failure}
 \end{figure}
 
-\subsection{Scope and follow-up}
+\subsection{Limitations and follow-up}
+The sweep exposes three practical limitations of PPO in these task settings. First, a fixed clipping range does not ensure reliable learning across tasks and seeds: some settings produce both strong policies and failed runs (Fig.~\ref{fig:seeds}). Second, surrogate clipping does not impose a hard bound on policy change; the large-clip opening runs combine high KL with near-zero success (Fig.~\ref{fig:largeupdates}). Third, optimizing the shaped reward can yield partial progress without task completion (Fig.~\ref{fig:failure}). The last limitation concerns the reward supplied to PPO: higher return alone is insufficient evidence that the task has been solved.
+
 These results cover two task settings, five training seeds, and fixed budgets. Opening and closing differ in scene, reward and budget, so their different preferred clips reflect the complete task settings. The sweep was extended sequentially, and the reported maxima are the best observed values among the tested configurations. The formal matrix varies clip; it does not separately vary reward design, encoder capacity, learning rate or optimization epochs.
 
 The next controlled comparison should measure approach, contact and drawer-progress events while varying clip, then test whether reducing optimization epochs or using KL feedback improves the large-clip runs. This would connect the update diagnostics more directly to the acquisition of each manipulation behavior. Longer training would also show whether the smallest clips eventually catch up. The present results already support choosing clip through task success, consistency across seeds, and learning curves at the intended budget.
