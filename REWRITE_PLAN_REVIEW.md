@@ -2,7 +2,7 @@
 
 Reviewed on 2026-12-06. Scope: the complete English report, including its abstract, main text, captions, and appendices.
 
-The review covered the research narrative, algorithm explanation, interpretation of results, evidence, writing, and page layout. The current report has 23 pages, including the complete algorithm section, expanded discussion, and dedicated Limitations section. Its PDF hash and numerical checks are recorded in [verification.json](evidence/verification.json).
+The review covered the research narrative, algorithm explanation, interpretation of results, evidence, writing, and page layout. The current report has 24 pages, including the complete algorithm section, expanded discussion, and dedicated Limitations section. Its PDF hash and numerical checks are recorded in [verification.json](evidence/verification.json).
 
 | Approved plan | Gap addressed in the rewrite | Final location and check |
 |---|---|---|
@@ -12,7 +12,7 @@ The review covered the research narrative, algorithm explanation, interpretation
 | Give each finding evidence and an interpretation. | Seed discussion needed a clipping-specific feedback mechanism; task comparisons needed clear separate-policy wording; extremes and budget effects needed concrete supporting measurements. | Section 5.1: success, returns, approximate KL, and clip fraction. Section 5.2: separately trained policies at clips 0.05/0.5, checkpoint ranking reversal, and task coordination. Section 5.3: counts, trajectories, and the update–sampling feedback loop. Sections 5.4–5.6: budget-dependent ranking, reward/completion and interaction cost, and initial-state generalization. Section 6: study limitations. |
 | Preserve and organize all results and figures. | Figures needed to support the surrounding argument, with complete results available together. | All eight six-panel figures remain in Appendix C, ordered Z/G/F/A/B/C/E/D. Appendix A retains all numerical tables. The original figures, scales, experimental records, and group letters are preserved. |
 | Remove repetition and defensive exposition. | Reverse contrasts, repeated settings, repeated conclusions in captions, and ambiguous transfer wording weakened the account. | The report states the implemented procedure directly. Tables summarize hyperparameters; the algorithm equations state their operative values; captions identify the plotted evidence. The abstract presents observations and gives discussion one closing sentence. |
-| Recheck the rewritten content and actual PDF. | Section presence alone did not establish explanation quality or readable pagination. | Full prose review; code/protocol cross-check; all-page visual review; full-size inspection of key pages; warning-free build; numerical, citation, and figure verification. The clipping explanation, seed-count comparison, matched episode comparison, and conclusion are each kept together. |
+| Recheck the rewritten content and actual PDF. | Section presence alone did not establish explanation quality or readable pagination. | Full prose review; code/protocol cross-check; all-page visual review; full-size inspection of key pages; warning-free build; numerical, citation, and figure verification. The complete algorithm, supporting figures, matched episode comparison, and conclusion were inspected in the rendered PDF. |
 
 ## Findings and evidence
 
@@ -36,10 +36,16 @@ All seven items above are addressed in this report revision. The detailed review
 
 The follow-up revision adds the reasons for selecting LIBERO, PPO, and the two tasks. LIBERO's official task count is 130. Closing and opening each have a complete progress definition, reward equation, and success condition.
 
-The discussion now has six subsections: non-monotonic performance, task-dependent preferred clips, seed reliability, training-budget effects, reward/completion and interaction cost, and initial-state generalization. Interpretation is tied to the corresponding recorded outcomes. Section 6 collects limitations concerning task/reward scope, optimization settings, sampling resolution, and physical transfer. New measurements and source checks are recorded in [discussion_expansion_review.json](evidence/discussion_expansion_review.json).
+The discussion now has six subsections: non-monotonic performance, task-dependent preferred clips, seed reliability, training-budget effects, reward/completion and interaction cost, and initial-state generalization. Interpretation is tied to the corresponding recorded outcomes. Section 6 collects algorithmic limitations and limitations concerning task/reward scope, optimization settings, sampling resolution, and physical transfer. New measurements and source checks are recorded in [discussion_expansion_review.json](evidence/discussion_expansion_review.json).
 
 ## Complete algorithm expansion
 
 Section 3 now contains nine subsections covering the visual representation, Gaussian policy, rollout collection, value targets and GAE, clipped actor objective, joint actor–critic loss, minibatch optimization, policy diagnostics, and complete pseudocode. Equations specify the actual implementation, including sampled versus executed commands, per-minibatch sample-SD normalization, success/timeout/rollout boundaries, entropy coefficient zero, shared projection gradients, and all optimizer settings. Diagnostic definitions appear once in Section 3.8.
 
-The Gaussian formulas, 240 clipping cases and their gradients, GAE boundary handling, and gradient-clipped Adam updates passed numerical checks against SB3 2.4.1 and PyTorch. The final PDF preserves the original results and figures, and keeps the GAE, clipping, joint-loss/optimizer, and diagnostic/pseudocode blocks on their respective pages. See [algorithm_expansion_review.json](evidence/algorithm_expansion_review.json).
+The Gaussian formulas, 240 clipping cases and their gradients, GAE boundary handling, and gradient-clipped Adam updates passed numerical checks against SB3 2.4.1 and PyTorch. The final PDF preserves the original results and figures; the method spans pages 4–10 with all equations and complete pseudocode. See [algorithm_expansion_review.json](evidence/algorithm_expansion_review.json).
+
+## Algorithm understanding: design reasons and tradeoffs
+
+The report now explains why PPO alternates limited batch reuse with fresh interaction; why a value baseline preserves the expected policy gradient and can reduce variance; how GAE at lambda 0 and 1 connects short bootstrapped estimates to longer sampled returns; and how clipping range, learning rate, and epoch count jointly influence policy change. Section 3.5 explains why all positive clip values give the same first actor gradient when inputs, parameters, and the minibatch are fixed. Section 6 connects interaction, exploration, and estimation limits to the observed opening failures and seed variation.
+
+All eight clip values passed the equal-initial-gradient check. The GAE endpoint formulas passed 18 cases spanning successful termination, timeout, and rollout boundaries. The baseline identity was checked algebraically. See [algorithm_understanding_review.json](evidence/algorithm_understanding_review.json).

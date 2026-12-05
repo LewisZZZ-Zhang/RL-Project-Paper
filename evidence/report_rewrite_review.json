@@ -4,8 +4,8 @@
   "scope": "Complete English report rewrite, followed by expanded environment/algorithm rationale, discussion, and a dedicated limitations section. The algorithm was subsequently expanded to include all implemented equations and update steps.",
   "plan_review": "REWRITE_PLAN_REVIEW.md",
   "pdf": {
-    "pages": 23,
-    "sha256": "98a8e1792538bdc4558477d0e38cc11e4bd9cc6bb64d593b0235a34551027896"
+    "pages": 24,
+    "sha256": "ebceb8e8f464a558e3cf431bce718dd53f06bd42fa4326ed806f24c2fcc0ab26"
   },
   "review_rounds": [
     {
@@ -66,6 +66,17 @@
         "Numerically checked the equations and reviewed the six method pages."
       ],
       "evidence": "evidence/algorithm_expansion_review.json"
+    },
+    {
+      "focus": "Algorithm understanding beyond equation coverage",
+      "base_commit": "c63d438247603ca6fcf1240e32912c92493df7a2",
+      "changes": [
+        "Why PPO alternates batch reuse with new rollouts",
+        "Why the critic and GAE help",
+        "How clip, learning rate, and epochs interact",
+        "Algorithmic limitations tied to results"
+      ],
+      "evidence": "evidence/algorithm_understanding_review.json"
     }
   ],
   "technical_checks": {
@@ -78,7 +89,8 @@
       "evidence/discussion_evidence.json",
       "data/final_per_seed.csv",
       "data/final_groups.csv",
-      "evidence/algorithm_expansion_review.json"
+      "evidence/algorithm_expansion_review.json",
+      "evidence/algorithm_understanding_review.json"
     ],
     "details": [
       "Full simulator state, deterministic transition, observations, action/controller and termination defined.",
@@ -113,18 +125,19 @@
       20,
       21,
       22,
-      23
+      23,
+      24
     ],
     "full_size_pages_inspected": [
-      4,
       5,
       6,
       7,
       8,
-      9
+      9,
+      10,
+      16
     ],
     "final_changed_pages_reinspected": [
-      4,
       5,
       6,
       7,
@@ -143,9 +156,10 @@
       20,
       21,
       22,
-      23
+      23,
+      24
     ],
-    "portrait_pages": 23,
+    "portrait_pages": 24,
     "result_tables_separate_from_result_figures": true,
     "complete_configuration_figures_in_order": [
       "Z",
@@ -157,12 +171,18 @@
       "E",
       "D"
     ],
-    "clipping_explanation_page": 7,
-    "seed_count_comparison_page": 13,
-    "matched_episode_page": 14,
-    "conclusion_and_references_page": 16,
-    "limitations_page": 15,
-    "detailed_latest_review": "evidence/algorithm_expansion_review.json"
+    "clipping_explanation_pages": [
+      7,
+      8
+    ],
+    "seed_count_comparison_pages": [
+      13,
+      14
+    ],
+    "matched_episode_page": 15,
+    "conclusion_and_references_page": 17,
+    "limitations_page": 16,
+    "detailed_latest_review": "evidence/algorithm_understanding_review.json"
   },
   "immutable_artifacts": {
     "data_figures_tables_scripts_slides_unchanged": true,

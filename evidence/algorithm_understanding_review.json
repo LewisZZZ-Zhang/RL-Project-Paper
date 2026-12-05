@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-06",
+  "base_commit": "c63d438247603ca6fcf1240e32912c92493df7a2",
+  "scope": "Strengthen explanations of algorithm design, tradeoffs, and limitations alongside the complete PPO equations.",
+  "requested_gaps_addressed": [
+    {
+      "topic": "Why PPO alternates batch reuse with new rollouts",
+      "sections": [
+        "3.3",
+        "3.5"
+      ],
+      "explanation": "Likelihood ratios reweight commands at stored observations; fresh interaction supplies new visited observations and outcomes. Clipping moderates reinforcement of finite-batch advantage estimates during repeated first-order updates."
+    },
+    {
+      "topic": "Why the critic and GAE help",
+      "sections": [
+        "3.4"
+      ],
+      "explanation": "Action-independent baseline identity; gradient variance reduction; continuation-value prediction; lambda=0 and lambda=1 formulas including endpoint bootstrap; bias\u2013variance tradeoff."
+    },
+    {
+      "topic": "How clip, learning rate, and epochs interact",
+      "sections": [
+        "3.5",
+        "3.7"
+      ],
+      "explanation": "Identical first actor gradient at ratio one under matched data/parameters; different saturation thresholds become relevant in subsequent updates; parameter-step scale and repetition count determine how ratios evolve."
+    },
+    {
+      "topic": "Algorithmic limitations tied to results",
+      "sections": [
+        "6"
+      ],
+      "explanation": "Recurring interaction cost, informative exploration, and critic estimation affect learning; discussion links to the existing small-/large-clip and seed-learning figures."
+    }
+  ],
+  "sources": [
+    "https://arxiv.org/abs/1707.06347",
+    "https://arxiv.org/html/1506.02438v6",
+    "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html",
+    "https://spinningup.openai.com/en/latest/algorithms/ppo.html",
+    "evidence/algorithm_expansion_review.json"
+  ],
+  "new_equation_checks": {
+    "first_actor_gradient_at_ratio_one": {
+      "clip_values": [
+        0.01,
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.5,
+        1.0
+      ],
+      "identical": true,
+      "same_parameters_inputs_commands_and_advantages": true
+    },
+    "GAE_endpoint_checks": {
+      "cases": 18,
+      "passed": true,
+      "maximum_absolute_error": 4.440892098500626e-16
+    },
+    "baseline_identity": "Checked algebraically using the normalized policy density and a fixed action-independent baseline."
+  },
+  "pdf": {
+    "pages": 24,
+    "sha256": "ebceb8e8f464a558e3cf431bce718dd53f06bd42fa4326ed806f24c2fcc0ab26"
+  },
+  "visual_review": {
+    "all_pages_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "full_size_content_reviewed": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      16
+    ],
+    "method_pages": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "limitations_page": 16,
+    "conclusion_and_references_page": 17,
+    "portrait_pages": 24,
+    "layout_warnings": []
+  },
+  "preserved": [
+    "All previous algorithm equations",
+    "Experiment data and configurations",
+    "All result tables and figures",
+    "Results and conclusions",
+    "Existing limitations",
+    "Presentation files"
+  ],
+  "artifact_verification": "evidence/verification.json"
+}

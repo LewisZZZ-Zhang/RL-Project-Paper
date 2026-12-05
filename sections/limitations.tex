@@ -1,4 +1,7 @@
 \section{Limitations}
+\paragraph{Interaction, exploration, and estimation.}
+PPO requires fresh interaction after each update cycle, making simulation experience a recurring cost. Learning also depends on the current policy reaching informative situations: Gaussian exploration must discover useful contact before subsequent drawer motion can be reinforced. Errors in the critic enter bootstrapped advantages and can misdirect policy updates. Clipping moderates reinforcement based on these estimates, so its effectiveness depends on both collected experience and value accuracy. Our opening results show limited progress under very conservative updates and large distribution changes with weak completion under wide clipping (Figs.~\ref{fig:smallupdates} and~\ref{fig:largeupdates}). The divergent seed trajectories in Fig.~\ref{fig:seedlearning} further show the practical challenge of learning successful behavior consistently.
+
 \paragraph{Task and reward scope.}
 The study covers two drawer settings with different scenes, rewards, and training budgets. The controlled comparisons isolate clipping within each task; the cross-task interpretation concerns these complete settings. Additional manipulation tasks, matched budgets, and reward ablations would separate the contributions of coordination demands, scene geometry, and reward design.
 
