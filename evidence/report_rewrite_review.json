@@ -1,11 +1,11 @@
 {
   "date": "2026-12-06",
   "base_commit": "ea3c3812a14561f02a41cb72fc4709546c9fcf95",
-  "scope": "English report rewrite with expanded discussion and limitations; concise method explanation and a half-page PPO algorithm.",
+  "scope": "English report rewrite with expanded discussion, concise two-paragraph limitations, and a half-page PPO algorithm.",
   "plan_review": "REWRITE_PLAN_REVIEW.md",
   "pdf": {
-    "pages": 20,
-    "sha256": "41b87703dbabd963071f43cf9c1887a60534510e160113f701558618790ce4c9"
+    "pages": 19,
+    "sha256": "018ef9c9e39299baaac862879106545df693787df702e1a8d642fbfb3388b43e"
   },
   "review_rounds": [
     {
@@ -109,6 +109,16 @@
         "Restored the conclusion page break to keep the conclusion and references together."
       ],
       "evidence": "evidence/algorithm_compact_review.json"
+    },
+    {
+      "focus": "Concise limitations",
+      "base_commit": "5c2fb56aff435341e2830a7b5f8ed2393d6e5919",
+      "changes": [
+        "Condensed five headed paragraphs to two unheaded paragraphs.",
+        "Removed repeated result interpretation and detailed future-work suggestions.",
+        "Removed the forced page break before the unchanged conclusion."
+      ],
+      "evidence": "evidence/limitations_compact_review.json"
     }
   ],
   "technical_checks": {
@@ -156,33 +166,18 @@
       16,
       17,
       18,
-      19,
-      20
+      19
     ],
     "full_size_pages_inspected": [
       4,
       5,
       6,
-      13
+      12
     ],
     "final_changed_pages_reinspected": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18,
-      19,
-      20
+      12
     ],
-    "portrait_pages": 20,
+    "portrait_pages": 19,
     "result_tables_separate_from_result_figures": true,
     "complete_configuration_figures_in_order": [
       "Z",
@@ -205,9 +200,9 @@
       10
     ],
     "matched_episode_page": 11,
-    "conclusion_and_references_page": 13,
+    "conclusion_and_references_page": 12,
     "limitations_page": 12,
-    "detailed_latest_review": "evidence/algorithm_compact_review.json",
+    "detailed_latest_review": "evidence/limitations_compact_review.json",
     "method_explanation_pages": [
       4,
       5

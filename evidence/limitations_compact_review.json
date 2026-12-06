@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-06",
+  "base_commit": "5c2fb56aff435341e2830a7b5f8ed2393d6e5919",
+  "request": "Shorten the Limitations section.",
+  "changes": [
+    "Condensed five headed paragraphs to two unheaded paragraphs.",
+    "Removed repeated result interpretation and detailed future-work suggestions.",
+    "Removed the forced page break before the unchanged conclusion."
+  ],
+  "prose_words_excluding_headings": {
+    "before": 333,
+    "after": 105
+  },
+  "retained": [
+    "two task settings and differing rewards/budgets",
+    "dependence on fixed optimization settings",
+    "five-seed/four-checkpoint resolution",
+    "PPO interaction cost, exploration, and critic accuracy",
+    "within-scene generalization and physical transfer"
+  ],
+  "checks": {
+    "first_eleven_pages_pixel_identical": true,
+    "appendix_pages_pixel_identical_except_page_numbers": true,
+    "changed_page_visually_reviewed": 12,
+    "data_figures_tables_scripts_slides_unchanged": true,
+    "build_warnings": [],
+    "verification": "evidence/verification.json"
+  },
+  "pdf": {
+    "pages": 19,
+    "sha256": "018ef9c9e39299baaac862879106545df693787df702e1a8d642fbfb3388b43e"
+  }
+}

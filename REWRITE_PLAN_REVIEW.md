@@ -2,7 +2,7 @@
 
 Reviewed on 2026-12-06. Scope: the complete English report, including its abstract, main text, captions, and appendices.
 
-The review covered the research narrative, algorithm explanation, interpretation of results, evidence, writing, and page layout. The current report has 20 pages, including the focused algorithm section, expanded discussion, and dedicated Limitations section. Its PDF hash and numerical checks are recorded in [verification.json](evidence/verification.json).
+The review covered the research narrative, algorithm explanation, interpretation of results, evidence, writing, and page layout. The current report has 19 pages, including the focused algorithm section, expanded discussion, and dedicated Limitations section. Its PDF hash and numerical checks are recorded in [verification.json](evidence/verification.json).
 
 | Approved plan | Gap addressed in the rewrite | Final location and check |
 |---|---|---|
@@ -36,10 +36,10 @@ All seven items above are addressed in this report revision. The detailed review
 
 The follow-up revision adds the reasons for selecting LIBERO, PPO, and the two tasks. LIBERO's official task count is 130. Closing and opening each have a complete progress definition, reward equation, and success condition.
 
-The discussion now has six subsections: non-monotonic performance, task-dependent preferred clips, seed reliability, training-budget effects, reward/completion and interaction cost, and initial-state generalization. Interpretation is tied to the corresponding recorded outcomes. Section 6 collects algorithmic limitations and limitations concerning task/reward scope, optimization settings, sampling resolution, and physical transfer. New measurements and source checks are recorded in [discussion_expansion_review.json](evidence/discussion_expansion_review.json).
+The discussion now has six subsections: non-monotonic performance, task-dependent preferred clips, seed reliability, training-budget effects, reward/completion and interaction cost, and initial-state generalization. Interpretation is tied to the corresponding recorded outcomes. Section 6 condenses the limitations into two paragraphs covering task scope, optimization settings, sample size, PPO's interaction and estimation limits, and physical transfer. New measurements and source checks are recorded in [discussion_expansion_review.json](evidence/discussion_expansion_review.json).
 
 ## Focused algorithm section
 
 The method explanation remains unchanged on PDF pages 4–5. Algorithm 1 is a 17-line pseudocode block occupying about half a page on page 6. It retains rollout collection, GAE targets, minibatch normalization, likelihood ratios, clipped actor loss, critic loss, and optimization loops. Supporting definitions remain in the text and implementation table. See [algorithm_compact_review.json](evidence/algorithm_compact_review.json).
 
-The structure follows the division used in the [original PPO paper, Algorithm 1](https://arxiv.org/pdf/1707.06347#page=5): equations and explanations in the text, a short algorithm for the training loop. The report retains the clipped objective explicitly in the box because clipping range is the study variable. Gaussian-density and Adam expansions, repeated initialization settings, and detailed evaluation prose were removed from the box. The conclusion starts on a new page so it stays together with the references. Experimental results and figures are unchanged.
+The structure follows the division used in the [original PPO paper, Algorithm 1](https://arxiv.org/pdf/1707.06347#page=5): equations and explanations in the text, a short algorithm for the training loop. The report retains the clipped objective explicitly in the box because clipping range is the study variable. Gaussian-density and Adam expansions, repeated initialization settings, and detailed evaluation prose were removed from the box. The conclusion and references follow the shortened Limitations section on page 12. Experimental results and figures are unchanged.
