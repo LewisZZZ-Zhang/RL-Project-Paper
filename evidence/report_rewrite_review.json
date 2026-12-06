@@ -5,7 +5,7 @@
   "plan_review": "REWRITE_PLAN_REVIEW.md",
   "pdf": {
     "pages": 19,
-    "sha256": "34e1f54e1e6bf3302105cc1f5c241b9b657c8d460b79a1fb82b613806bc3a3b1"
+    "sha256": "c343cdea290fb86507d0b7d7f59f2161cd55f9cdfb07c0fb671bc0f870d54ea4"
   },
   "review_rounds": [
     {
@@ -129,6 +129,15 @@
         "Added one sentence on successful-policy initial-state generalization to the conclusion."
       ],
       "evidence": "evidence/heldout_generalization_review.json"
+    },
+    {
+      "focus": "Brief callback to the held-out evaluation design",
+      "base_commit": "078008a3b0b8c452e56c350221b4f36b4ab30943",
+      "changes": [
+        "Condensed Section 5.6 to one paragraph linking the held-out split, observed success rates, and initial-state generalization.",
+        "Retained the single summary sentence already present in the conclusion."
+      ],
+      "evidence": "evidence/heldout_generalization_review.json"
     }
   ],
   "technical_checks": {
@@ -186,8 +195,7 @@
       12
     ],
     "final_changed_pages_reinspected": [
-      11,
-      12
+      11
     ],
     "portrait_pages": 19,
     "result_tables_separate_from_result_figures": true,

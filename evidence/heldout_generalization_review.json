@@ -147,13 +147,27 @@
     "Added one sentence on successful-policy initial-state generalization to the conclusion."
   ],
   "checks": {
-    "only_pdf_pages_11_and_12_changed": true,
     "unchanged_pages_pixel_identical": true,
     "build_warnings": [],
-    "verification": "evidence/verification.json"
+    "verification": "evidence/verification.json",
+    "only_pdf_page_11_changed_in_wording_revision": true
   },
   "pdf": {
     "pages": 19,
-    "sha256": "34e1f54e1e6bf3302105cc1f5c241b9b657c8d460b79a1fb82b613806bc3a3b1"
+    "sha256": "c343cdea290fb86507d0b7d7f59f2161cd55f9cdfb07c0fb671bc0f870d54ea4"
+  },
+  "wording_revision": {
+    "base_commit": "078008a3b0b8c452e56c350221b4f36b4ab30943",
+    "scope": "Concise callback to the 20 held-out starting states.",
+    "results_paragraphs": 1,
+    "conclusion_summary_sentences": 1,
+    "retained_examples": [
+      "F-open",
+      "E-close"
+    ],
+    "preserved_full_comparison": "Table 4 and the numerical comparisons in this review.",
+    "changed_pdf_pages": [
+      11
+    ]
   }
 }
