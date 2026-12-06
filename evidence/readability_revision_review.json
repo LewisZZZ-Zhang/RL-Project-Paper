@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-06",
+  "base_commit": "12b6a24a9fe0638a9c84348725fa6b3260385d0a",
+  "scope": "Apply the approved readability checklist: explain necessary terms at first use and replace abstract wording with concrete descriptions.",
+  "completed_items": [
+    {
+      "section": "Introduction and environment",
+      "items": [
+        "Describe official task-success checks directly.",
+        "Expand MDP; define an episode and explain simulation initialization.",
+        "Describe the eight robot-state values, end effector, and axis-angle orientation.",
+        "Explain how OSC_POSE converts pose increments into motion.",
+        "Explain drawer position units and direction, and each progress scale from 0 to 1.",
+        "Explain approach shaping through gripper-handle distance and specify success/timeout handling."
+      ]
+    },
+    {
+      "section": "Model and PPO",
+      "items": [
+        "Explain visual projections and expand MLP.",
+        "Describe seven learned standard deviations shared across observations.",
+        "Describe the bounded mean action used during evaluation.",
+        "Define rollouts and explain repeated optimization passes.",
+        "Explain remaining-reward estimates, GAE, and the two boundary indicators.",
+        "Explain critic return targets and standardized actor advantages; define minibatches.",
+        "State which probability changes the actor loss continues to penalize.",
+        "Identify the shared visual projections correctly; expand KL and SB3.",
+        "Explain 4096 interactions, minibatches of 512, ten passes, and 80 updates.",
+        "Replace RNGs with random seeds and spell out standard deviation in Algorithm 1."
+      ]
+    },
+    {
+      "section": "Experimental setup",
+      "items": [
+        "Remove the sequential-extension history while retaining preliminary-setting selection.",
+        "Explain repeated random selection from the 30 training starts.",
+        "Describe checkpoints as saved policies and the final policy as the end-of-training policy.",
+        "Define undiscounted episode return and explain the 16384-step averaging intervals."
+      ]
+    },
+    {
+      "section": "Discussion and limitations",
+      "items": [
+        "Name approach, contact, and pulling when discussing coordinated actions and shared network updates.",
+        "Describe reliability as learning successfully across training seeds.",
+        "Remove the vague future-trajectory sentence.",
+        "Describe interaction cost as actions per attempt and rename the subsection accordingly.",
+        "Link seeds, checkpoints, and tested clip spacing to their respective estimation limits.",
+        "Name the required physical reward measurements and camera/control errors."
+      ]
+    }
+  ],
+  "implementation_cross_checks": [
+    "e84d1a44279f38d11151849c128e2501aa28daee:src/ppo_report/env.py",
+    "e84d1a44279f38d11151849c128e2501aa28daee:src/ppo_report/run.py",
+    "e84d1a44279f38d11151849c128e2501aa28daee:src/ppo_report/vision.py",
+    "e84d1a44279f38d11151849c128e2501aa28daee:scripts/plot_preliminary_diagnostics.py"
+  ],
+  "checks": {
+    "display_math_blocks_unchanged": 11,
+    "all_result_section_numbers_unchanged": true,
+    "abstract_main_tex_unchanged": true,
+    "data_figures_result_tables_scripts_presentation_unchanged": true,
+    "algorithm_formulas_unchanged": true,
+    "all_pages_visually_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "full_size_pages_inspected": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      12,
+      16
+    ],
+    "pixel_identical_to_base_pages": [
+      1,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20
+    ],
+    "method_pages": [
+      4,
+      5,
+      6
+    ],
+    "algorithm_page": 6,
+    "no_typesetting_warnings": true,
+    "existing_artifact_verifier_passed": true
+  },
+  "pdf": {
+    "pages": 20,
+    "sha256": "79acc88dd46522c4d4d6af0955cf153abd38b79d6dbfdcb529b2a4dd43ab5134"
+  },
+  "unresolved_checklist_items": []
+}

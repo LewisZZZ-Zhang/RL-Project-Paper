@@ -41,6 +41,7 @@ Component & Setting\\\midrule
 Adam & $\beta_1=0.9$, $\beta_2=0.999$, $\varepsilon=10^{-5}$; weight decay 0\\
 Robot normalization & $\varepsilon=10^{-8}$; normalized features clipped to $[-10,10]$\\
 Reward scale & Raw task reward\\
+Episode initialization & Ten steps with zero arm-motion commands and gripper command $-1$; then record $q_0$\\
 Controller & Fixed impedance; $k_p=150$; damping ratio 1; decoupled position/orientation control\\
 Controller interpolation & Disabled\\
 Encoder weights & \texttt{ResNet18\_Weights.IMAGENET1K\_V1}\\

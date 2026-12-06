@@ -41,7 +41,7 @@ EXPERIMENT_SOURCE.json  Locked experiment source commit
 
 Each `config_*.pdf` figure represents one configuration, with closing left and opening right, and reward/KL/clip-fraction rows. All eight complete configuration figures appear together in the appendix, ordered by clipping range. The results begin with the initial-state generalization check, then develop the three findings and examine training-budget effects, reward and completion, and interaction cost. Two concise Limitations paragraphs cover task scope, optimization settings, sample size, PPO's interaction and estimation limits, and physical transfer. The success profile and seed matrix compare all configurations separately.
 
-The method explanation remains unchanged on PDF pages 4–5. Algorithm 1 is a 17-line pseudocode block occupying about half a page on page 6. It retains rollout collection, GAE targets, minibatch normalization, likelihood ratios, clipped actor loss, critic loss, and optimization loops. Supporting definitions remain in the text and implementation table. See [algorithm_compact_review.json](evidence/algorithm_compact_review.json).
+The method occupies PDF pages 4–6, with first-use explanations of rollout, GAE, minibatches, and the shared projection layers. Algorithm 1 remains a compact 17-line block on page 6, retaining rollout collection, return targets, advantage normalization, likelihood ratios, actor and critic losses, and optimization loops. The approved readability checklist is recorded in [readability_revision_review.json](evidence/readability_revision_review.json); all formulas and experimental results are preserved.
 
 ## Build and verify
 
