@@ -1,0 +1,396 @@
+{
+  "date": "2026-12-07",
+  "presentation_id": "12PMG29gd-y77a7cBq7rskVNhFI4bm8u6NR42OR4XC6c",
+  "presentation_revision_id": "xk0n2lxOIs9YJg",
+  "base_paper_repository_commit": "58d6b718503ed6fcb3673e2cb7153dd1039540f5",
+  "scope": "Retain all 25 main slides, rewrite native speaker scripts for a ten-minute presentation, allocate most time to results and discussion, and remove appendix-only pages.",
+  "timing": {
+    "target_seconds": 600,
+    "allocated_seconds": 585,
+    "buffer_seconds": 15,
+    "assumed_spoken_words_per_minute": 125,
+    "main_slides": 25,
+    "reference_slides": 1,
+    "final_slides": 26,
+    "original_main_script_words": 3254,
+    "new_script_words": 1044,
+    "spoken_word_equivalents": 1057,
+    "timeline": [
+      {
+        "page": 1,
+        "slide_id": "nyu_01",
+        "start_seconds": 0,
+        "end_seconds": 8,
+        "allocated_seconds": 8,
+        "words": 12,
+        "spoken_word_equivalents": 14,
+        "script": "Our project asks how PPO clipping affects learning in visual robot manipulation.",
+        "visual_cue": "Introduce the research question; advance promptly."
+      },
+      {
+        "page": 2,
+        "slide_id": "nyu_02",
+        "start_seconds": 8,
+        "end_seconds": 28,
+        "allocated_seconds": 20,
+        "words": 34,
+        "spoken_word_equivalents": 34,
+        "script": "Both settings use the same architecture and budget. Opening success rises from about three to seventy-eight percent. These videos illustrate failed and successful behavior; the full curve shows that larger clips eventually hurt again.",
+        "visual_cue": "Let both GIFs play while speaking; point to the rates and then the curve."
+      },
+      {
+        "page": 3,
+        "slide_id": "nyu_03",
+        "start_seconds": 28,
+        "end_seconds": 43,
+        "allocated_seconds": 15,
+        "words": 28,
+        "spoken_word_equivalents": 28,
+        "script": "MuJoCo simulates physics, robosuite supplies the robot, and LIBERO defines the tasks. These dataset demonstrations show closing as a direct push, while opening requires approach, contact and pulling.",
+        "visual_cue": "Let the demonstration GIFs play while naming the two behaviors."
+      },
+      {
+        "page": 4,
+        "slide_id": "rubric_environment_choice",
+        "start_seconds": 43,
+        "end_seconds": 58,
+        "allocated_seconds": 15,
+        "words": 26,
+        "spoken_word_equivalents": 26,
+        "script": "We choose LIBERO for mature simulation, ready-built scenes, demonstrations, saved starts and official success checks. Its task collection lets us compare coordination demands under controlled evaluation.",
+        "visual_cue": "Emphasize controlled evaluation; leave the detailed list on screen."
+      },
+      {
+        "page": 5,
+        "slide_id": "rubric_mdp",
+        "start_seconds": 58,
+        "end_seconds": 73,
+        "allocated_seconds": 15,
+        "words": 29,
+        "spoken_word_equivalents": 29,
+        "script": "Simulator dynamics are deterministic given full state and action. Our policy uses images and robot measurements to output seven continuous commands. Training randomness comes from initialization and sampled interactions.",
+        "visual_cue": "Point to transition, observation and action; do not read the whole table."
+      },
+      {
+        "page": 6,
+        "slide_id": "nyu_04",
+        "start_seconds": 73,
+        "end_seconds": 88,
+        "allocated_seconds": 15,
+        "words": 29,
+        "spoken_word_equivalents": 29,
+        "script": "A frozen encoder processes both cameras. Trainable projections combine their features with robot measurements. Separate actor and critic networks predict actions and future reward, and both train the projections.",
+        "visual_cue": "Trace the diagram once from images to actor and critic."
+      },
+      {
+        "page": 7,
+        "slide_id": "nyu_05",
+        "start_seconds": 88,
+        "end_seconds": 108,
+        "allocated_seconds": 20,
+        "words": 36,
+        "spoken_word_equivalents": 36,
+        "script": "Closing rewards the gain in closing progress, minus a step penalty. Opening rewards the gain in opening progress, minus a step penalty, plus a discounted change in handle proximity. Official success checks whether the task finishes.",
+        "visual_cue": "Point to each task's complete reward; leave coefficients and thresholds on screen."
+      },
+      {
+        "page": 8,
+        "slide_id": "rubric_algorithm_choice",
+        "start_seconds": 108,
+        "end_seconds": 123,
+        "allocated_seconds": 15,
+        "words": 25,
+        "spoken_word_equivalents": 27,
+        "script": "PPO supports continuous actions and moderates repeated updates through clipping. This gives us an explicit parameter for studying how much policy change helps coordinated manipulation.",
+        "visual_cue": "State the algorithm choice and its connection to the research question."
+      },
+      {
+        "page": 9,
+        "slide_id": "align_ppo_loop",
+        "start_seconds": 123,
+        "end_seconds": 135,
+        "allocated_seconds": 12,
+        "words": 24,
+        "spoken_word_equivalents": 24,
+        "script": "We collect a rollout, estimate advantages and return targets, then repeatedly update actor and critic on that batch. The updated policy collects fresh experience.",
+        "visual_cue": "Follow the numbered loop; do not read the minibatch counts."
+      },
+      {
+        "page": 10,
+        "slide_id": "rubric_ppo_estimation",
+        "start_seconds": 135,
+        "end_seconds": 150,
+        "allocated_seconds": 15,
+        "words": 26,
+        "spoken_word_equivalents": 28,
+        "script": "The critic predicts future reward. GAE compares outcomes with critic predictions to estimate each action\u2019s advantage. The actor uses these advantages; the critic fits return targets.",
+        "visual_cue": "Explain the roles; do not read or derive the equations."
+      },
+      {
+        "page": 11,
+        "slide_id": "nyu_06",
+        "start_seconds": 150,
+        "end_seconds": 170,
+        "allocated_seconds": 20,
+        "words": 35,
+        "spoken_word_equivalents": 35,
+        "script": "The ratio compares current and rollout action probabilities. Clipping stops rewarding further increases for good actions above one plus epsilon, and decreases for poor actions below one minus epsilon. Smaller epsilon reaches these plateaus sooner.",
+        "visual_cue": "Point to the two plateaus; distinguish the positive and negative cases."
+      },
+      {
+        "page": 12,
+        "slide_id": "nyu_07",
+        "start_seconds": 170,
+        "end_seconds": 195,
+        "allocated_seconds": 25,
+        "words": 41,
+        "spoken_word_equivalents": 41,
+        "script": "Eight clips, two tasks and five seeds give eighty policies. Within each task, architecture, reward, budget and optimization settings stay fixed. Seeds change initialization, actions, starting states and minibatch order. Every policy is evaluated without updates on the same fifty starts.",
+        "visual_cue": "State the controlled comparison and evaluation protocol once."
+      },
+      {
+        "page": 13,
+        "slide_id": "nyu_heldout",
+        "start_seconds": 195,
+        "end_seconds": 210,
+        "allocated_seconds": 15,
+        "words": 29,
+        "spoken_word_equivalents": 29,
+        "script": "Training uses thirty starts and holds out twenty. Success is generally similar across both subsets: strong policies also handle unseen starts. We therefore focus on learning the task itself.",
+        "visual_cue": "Point to the similar columns, then move into the results."
+      },
+      {
+        "page": 14,
+        "slide_id": "add_finding_one",
+        "start_seconds": 210,
+        "end_seconds": 240,
+        "allocated_seconds": 30,
+        "words": 53,
+        "spoken_word_equivalents": 53,
+        "script": "Performance is not monotonic: both tasks have a strong middle region and weaker extremes. Opening has a sharp peak, while closing tolerates a wider range. This suggests a balance between reinforcing useful discoveries and maintaining the actions needed for complete behavior. We can examine that balance through the learning curves and policy diagnostics.",
+        "visual_cue": "Trace each success profile; pause on the different shapes."
+      },
+      {
+        "page": 15,
+        "slide_id": "add_small_clip",
+        "start_seconds": 240,
+        "end_seconds": 270,
+        "allocated_seconds": 30,
+        "words": 57,
+        "spoken_word_equivalents": 58,
+        "script": "At the smallest clip, opening stays at zero success until the final checkpoint. Wider small clips start learning earlier, and their KL curves show larger policy changes. Narrow clipping reinforces useful actions more conservatively. Because opening requires approach, contact and pulling to work together, slower improvement in these stages delays the complete behavior within our training budget.",
+        "visual_cue": "Point from the late success curve to the low-KL curve."
+      },
+      {
+        "page": 16,
+        "slide_id": "nyu_08",
+        "start_seconds": 270,
+        "end_seconds": 290,
+        "allocated_seconds": 20,
+        "words": 34,
+        "spoken_word_equivalents": 34,
+        "script": "The reward curves support this explanation. At the smallest clip, training and evaluation returns remain low; with a slightly wider clip, both improve. The policy turns more of its experience into useful drawer progress.",
+        "visual_cue": "Compare the two reward panels; avoid rereading all legends."
+      },
+      {
+        "page": 17,
+        "slide_id": "nyu_09",
+        "start_seconds": 290,
+        "end_seconds": 315,
+        "allocated_seconds": 25,
+        "words": 44,
+        "spoken_word_equivalents": 46,
+        "script": "Approximate KL measures policy change; clip fraction counts likelihood ratios outside the interval. The smaller clip has higher clip fraction but lower KL. Its narrower threshold is reached more often, while updates remain conservative. Reward and success tell us whether those updates actually help.",
+        "visual_cue": "Compare both diagnostics and link them to the preceding reward result."
+      },
+      {
+        "page": 18,
+        "slide_id": "nyu_large_finding",
+        "start_seconds": 315,
+        "end_seconds": 355,
+        "allocated_seconds": 40,
+        "words": 71,
+        "spoken_word_equivalents": 73,
+        "script": "At the largest clip, opening almost never succeeds, although the policy changes extensively. Final KL is roughly three, compared with about zero point zero three at the successful setting. Wide clipping allows strong reinforcement during repeated updates. The same network controls approach, contact and pulling, so aggressive updates can also alter preparation needed for later movements. High KL and persistently low success point to overly aggressive learning for this coordinated task.",
+        "visual_cue": "Point to near-zero success and then the large KL fluctuations. Allow a short pause before the interpretation."
+      },
+      {
+        "page": 19,
+        "slide_id": "nyu_task_finding",
+        "start_seconds": 355,
+        "end_seconds": 410,
+        "allocated_seconds": 55,
+        "words": 96,
+        "spoken_word_equivalents": 96,
+        "script": "The best observed clip is zero point five for closing, but zero point zero five for opening. An effective push can accomplish much of closing, so reinforcing it strongly can help. Opening needs approach, contact and pulling to cooperate. In recorded behavior, the robot first opens the drawer slightly, then repositions its hand to continue pulling. Gradual updates can preserve preparation while later actions improve. Consistent with this interpretation, the smaller clip produces strong opening across every seed, while the larger value leaves some seeds weak. These task settings therefore favor different scales of policy improvement.",
+        "visual_cue": "Compare the task curves, then explain the push-versus-coordination interpretation. Give this central finding time."
+      },
+      {
+        "page": 20,
+        "slide_id": "add_finding_three",
+        "start_seconds": 410,
+        "end_seconds": 450,
+        "allocated_seconds": 40,
+        "words": 73,
+        "spoken_word_equivalents": 73,
+        "script": "At clip zero point zero two five, four seeds learn strong policies and one fails every evaluation. The mean is seventy-seven point six percent, although those four strong runs alone average ninety-seven percent. At zero point zero five, every seed finishes near perfect success. Other intermediate settings also mix strong and weak policies, while the extreme opening settings are uniformly poor. Reliability therefore concerns whether a new training run consistently learns the task.",
+        "visual_cue": "Point to the failed seed at clip 0.025, then the consistently strong column at 0.05."
+      },
+      {
+        "page": 21,
+        "slide_id": "add_seed_paths",
+        "start_seconds": 450,
+        "end_seconds": 475,
+        "allocated_seconds": 25,
+        "words": 43,
+        "spoken_word_equivalents": 43,
+        "script": "One seed stays at zero throughout training, while all seeds eventually succeed at the stronger setting. Early initialization and action sampling produce different experiences. Updating the policy changes the next experience, which can amplify those differences. Clipping influences how strongly this feedback develops.",
+        "visual_cue": "Follow the failed trajectory and then the five converging trajectories."
+      },
+      {
+        "page": 22,
+        "slide_id": "add_budget",
+        "start_seconds": 475,
+        "end_seconds": 510,
+        "allocated_seconds": 35,
+        "words": 61,
+        "spoken_word_equivalents": 61,
+        "script": "Clip zero point five leads early, but zero point zero five finishes much higher. At the second checkpoint, success is roughly fifty-four versus six percent; by the end, roughly seventy-two versus almost one hundred. A wider interval can improve quickly, while gradual updates take longer to develop coordination. Early results would select a different clip. The intended training budget therefore matters.",
+        "visual_cue": "Point first to the early ranking, then to the final reversal."
+      },
+      {
+        "page": 23,
+        "slide_id": "add_partial_reward",
+        "start_seconds": 510,
+        "end_seconds": 545,
+        "allocated_seconds": 35,
+        "words": 64,
+        "spoken_word_equivalents": 64,
+        "script": "These episodes share the same seed and starting state. One succeeds in thirty-four actions; the other earns positive reward for substantial drawer progress but times out. Reward measures useful intermediate behavior, while official success measures completion. Aggregate returns can improve without raising success, while reliable completion also avoids long timeouts. We need both measures to understand what the policy learns and whether it finishes.",
+        "visual_cue": "Let the GIFs run during the explanation; point to the completed versus incomplete drawer."
+      },
+      {
+        "page": 24,
+        "slide_id": "align_limitations",
+        "start_seconds": 545,
+        "end_seconds": 565,
+        "allocated_seconds": 20,
+        "words": 36,
+        "spoken_word_equivalents": 38,
+        "script": "Our conclusions concern two task settings under fixed optimization choices and budgets. Five seeds and four checkpoints reveal broad trends. Broader tasks and physical robots require further evaluation; PPO still depends on exploration and critic accuracy.",
+        "visual_cue": "State the main scope and algorithm limitations without reading every bullet."
+      },
+      {
+        "page": 25,
+        "slide_id": "nyu_13",
+        "start_seconds": 565,
+        "end_seconds": 585,
+        "allocated_seconds": 20,
+        "words": 38,
+        "spoken_word_equivalents": 38,
+        "script": "Clipping performance is non-monotonic, the best observed value depends on the task, and average success can hide failed training runs. Choose clip using task completion and consistency across seeds, measured at the training budget you intend to use.",
+        "visual_cue": "Close on the recommendation; hold the conclusion slide before questions."
+      }
+    ],
+    "removed_slide_ids": [
+      "nyu_11",
+      "nyu_diagnostic_table",
+      "nyu_14",
+      "nyu_15",
+      "nyu_16",
+      "nyu_17",
+      "nyu_18",
+      "nyu_19",
+      "nyu_20",
+      "nyu_21",
+      "nyu_22"
+    ],
+    "estimated_speech_seconds": 507.4,
+    "time_within_schedule_for_pauses_and_media_seconds": 77.6,
+    "sections": [
+      {
+        "name": "Introduction, environment, method and protocol",
+        "pages": [
+          1,
+          13
+        ],
+        "seconds": 210
+      },
+      {
+        "name": "Results and discussion",
+        "pages": [
+          14,
+          23
+        ],
+        "seconds": 335
+      },
+      {
+        "name": "Limitations and conclusion",
+        "pages": [
+          24,
+          25
+        ],
+        "seconds": 40
+      },
+      {
+        "name": "Transition and delivery buffer",
+        "pages": [],
+        "seconds": 15
+      }
+    ]
+  },
+  "timing_method": "Estimated at 125 spoken words per minute, expanding acronyms and writing numbers as spoken. Each slide allocation includes brief pointing/pauses; GIFs play during narration. No audio rehearsal was performed.",
+  "preservation": {
+    "main_slides_preserved": 25,
+    "removed_appendix_pages": 11,
+    "reference_pages": 1,
+    "remaining_media_objects": 16,
+    "main_page_elements_identical": true,
+    "masters_and_layouts_unchanged": true,
+    "notes_match_planned_scripts": true,
+    "all_scripts_fit_allocations_at_125_wpm": true,
+    "revision": "xk0n2lxOIs9YJg"
+  },
+  "verification": {
+    "native_notes_match_planned_scripts": true,
+    "all_main_slides_in_original_order": true,
+    "main_page_elements_unchanged": true,
+    "native_media_objects_preserved_for_retained_pages": true,
+    "local_issue_checker_total": 0,
+    "pdf_page_count": 26,
+    "visually_reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "paper_text_figures_and_data_unchanged": true
+  },
+  "outputs_sha256": {
+    "presentation/google_slides.pdf": "7c24aabda04893838e8b36b664cd0469e82366f5b07d2d33092192120f498192",
+    "presentation/speaker_notes.md": "9f3719130a3eb180713db15ef60d8a6b1829d619cd78cc1f3d0347b93cdcd1ad",
+    "presentation/README.md": "b558efc0446dfa6b27030e33cd532497313bd05b91ff8cc912746938fe2ec225"
+  }
+}
