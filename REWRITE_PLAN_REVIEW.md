@@ -2,7 +2,7 @@
 
 Reviewed on 2026-12-06. Scope: the complete English report, including its abstract, main text, captions, and appendices.
 
-The review covered the research narrative, algorithm explanation, interpretation of results, evidence, writing, and page layout. The current report has 20 pages, including the focused algorithm section, expanded discussion, and dedicated Limitations section. Its PDF hash and numerical checks are recorded in [verification.json](evidence/verification.json).
+The review covered the research narrative, algorithm explanation, interpretation of results, evidence, writing, and page layout. The current report has 21 pages, including the focused algorithm section, expanded discussion, and dedicated Limitations section. Its PDF hash and numerical checks are recorded in [verification.json](evidence/verification.json).
 
 | Approved plan | Gap addressed in the rewrite | Final location and check |
 |---|---|---|
@@ -40,8 +40,8 @@ The discussion now has six subsections: non-monotonic performance, task-dependen
 
 ## Focused algorithm section
 
-The current Section 3 has four subsections: actor–critic policy, rollout and advantage estimation, PPO clipping, and optimization/diagnostics. It occupies pages 4–6, including the original architecture figure and a six-step algorithm; page 6 contains only the end of the method before the experimental setup begins. Body font size, margins, and the architecture asset are unchanged.
+The current Section 3 keeps its four-subsection explanation and original architecture figure unchanged on pages 4–5. Algorithm 1 now spans pages 6–7 with the complete mathematical procedure. The experimental setup begins on page 8. Body font size, margins, and the architecture asset are unchanged.
 
 The figure carries the model dimensions and parameter counts. The text retains the Gaussian policy, GAE and return target, likelihood ratio, complete clipped actor objective, joint loss, and diagnostic definitions. It explains positive/negative advantage saturation, the equal initial actor gradient, and how clip, learning rate, and epochs interact. Critic variance reduction and the GAE tradeoff remain in concise prose. Initialization, normalization, and diagnostic aggregation are consolidated in the existing implementation table.
 
-Layer-by-layer model equations, Gaussian density/entropy expansions, the baseline proof, GAE endpoint derivations, clipping derivative cases, and Adam derivations were removed from the report. Earlier equation-verification records remain historical evidence. Current content and page checks are in [algorithm_focus_review.json](evidence/algorithm_focus_review.json).
+The standalone algorithm includes explicit Gaussian likelihood and entropy, GAE boundary masks, advantage standardization, clipped actor loss, critic targets and loss, gradient clipping, and Adam updates. These formulas appear in the procedure box, while the concise explanation retains its focus on PPO clipping. A forced break before the conclusion was removed to avoid a mostly empty page after repagination; the conclusion text is unchanged. Current checks are in [algorithm_box_review.json](evidence/algorithm_box_review.json); earlier reviews remain historical evidence.

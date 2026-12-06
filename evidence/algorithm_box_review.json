@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-06",
+  "base_commit": "b4d66465ef88c7f3b56a48ec29d8526974d66087",
+  "request": "Preserve the concise method explanation and expand the standalone Algorithm box with complete equations and execution steps.",
+  "scope": [
+    "Replace the six-step summary with one detailed Algorithm 1 continued across two pages.",
+    "Remove only the forced page break before the unchanged conclusion to avoid a mostly empty page."
+  ],
+  "implementation_sources": [
+    "e84d1a4:src/ppo_report/run.py",
+    "e84d1a4:src/ppo_report/vision.py",
+    "e84d1a4:src/ppo_report/env.py",
+    "SB3 2.4.1 ppo.py, on_policy_algorithm.py, buffers.py, vec_normalize.py",
+    "evidence/implementation_check.json",
+    "data/protocol/a_close_seed2201.json"
+  ],
+  "formula_coverage": [
+    "state normalization and frozen visual encoding",
+    "Gaussian action sampling, bounded execution, and stored command likelihood",
+    "success/timeout/rollout boundary masks and GAE returns",
+    "per-minibatch sample-standard-deviation normalization",
+    "likelihood ratio and clipped actor objective",
+    "raw critic regression target, Gaussian entropy, and joint PPO loss",
+    "pre-update approximate KL and clip fraction",
+    "global L2 gradient clipping and bias-corrected Adam",
+    "final-epoch KL and all-epoch clip-fraction aggregation",
+    "checkpoint saving and deterministic 50-start success/return evaluation"
+  ],
+  "mathematical_checks": {
+    "sb3_version": "2.4.1",
+    "gaussian_log_density_and_entropy": "match SB3 diagonal Gaussian",
+    "piecewise_surrogate_and_log_ratio_derivative": {
+      "cases": 240,
+      "passed": true
+    },
+    "minibatch_advantage_standard_deviation": "sample SD with denominator B-1",
+    "gae_boundary_masks_and_timeout_reward_bootstrap": {
+      "passed": true,
+      "boundaries": [
+        "success within rollout",
+        "success at endpoint",
+        "timeout",
+        "continuing rollout endpoint"
+      ],
+      "max_absolute_error": 0.0
+    },
+    "global_gradient_norm_and_adam": {
+      "passed": true,
+      "optimizer_steps": 3
+    },
+    "training_update_counts": {
+      "transitions_per_rollout": 4096,
+      "minibatches_per_epoch": 8,
+      "optimizer_steps_per_rollout": 80,
+      "closing_rollouts": 61,
+      "opening_rollouts": 192,
+      "closing_optimizer_steps": 4880,
+      "opening_optimizer_steps": 15360
+    }
+  },
+  "preservation": {
+    "method_prose_unchanged": true,
+    "method_prose_sha256": "bd8444dc8ff0725cec068955a45e79453c88348f6d867210f751ca312fdf1a10",
+    "first_five_pdf_pages_pixel_identical": true,
+    "conclusion_text_unchanged": true,
+    "main_tex_author_unchanged": "Tianluo Zhang",
+    "data_figures_tables_scripts_slides_unchanged": true
+  },
+  "layout": {
+    "method_explanation_pages": [
+      4,
+      5
+    ],
+    "algorithm_pages": [
+      6,
+      7
+    ],
+    "same_algorithm_number_on_both_pages": 1,
+    "experimental_setup_start_page": 8,
+    "conclusion_and_references_page": 14,
+    "algorithm_font_pt": 10,
+    "all_pages_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "full_size_pages_inspected": [
+      6,
+      7,
+      14,
+      15
+    ],
+    "build_warnings": []
+  },
+  "pdf": {
+    "pages": 21,
+    "sha256": "da819548396c30dd4d2b1b32ed0bd51f92ec0137ca29136e23d864c48017f3e9"
+  },
+  "data_and_reference_checks": "evidence/verification.json"
+}

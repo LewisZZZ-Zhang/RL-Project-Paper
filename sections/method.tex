@@ -70,16 +70,4 @@ For $\ell_t=\log\rho_t$, the recorded diagnostics are
 \end{equation}
 Approximate KL measures divergence from the rollout policy to the current policy; clip fraction counts ratios outside the chosen interval. Reading them alongside success and reward connects policy updates to task learning. Algorithm~\ref{alg:ppo} summarizes the procedure.
 
-\begin{algorithm}[H]
-\caption{PPO for one task, clipping range, and seed}\label{alg:ppo}
-\fbox{\begin{minipage}{.94\linewidth}\small
-\begin{enumerate}[label=\arabic*.,leftmargin=1.8em,itemsep=2pt]
-\item Freeze the visual encoder; initialize the trainable policy and critic.
-\item Collect a rollout with eight workers, storing inputs, sampled commands, rewards, old log probabilities, and old values.
-\item Compute GAE advantages and return targets with the episode-boundary rules above.
-\item For ten shuffled passes, standardize each minibatch's advantages, recompute likelihood ratios and values, and minimize Eq.~\eqref{eq:ppo} using Adam and global gradient clipping.
-\item Record diagnostics and save scheduled checkpoints with normalization statistics. Repeat steps 2--5 to the training budget.
-\item Evaluate the saved mean policies on the 50 official starts using Section~\ref{sec:evaluation}'s protocol.
-\end{enumerate}
-\end{minipage}}
-\end{algorithm}
+\input{sections/ppo_algorithm}
