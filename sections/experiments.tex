@@ -1,10 +1,10 @@
 \section{Experimental setup}
 \subsection{Configurations and training}
-We train a separate policy for every task, clipping range, and seed: eight ranges, two tasks, and five seeds give 80 policies. Within each task, architecture, reward, and training budget stay fixed. Closing and opening use their respective scenes, rewards, and budgets. Preliminary runs on the training starts established these settings; the clipping sweep was extended sequentially with the settings held fixed.
+We train a separate policy for every task, clipping range, and seed: eight ranges, two tasks, and five seeds give 80 policies. Within each task, architecture, reward, and training budget stay fixed. Closing and opening use their respective scenes, rewards, and budgets. Preliminary runs on the training starts established these fixed settings.
 
 \begin{table}[H]
 \centering\small
-\caption{PPO configurations and training settings. Budgets count transitions across all environment workers.}
+\caption{PPO configurations and training settings. Budgets count environment interactions summed across the eight parallel simulations.}
 \label{tab:settings}
 \begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
 Parameter & Value\\\midrule
@@ -22,11 +22,11 @@ Value clipping / KL early stopping & Disabled / disabled\\
 
 Seeds 2201--2205 initialize the Python, NumPy, and PyTorch generators for trainable weights, Gaussian actions, and minibatch order. Environment worker $j$ uses $\texttt{seed}+j$ for resets and initial-state sampling. Runs with the same task and seed begin with identical policy weights across clip values. Their learned policies then determine subsequent training experience.
 
-Checkpoints follow complete PPO updates at closing steps 61,440/122,880/184,320/249,856 and opening steps 196,608/393,216/589,824/786,432.
+We save policy checkpoints after complete PPO updates at closing steps 61,440/\allowbreak122,880/\allowbreak184,320/\allowbreak249,856 and opening steps 196,608/\allowbreak393,216/\allowbreak589,824/\allowbreak786,432.
 
 \begin{samepage}
 \subsection{Evaluation and statistics}\label{sec:evaluation}
-Training samples official initial-state IDs 0--29 with replacement. After training, each of the four saved checkpoints is evaluated once on each of IDs 0--49, covering 30 training-pool starts and 20 held-out starts. Evaluation uses the clipped Gaussian mean, fixed environment seed 7, and frozen network and normalization parameters. Images follow the training preprocessing pipeline. Final scores come from the full-budget checkpoint.\par
+Each training episode randomly selects one of the 30 official initial states with IDs 0--29; states can be selected repeatedly. After training, each of the four saved checkpoints is evaluated once on each of IDs 0--49, covering 30 training-pool starts and 20 held-out starts. Evaluation uses the actor's mean action limited to $[-1,1]$, fixed environment seed 7, and frozen network and normalization parameters. Images follow the training preprocessing pipeline. Final scores use the policy saved at the end of training.\par
 \end{samepage}
 
-We measure official success and undiscounted episode return. For each seed, evaluation scores average over its 50 trials; held-out scores use the 20-start subset. Training returns are averaged within 16,384-step bins for each seed. Group statistics then give equal weight to the five seeds and report their mean and sample standard deviation (SD). Evaluation curves connect the four measured checkpoints. Appendix~\ref{app:split} contains the full result tables.
+We measure official success and episode return, the sum of rewards over one attempt without discounting. For each seed, evaluation scores average over its 50 trials; held-out scores use the 20-start subset. For training curves, we divide environment steps into intervals of 16,384 and average the returns of episodes completed in each interval, separately for each seed. Group statistics then give equal weight to the five seeds and report their mean and sample standard deviation (SD). Evaluation curves connect the four measured checkpoints. Appendix~\ref{app:split} contains the full result tables.

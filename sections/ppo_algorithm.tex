@@ -4,7 +4,7 @@
 \textbf{Input:} task reward, clip $\epsilon$, seed $s$, training budget $T$, checkpoint schedule.\par\smallskip
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\linewidth}{@{}r@{\quad}X@{}}
-1 & Seed RNGs with $s$; freeze the encoder; initialize $\theta$ and set $n=0$.\\
+1 & Set random seeds to $s$; freeze the encoder; initialize $\theta$ and set $n=0$.\\
 2 & \textbf{while} $n<T$ \textbf{do}\\
 3 & \hspace*{1em}$\theta_{\rm old}\leftarrow\theta$.\\
 4 & \hspace*{1em}Collect $8\times512$ transitions with $u_t\sim\pi_{\rm old}(\cdot\mid o_t)$; execute\\
@@ -25,6 +25,6 @@
 17 & Evaluate saved policies on all 50 official starts (Section~\ref{sec:evaluation}).\\
 \end{tabularx}
 \smallskip\par
-$\bar A_{\mathcal B}$ and $s_{\mathcal B}$ are the minibatch mean and sample SD. Rollout inputs, old log probabilities, and targets stay fixed during optimization.
+$\bar A_{\mathcal B}$ and $s_{\mathcal B}$ are the minibatch mean and sample standard deviation. Rollout inputs, old log probabilities, and targets stay fixed during optimization.
 \end{minipage}}
 \end{algorithm}

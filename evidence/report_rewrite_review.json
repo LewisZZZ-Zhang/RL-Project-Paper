@@ -5,7 +5,7 @@
   "plan_review": "REWRITE_PLAN_REVIEW.md",
   "pdf": {
     "pages": 20,
-    "sha256": "869b4a0487328b3812e5d2841d7c76d557fe7ab670a79e8f20faf208c975b42d"
+    "sha256": "79acc88dd46522c4d4d6af0955cf153abd38b79d6dbfdcb529b2a4dd43ab5134"
   },
   "review_rounds": [
     {
@@ -148,6 +148,29 @@
         "Removed repeated held-out commentary from later notes and the paper conclusion."
       ],
       "evidence": "evidence/heldout_placement_review.json"
+    },
+    {
+      "focus": "Expand and refocus the abstract around the research question and full discussion findings",
+      "base_commit": "21180d1f15dfae09d8fe2a29040a8f42b8b80558",
+      "changes": [
+        "Introduce the research question and contrasting task demands.",
+        "Describe evaluation on both training initial states and held-out initial states, together with comparable success.",
+        "Retain the three main findings: non-monotonic performance, task-dependent best observed clip, and training reliability.",
+        "Add budget-dependent ranking and the distinction between progress reward and task completion.",
+        "Summarize the discussion approach briefly and close with the practical clip-selection conclusion."
+      ],
+      "evidence": "evidence/abstract_revision_review.json"
+    },
+    {
+      "focus": "Apply the approved readability checklist: explain necessary terms at first use and replace abstract wording with concrete descriptions.",
+      "base_commit": "12b6a24a9fe0638a9c84348725fa6b3260385d0a",
+      "changes": [
+        "Introduction and environment: Describe official task-success checks directly. Expand MDP; define an episode and explain simulation initialization. Describe the eight robot-state values, end effector, and axis-angle orientation. Explain how OSC_POSE converts pose increments into motion. Explain drawer position units and direction, and each progress scale from 0 to 1. Explain approach shaping through gripper-handle distance and specify success/timeout handling.",
+        "Model and PPO: Explain visual projections and expand MLP. Describe seven learned standard deviations shared across observations. Describe the bounded mean action used during evaluation. Define rollouts and explain repeated optimization passes. Explain remaining-reward estimates, GAE, and the two boundary indicators. Explain critic return targets and standardized actor advantages; define minibatches. State which probability changes the actor loss continues to penalize. Identify the shared visual projections correctly; expand KL and SB3. Explain 4096 interactions, minibatches of 512, ten passes, and 80 updates. Replace RNGs with random seeds and spell out standard deviation in Algorithm 1.",
+        "Experimental setup: Remove the sequential-extension history while retaining preliminary-setting selection. Explain repeated random selection from the 30 training starts. Describe checkpoints as saved policies and the final policy as the end-of-training policy. Define undiscounted episode return and explain the 16384-step averaging intervals.",
+        "Discussion and limitations: Name approach, contact, and pulling when discussing coordinated actions and shared network updates. Describe reliability as learning successfully across training seeds. Remove the vague future-trajectory sentence. Describe interaction cost as actions per attempt and rename the subsection accordingly. Link seeds, checkpoints, and tested clip spacing to their respective estimation limits. Name the required physical reward measurements and camera/control errors."
+      ],
+      "evidence": "evidence/readability_revision_review.json"
     }
   ],
   "technical_checks": {
@@ -199,20 +222,28 @@
       20
     ],
     "full_size_pages_inspected": [
+      2,
+      3,
       4,
       5,
       6,
-      11,
-      12
+      7,
+      12,
+      16
     ],
     "final_changed_pages_reinspected": [
+      2,
+      3,
+      4,
+      5,
+      6,
       7,
       8,
       9,
       10,
       11,
       12,
-      13
+      16
     ],
     "portrait_pages": 20,
     "result_tables_separate_from_result_figures": true,
@@ -231,17 +262,17 @@
       5,
       6
     ],
-    "clipping_explanation_page": 5,
     "seed_count_comparison_pages": [
       10
     ],
-    "matched_episode_page": 11,
+    "matched_episode_page": 12,
     "conclusion_and_references_page": 13,
     "limitations_page": 12,
-    "detailed_latest_review": "evidence/heldout_placement_review.json",
+    "detailed_latest_review": "evidence/readability_revision_review.json",
     "method_explanation_pages": [
       4,
-      5
+      5,
+      6
     ],
     "algorithm_pages": [
       6
@@ -249,7 +280,11 @@
     "limitations_pages": [
       12
     ],
-    "initial_state_check_page": 7
+    "initial_state_check_page": 7,
+    "clipping_explanation_pages": [
+      5,
+      6
+    ]
   },
   "immutable_artifacts": {
     "data_figures_tables_scripts_slides_unchanged": true,
