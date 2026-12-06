@@ -36,7 +36,7 @@ Both cameras render $256\times256$ RGB. Images are rotated by $180^\circ$, bilin
 \end{figure}
 
 \subsection{Rewards and success conditions}\label{sec:rewards}
-Let $q_t$ be the drawer joint coordinate and $q_0$ its value after the settling actions. Each task uses continuous progress feedback and its own official completion condition.
+The drawer position at step $t$ is $q_t$; $q_0$ is its position before the robot begins the task. Each task uses continuous progress feedback and its own official completion condition.
 
 \paragraph{Closing reward.}
 Closing progress is the fraction of displacement from the initial position toward $q=0$. The full reward is
