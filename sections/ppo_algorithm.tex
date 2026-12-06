@@ -1,107 +1,30 @@
-\clearpage
 \begin{algorithm}[H]
-\caption{Complete visual PPO procedure: initialization, rollouts, and targets}\label{alg:ppo}
+\caption{Visual PPO for one task and clipping range}\label{alg:ppo}
 \fbox{\begin{minipage}{.94\linewidth}\small
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
-\setlength{\abovedisplayskip}{5pt}
-\setlength{\belowdisplayskip}{5pt}
-\textbf{Input.} Task reward $r_t$ from Eq.~\eqref{eq:close-reward} or \eqref{eq:open-reward}, clipping range $\epsilon$, seed $s$, task budget $T$ (Table~\ref{tab:settings}), and scheduled checkpoint set $\mathcal C$. Use $N_{\rm env}=8$, rollout length $L=512$, $N=N_{\rm env}L=4{,}096$, minibatch size $B=512$, $J=N/B=8$, and $E=10$ epochs. Set
-\[
- \gamma=0.99,\quad\lambda=0.95,\quad\alpha=3\!\times\!10^{-4},
- \quad c_V=0.5,\quad c_H=0,\quad g_{\max}=0.5.
-\]
-\textbf{1. Initialize.} Seed policy initialization, action sampling, and minibatch shuffling with $s$; seed worker $j$ with $s+j$, $j=0,\ldots,7$. Freeze the pretrained encoder $F_\omega$, including BatchNorm statistics. Initialize the shared projections, actor, and critic as in Figure~\ref{fig:architecture} and Table~\ref{tab:implementation}; collect their parameters and the seven log standard deviations $\zeta$ in $\theta$. Set $\zeta=0$, Adam moments $m=v=0$, optimizer counter $k=0$, and transition count $n=0$.
-
-\textbf{2. Prepare observations.} For each received observation, encode the two images and normalize the robot state using running mean $m_z$ and variance $v_z$:
-\[
- x^q=F_\omega(I^q),\quad q\in\{\text{agent},\text{wrist}\},\qquad
- \bar z=\clip\!\left(\frac{z-m_z}{\sqrt{v_z+10^{-8}}},-10,10\right),
- \quad \tilde o=(x^{\rm agent},x^{\rm wrist},\bar z).
-\]
-Update the state statistics during collection and cache each $\tilde o$. The trainable network maps this input to $\mu_\theta(\tilde o)$ and $V_\theta(\tilde o)$; $\sigma_j=\exp(\zeta_j)$. Use the same image preprocessing throughout training and evaluation.
-
-\textbf{3. While $n<T$, collect a fresh rollout.} Set $\theta_{\rm old}\leftarrow\theta$ and clear buffer $\mathcal D$. For $t=0,\ldots,L-1$ in each worker, sample a command, execute its bounded action, and record its old log probability:
-\begin{align*}
- \xi_t&\sim\mathcal N(0,I_7),\qquad
- u_t=\mu_{\rm old}(\tilde o_t)+\sigma_{\rm old}\odot\xi_t,
- \qquad a_t=\clip(u_t,-1,1),\\
- \ell_\theta(u,\tilde o)
- &=-\frac12\sum_{j=1}^{7}\left[
- \frac{(u_j-\mu_{\theta,j}(\tilde o))^2}{\exp(2\zeta_j)}
- +2\zeta_j+\log(2\pi)\right],\qquad
- \ell_t^{\rm old}=\ell_{\theta_{\rm old}}(u_t,\tilde o_t).
-\end{align*}
-Receive $r_t$, official-success indicator $d_t$, timeout indicator $\tau_t$, and successor observation $\tilde o_t^+$. Store $(\tilde o_t,u_t,r_t,\ell_t^{\rm old},v_t^{\rm old},d_t,\tau_t)$, where $v_t^{\rm old}=V_{\rm old}(\tilde o_t)$. Retain successor values for step 4, using the final pre-reset observation at episode boundaries. On success or the 400-action timeout, reset to a uniformly sampled official start in $\{0,\ldots,29\}$ and apply the ten settling steps. Use the same reset procedure to initialize each worker.
-
-\textbf{4. Compute GAE and critic targets, separately for each worker.} Set $\widehat A_L=0$. Traverse $t=L-1,\ldots,0$:
-\begin{align*}
- b_t&=1-d_t,\qquad
- c_t=\mathds{1}\{t<L-1\}(1-d_t)(1-\tau_t),\\
- \delta_t&=r_t+\gamma b_t V_{\rm old}(\tilde o_t^+)-v_t^{\rm old},\\
- \widehat A_t&=\delta_t+\gamma\lambda c_t\widehat A_{t+1},\qquad
- \widehat R_t=\widehat A_t+v_t^{\rm old}.
-\end{align*}
-At a timeout, bootstrap from the final pre-reset observation; at a continuing rollout endpoint, bootstrap from the next observation. Success gives zero bootstrap value. Keep cached inputs, old log probabilities, advantages, and targets fixed through the following optimization epochs.
+\textbf{Input:} task reward, clip $\epsilon$, seed $s$, training budget $T$, checkpoint schedule.\par\smallskip
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}r@{\quad}X@{}}
+1 & Seed RNGs with $s$; freeze the encoder; initialize $\theta$ and set $n=0$.\\
+2 & \textbf{while} $n<T$ \textbf{do}\\
+3 & \hspace*{1em}$\theta_{\rm old}\leftarrow\theta$.\\
+4 & \hspace*{1em}Collect $8\times512$ transitions with $u_t\sim\pi_{\rm old}(\cdot\mid o_t)$; execute\\
+  & \hspace*{1em}$a_t=\clip(u_t,-1,1)$. Store inputs, commands, rewards, old log probabilities,\\
+  & \hspace*{1em}old values, and episode boundaries.\\
+5 & \hspace*{1em}Compute GAE $\widehat A_t$ and $\widehat R_t=\widehat A_t+V_{\rm old}(o_t)$ using Eqs.~\eqref{eq:td-residual}--\eqref{eq:gae}.\\
+6 & \hspace*{1em}\textbf{for} epoch $=1,\ldots,10$ \textbf{do}\\
+7 & \hspace*{2em}\textbf{for each} shuffled minibatch $\mathcal B$ of 512 transitions \textbf{do}\\
+8 & \hspace*{3em}$\widetilde A_t\leftarrow(\widehat A_t-\bar A_{\mathcal B})/(s_{\mathcal B}+10^{-8})$.\\
+9 & \hspace*{3em}$\rho_t\leftarrow\exp[\log\pi_\theta(u_t\mid o_t)-\log\pi_{\rm old}(u_t\mid o_t)]$.\\
+10 & \hspace*{3em}$\mathcal L_\pi\leftarrow-\E_{\mathcal B}[\min(\rho_t\widetilde A_t,\clip(\rho_t,1-\epsilon,1+\epsilon)\widetilde A_t)]$.\\
+11 & \hspace*{3em}$\mathcal L_V\leftarrow\E_{\mathcal B}[(V_\theta(o_t)-\widehat R_t)^2]$.\\
+12 & \hspace*{3em}Take one Adam step on $\mathcal L_\pi+0.5\mathcal L_V$, clipping gradient norm at 0.5.\\
+13 & \hspace*{2em}\textbf{end for}\\
+14 & \hspace*{1em}\textbf{end for}\\
+15 & \hspace*{1em}$n\leftarrow n+4{,}096$; log diagnostics and save scheduled checkpoints.\\
+16 & \textbf{end while}\\
+17 & Evaluate saved policies on all 50 official starts (Section~\ref{sec:evaluation}).\\
+\end{tabularx}
+\smallskip\par
+$\bar A_{\mathcal B}$ and $s_{\mathcal B}$ are the minibatch mean and sample SD. Rollout inputs, old log probabilities, and targets stay fixed during optimization.
 \end{minipage}}
 \end{algorithm}
-
-\clearpage
-\begin{algorithm}[H]
-\caption*{\textbf{Algorithm~\ref*{alg:ppo}:} Complete visual PPO procedure (continued): optimization and evaluation}
-\fbox{\begin{minipage}{.94\linewidth}\small
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
-\setlength{\abovedisplayskip}{5pt}
-\setlength{\belowdisplayskip}{5pt}
-\textbf{5. Optimize the rollout.} For $e=1,\ldots,E$, randomly permute all $N$ transitions and split them into $J$ minibatches. For each minibatch $\mathcal B$ of size $B$, standardize its stored advantages and recompute the current values and log probabilities:
-\begin{align*}
- \bar A_{\mathcal B}&=\frac1B\sum_{i\in\mathcal B}\widehat A_i,\qquad
- s_{\mathcal B}=\sqrt{\frac1{B-1}\sum_{i\in\mathcal B}(\widehat A_i-\bar A_{\mathcal B})^2},
- \qquad\widetilde A_i=\frac{\widehat A_i-\bar A_{\mathcal B}}{s_{\mathcal B}+10^{-8}},\\
- \Delta\ell_i&=\ell_\theta(u_i,\tilde o_i)-\ell_i^{\rm old},\qquad
- \rho_i=\exp(\Delta\ell_i),\qquad V_i=V_\theta(\tilde o_i).
-\end{align*}
-\textbf{5a. Form the complete PPO loss.} With $H_\theta$ denoting the diagonal Gaussian's entropy, compute
-\begin{align*}
- \mathcal L_\pi&=-\frac1B\sum_{i\in\mathcal B}
- \min\!\left[\rho_i\widetilde A_i,
- \clip(\rho_i,1-\epsilon,1+\epsilon)\widetilde A_i\right],\\
- \mathcal L_V&=\frac1B\sum_{i\in\mathcal B}(V_i-\widehat R_i)^2,
- \qquad H_\theta=\sum_{j=1}^{7}\left[\zeta_j+\frac12\log(2\pi e)\right],\\
- \mathcal L&=\mathcal L_\pi+c_V\mathcal L_V-c_H H_\theta
-           =\mathcal L_\pi+0.5\mathcal L_V.
-\end{align*}
-\textbf{5b. Record minibatch diagnostics before the update.}
-\[
- K_{e,b}=\frac1B\sum_{i\in\mathcal B}\left[(\rho_i-1)-\Delta\ell_i\right],
- \qquad f_{e,b}=\frac1B\sum_{i\in\mathcal B}\mathds{1}\{|\rho_i-1|>\epsilon\}.
-\]
-\textbf{5c. Backpropagate, clip the global gradient, and apply Adam.} Clear previous gradients; differentiate through the shared projections and both heads, holding $F_\omega$ and rollout targets fixed. The actor loss also updates $\zeta$. Set $k\leftarrow k+1$ and compute
-\begin{align*}
- g_k&=\nabla_\theta\mathcal L,\qquad
- \bar g_k=g_k\min\!\left(1,\frac{g_{\max}}{\|g_k\|_2+10^{-6}}\right),\\
- m_k&=\beta_1m_{k-1}+(1-\beta_1)\bar g_k,\qquad
- v_k=\beta_2v_{k-1}+(1-\beta_2)\bar g_k^{\,2},\\
- \widehat m_k&=\frac{m_k}{1-\beta_1^k},\qquad
- \widehat v_k=\frac{v_k}{1-\beta_2^k},\qquad
- \theta\leftarrow\theta-\alpha\frac{\widehat m_k}{\sqrt{\widehat v_k}+10^{-5}},
- \qquad (\beta_1,\beta_2)=(0.9,0.999).
-\end{align*}
-Squares, roots, and division in Adam are elementwise. Retain its moments across minibatches and rollouts. Complete all $EJ=80$ updates.
-
-\textbf{6. Log and checkpoint; then repeat from step 3.} Set $n\leftarrow n+N$. Record SB3's final-epoch mean KL and all-epoch mean clip fraction:
-\[
- \widehat D_{\rm KL}=\frac1J\sum_{b=1}^J K_{E,b},\qquad
- f_{\rm clip}=\frac1{EJ}\sum_{e=1}^E\sum_{b=1}^J f_{e,b}.
-\]
-If $n\in\mathcal C$, save the policy, optimizer state, and observation-normalization statistics. Continue collection and optimization until $n=T$.
-
-\textbf{7. Evaluate every saved checkpoint after training.} Load its weights and normalization statistics and hold both fixed. Set the evaluation environment seed to 7. For each official start $i=0,\ldots,49$, apply the same settling and preprocessing, execute $a_t=\clip(\mu_\theta(\tilde o_t),-1,1)$, and stop at official success or 400 actions. Record success $S_i\in\{0,1\}$ and episode return $G_i=\sum_{t=0}^{H_i-1}r_{i,t}$, where $H_i$ is its executed length. Report
-\[
- \operatorname{Success}=\frac1{50}\sum_{i=0}^{49}S_i,\qquad
- \operatorname{Return}=\frac1{50}\sum_{i=0}^{49}G_i.
-\]
-\end{minipage}}
-\end{algorithm}
-\clearpage

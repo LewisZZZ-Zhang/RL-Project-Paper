@@ -1,11 +1,11 @@
 {
   "date": "2026-12-06",
   "base_commit": "ea3c3812a14561f02a41cb72fc4709546c9fcf95",
-  "scope": "English report rewrite with expanded discussion and limitations; two pages of concise method explanation followed by a complete two-page Algorithm box.",
+  "scope": "English report rewrite with expanded discussion and limitations; concise method explanation and a half-page PPO algorithm.",
   "plan_review": "REWRITE_PLAN_REVIEW.md",
   "pdf": {
-    "pages": 21,
-    "sha256": "da819548396c30dd4d2b1b32ed0bd51f92ec0137ca29136e23d864c48017f3e9"
+    "pages": 20,
+    "sha256": "41b87703dbabd963071f43cf9c1887a60534510e160113f701558618790ce4c9"
   },
   "review_rounds": [
     {
@@ -98,6 +98,17 @@
         "Verified the first five rendered PDF pages are pixel-identical to the previous version."
       ],
       "evidence": "evidence/algorithm_box_review.json"
+    },
+    {
+      "focus": "Paper-length PPO pseudocode",
+      "base_commit": "239d292ba808ecb0539fe07e5ed3452caad891f2",
+      "changes": [
+        "Replaced two pages of formula expansions with one 17-line numbered algorithm.",
+        "Retained GAE references, advantage standardization, likelihood ratio, clipped actor loss, critic loss, Adam update, checkpoints, and evaluation.",
+        "Removed Gaussian-density/entropy, normalizer, Adam-moment, and repeated evaluation expansions from the box.",
+        "Restored the conclusion page break to keep the conclusion and references together."
+      ],
+      "evidence": "evidence/algorithm_compact_review.json"
     }
   ],
   "technical_checks": {
@@ -113,7 +124,8 @@
       "evidence/algorithm_expansion_review.json",
       "evidence/algorithm_understanding_review.json",
       "evidence/algorithm_focus_review.json",
-      "evidence/algorithm_box_review.json"
+      "evidence/algorithm_box_review.json",
+      "evidence/algorithm_compact_review.json"
     ],
     "details": [
       "Full simulator state, deterministic transition, observations, action/controller and termination defined.",
@@ -145,24 +157,15 @@
       17,
       18,
       19,
-      20,
-      21
+      20
     ],
     "full_size_pages_inspected": [
       4,
       5,
       6,
-      7,
-      14,
-      15,
-      17
+      13
     ],
     "final_changed_pages_reinspected": [
-      1,
-      2,
-      3,
-      4,
-      5,
       6,
       7,
       8,
@@ -177,10 +180,9 @@
       17,
       18,
       19,
-      20,
-      21
+      20
     ],
-    "portrait_pages": 21,
+    "portrait_pages": 20,
     "result_tables_separate_from_result_figures": true,
     "complete_configuration_figures_in_order": [
       "Z",
@@ -195,28 +197,26 @@
     "method_pages": [
       4,
       5,
-      6,
-      7
+      6
     ],
     "clipping_explanation_page": 5,
     "seed_count_comparison_pages": [
-      11
+      9,
+      10
     ],
-    "matched_episode_page": 12,
-    "conclusion_and_references_page": 14,
-    "limitations_page": 13,
-    "detailed_latest_review": "evidence/algorithm_box_review.json",
+    "matched_episode_page": 11,
+    "conclusion_and_references_page": 13,
+    "limitations_page": 12,
+    "detailed_latest_review": "evidence/algorithm_compact_review.json",
     "method_explanation_pages": [
       4,
       5
     ],
     "algorithm_pages": [
-      6,
-      7
+      6
     ],
     "limitations_pages": [
-      13,
-      14
+      12
     ]
   },
   "immutable_artifacts": {

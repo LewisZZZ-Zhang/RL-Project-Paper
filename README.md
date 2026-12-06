@@ -40,7 +40,7 @@ EXPERIMENT_SOURCE.json  Locked experiment source commit
 
 Each `config_*.pdf` figure represents one configuration, with closing left and opening right, and reward/KL/clip-fraction rows. All eight complete configuration figures appear together in the appendix, ordered by clipping range. The main text develops the three findings, then examines training-budget effects, reward and completion, interaction cost, and held-out initial states. A dedicated Limitations section covers PPO's interaction, exploration, and estimation limits, followed by task scope, optimization context, statistical resolution, and physical transfer. The success profile and seed matrix compare all configurations separately.
 
-The concise method explanation occupies PDF pages 4–5. Four subsections cover the actor–critic policy, rollout/GAE, PPO clipping, and optimization/diagnostics. The architecture figure carries model dimensions; the text emphasizes how clipping regulates repeated updates and interacts with learning rate and epoch count. Algorithm 1 continues across pages 6–7 with the full collection, target, loss, optimizer, diagnostic, and evaluation formulas. See [algorithm_box_review.json](evidence/algorithm_box_review.json) for the current audit; earlier equation and design checks remain in the dated review records.
+The method explanation remains unchanged on PDF pages 4–5. Algorithm 1 is a 17-line pseudocode block occupying about half a page on page 6. It retains rollout collection, GAE targets, minibatch normalization, likelihood ratios, clipped actor loss, critic loss, and optimization loops. Supporting definitions remain in the text and implementation table. See [algorithm_compact_review.json](evidence/algorithm_compact_review.json).
 
 ## Build and verify
 

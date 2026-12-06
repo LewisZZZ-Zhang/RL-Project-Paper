@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-06",
+  "base_commit": "239d292ba808ecb0539fe07e5ed3452caad891f2",
+  "request": "Reduce the Algorithm box to conventional paper-length pseudocode while preserving the method explanation.",
+  "reference": {
+    "title": "Proximal Policy Optimization Algorithms",
+    "url": "https://arxiv.org/pdf/1707.06347#page=5",
+    "location": "Page 5, Algorithm 1",
+    "principle": "Separate objective/advantage definitions from a compact rollout-and-update loop."
+  },
+  "changes": [
+    "Replaced two pages of formula expansions with one 17-line numbered algorithm.",
+    "Retained GAE references, advantage standardization, likelihood ratio, clipped actor loss, critic loss, Adam update, checkpoints, and evaluation.",
+    "Removed Gaussian-density/entropy, normalizer, Adam-moment, and repeated evaluation expansions from the box.",
+    "Restored the conclusion page break to keep the conclusion and references together."
+  ],
+  "layout": {
+    "method_explanation_pages": [
+      4,
+      5
+    ],
+    "algorithm_page": 6,
+    "numbered_lines": 17,
+    "algorithm_frame_height_pt": 310.67,
+    "fraction_of_printable_page_height": 0.445,
+    "experimental_setup_start_page": 6,
+    "conclusion_and_references_page": 13,
+    "all_pages_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "full_size_pages_inspected": [
+      6,
+      13
+    ],
+    "font_pt": 10
+  },
+  "checks": {
+    "first_five_pages_pixel_identical": true,
+    "method_source_unchanged": true,
+    "data_figures_tables_scripts_slides_unchanged": true,
+    "build_warnings": [],
+    "verification": "evidence/verification.json"
+  },
+  "pdf": {
+    "pages": 20,
+    "sha256": "41b87703dbabd963071f43cf9c1887a60534510e160113f701558618790ce4c9"
+  }
+}
