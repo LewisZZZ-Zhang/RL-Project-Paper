@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-06",
+  "base_commit": "215703d85794bee5c2c12d130c4f981e43f676c2",
+  "request": "Connect the 20 held-out starting states to the reported results and generalization claim.",
+  "sources": [
+    "data/final_groups.csv",
+    "data/final_per_seed.csv",
+    "tables/initial_state_split.tex",
+    "sections/experiments.tex"
+  ],
+  "protocol": {
+    "training_ids": [
+      0,
+      29
+    ],
+    "heldout_ids": [
+      30,
+      49
+    ],
+    "all_50_evaluation_contains_both_subsets": true,
+    "seed_count": 5,
+    "all_50_weighting": "0.6 * train_pool_success + 0.4 * heldout_success"
+  },
+  "final_success_comparisons": [
+    {
+      "condition": "Z-close",
+      "clip": 0.01,
+      "train_success_pct": 66.66666666666666,
+      "heldout_success_pct": 66.0,
+      "heldout_minus_train_pp": -0.6666666666666599
+    },
+    {
+      "condition": "G-close",
+      "clip": 0.025,
+      "train_success_pct": 76.0,
+      "heldout_success_pct": 87.0,
+      "heldout_minus_train_pp": 10.999999999999998
+    },
+    {
+      "condition": "F-close",
+      "clip": 0.05,
+      "train_success_pct": 87.33333333333333,
+      "heldout_success_pct": 92.0,
+      "heldout_minus_train_pp": 4.666666666666675
+    },
+    {
+      "condition": "A-close",
+      "clip": 0.1,
+      "train_success_pct": 93.33333333333333,
+      "heldout_success_pct": 95.0,
+      "heldout_minus_train_pp": 1.6666666666666607
+    },
+    {
+      "condition": "B-close",
+      "clip": 0.2,
+      "train_success_pct": 96.0,
+      "heldout_success_pct": 95.0,
+      "heldout_minus_train_pp": -1.0000000000000009
+    },
+    {
+      "condition": "C-close",
+      "clip": 0.3,
+      "train_success_pct": 94.66666666666667,
+      "heldout_success_pct": 93.0,
+      "heldout_minus_train_pp": -1.6666666666666718
+    },
+    {
+      "condition": "E-close",
+      "clip": 0.5,
+      "train_success_pct": 97.33333333333334,
+      "heldout_success_pct": 98.0,
+      "heldout_minus_train_pp": 0.6666666666666599
+    },
+    {
+      "condition": "D-close",
+      "clip": 1.0,
+      "train_success_pct": 75.33333333333333,
+      "heldout_success_pct": 75.0,
+      "heldout_minus_train_pp": -0.33333333333332993
+    },
+    {
+      "condition": "Z-open",
+      "clip": 0.01,
+      "train_success_pct": 2.6666666666666665,
+      "heldout_success_pct": 4.0,
+      "heldout_minus_train_pp": 1.3333333333333335
+    },
+    {
+      "condition": "G-open",
+      "clip": 0.025,
+      "train_success_pct": 78.66666666666666,
+      "heldout_success_pct": 76.0,
+      "heldout_minus_train_pp": -2.6666666666666616
+    },
+    {
+      "condition": "F-open",
+      "clip": 0.05,
+      "train_success_pct": 99.33333333333333,
+      "heldout_success_pct": 100.0,
+      "heldout_minus_train_pp": 0.666666666666671
+    },
+    {
+      "condition": "A-open",
+      "clip": 0.1,
+      "train_success_pct": 92.0,
+      "heldout_success_pct": 91.0,
+      "heldout_minus_train_pp": -1.0000000000000009
+    },
+    {
+      "condition": "B-open",
+      "clip": 0.2,
+      "train_success_pct": 70.0,
+      "heldout_success_pct": 72.0,
+      "heldout_minus_train_pp": 2.0000000000000018
+    },
+    {
+      "condition": "C-open",
+      "clip": 0.3,
+      "train_success_pct": 71.33333333333334,
+      "heldout_success_pct": 70.0,
+      "heldout_minus_train_pp": -1.333333333333342
+    },
+    {
+      "condition": "E-open",
+      "clip": 0.5,
+      "train_success_pct": 72.66666666666667,
+      "heldout_success_pct": 70.0,
+      "heldout_minus_train_pp": -2.6666666666666727
+    },
+    {
+      "condition": "D-open",
+      "clip": 1.0,
+      "train_success_pct": 0.6666666666666666,
+      "heldout_success_pct": 0.0,
+      "heldout_minus_train_pp": -0.6666666666666666
+    }
+  ],
+  "summary": {
+    "settings_with_absolute_gap_at_most_2_7_pp": 14,
+    "total_settings": 16,
+    "other_two_have_higher_heldout_success": true,
+    "scope": "Generalization to unseen initial states within the same task scenes"
+  },
+  "changes": [
+    "Retitled Section 5.6 to Generalization across initial states and made its direct conclusion explicit.",
+    "Added the all-configuration comparison and retained the strongest-policy and failed-learning examples.",
+    "Added one sentence on successful-policy initial-state generalization to the conclusion."
+  ],
+  "checks": {
+    "only_pdf_pages_11_and_12_changed": true,
+    "unchanged_pages_pixel_identical": true,
+    "build_warnings": [],
+    "verification": "evidence/verification.json"
+  },
+  "pdf": {
+    "pages": 19,
+    "sha256": "34e1f54e1e6bf3302105cc1f5c241b9b657c8d460b79a1fb82b613806bc3a3b1"
+  }
+}

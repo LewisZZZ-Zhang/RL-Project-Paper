@@ -5,7 +5,7 @@
   "plan_review": "REWRITE_PLAN_REVIEW.md",
   "pdf": {
     "pages": 19,
-    "sha256": "018ef9c9e39299baaac862879106545df693787df702e1a8d642fbfb3388b43e"
+    "sha256": "34e1f54e1e6bf3302105cc1f5c241b9b657c8d460b79a1fb82b613806bc3a3b1"
   },
   "review_rounds": [
     {
@@ -119,6 +119,16 @@
         "Removed the forced page break before the unchanged conclusion."
       ],
       "evidence": "evidence/limitations_compact_review.json"
+    },
+    {
+      "focus": "Close the loop on the held-out initial-state split",
+      "base_commit": "215703d85794bee5c2c12d130c4f981e43f676c2",
+      "changes": [
+        "Retitled Section 5.6 to Generalization across initial states and made its direct conclusion explicit.",
+        "Added the all-configuration comparison and retained the strongest-policy and failed-learning examples.",
+        "Added one sentence on successful-policy initial-state generalization to the conclusion."
+      ],
+      "evidence": "evidence/heldout_generalization_review.json"
     }
   ],
   "technical_checks": {
@@ -172,9 +182,11 @@
       4,
       5,
       6,
+      11,
       12
     ],
     "final_changed_pages_reinspected": [
+      11,
       12
     ],
     "portrait_pages": 19,
@@ -202,7 +214,7 @@
     "matched_episode_page": 11,
     "conclusion_and_references_page": 12,
     "limitations_page": 12,
-    "detailed_latest_review": "evidence/limitations_compact_review.json",
+    "detailed_latest_review": "evidence/heldout_generalization_review.json",
     "method_explanation_pages": [
       4,
       5
