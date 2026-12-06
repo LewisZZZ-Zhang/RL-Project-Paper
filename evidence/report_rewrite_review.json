@@ -4,8 +4,8 @@
   "scope": "English report rewrite with expanded discussion, concise two-paragraph limitations, and a half-page PPO algorithm.",
   "plan_review": "REWRITE_PLAN_REVIEW.md",
   "pdf": {
-    "pages": 19,
-    "sha256": "c343cdea290fb86507d0b7d7f59f2161cd55f9cdfb07c0fb671bc0f870d54ea4"
+    "pages": 20,
+    "sha256": "869b4a0487328b3812e5d2841d7c76d557fe7ab670a79e8f20faf208c975b42d"
   },
   "review_rounds": [
     {
@@ -138,6 +138,16 @@
         "Retained the single summary sentence already present in the conclusion."
       ],
       "evidence": "evidence/heldout_generalization_review.json"
+    },
+    {
+      "focus": "Place the initial-state generalization check before the clipping discussion in the paper and Slides.",
+      "base_commit": "d8822a86e8739ae0e4f8dc1f9a9076b5a2569d2a",
+      "changes": [
+        "Moved the initial-state comparison to Section 5.1 and Slides page 8, before the clipping results.",
+        "Compared training-pool 30 directly with held-out 20 in Slides.",
+        "Removed repeated held-out commentary from later notes and the paper conclusion."
+      ],
+      "evidence": "evidence/heldout_placement_review.json"
     }
   ],
   "technical_checks": {
@@ -185,7 +195,8 @@
       16,
       17,
       18,
-      19
+      19,
+      20
     ],
     "full_size_pages_inspected": [
       4,
@@ -195,9 +206,15 @@
       12
     ],
     "final_changed_pages_reinspected": [
-      11
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
     ],
-    "portrait_pages": 19,
+    "portrait_pages": 20,
     "result_tables_separate_from_result_figures": true,
     "complete_configuration_figures_in_order": [
       "Z",
@@ -216,13 +233,12 @@
     ],
     "clipping_explanation_page": 5,
     "seed_count_comparison_pages": [
-      9,
       10
     ],
     "matched_episode_page": 11,
-    "conclusion_and_references_page": 12,
+    "conclusion_and_references_page": 13,
     "limitations_page": 12,
-    "detailed_latest_review": "evidence/heldout_generalization_review.json",
+    "detailed_latest_review": "evidence/heldout_placement_review.json",
     "method_explanation_pages": [
       4,
       5
@@ -232,7 +248,8 @@
     ],
     "limitations_pages": [
       12
-    ]
+    ],
+    "initial_state_check_page": 7
   },
   "immutable_artifacts": {
     "data_figures_tables_scripts_slides_unchanged": true,
@@ -240,7 +257,8 @@
     "added_references": [
       "liberorepo",
       "mujoco"
-    ]
+    ],
+    "native_slides_change": "Initial-state page moved and repeated commentary consolidated; media and geometry preserved."
   },
   "course_requirements_review": "REQUIREMENTS_CHECK.md",
   "verification": "evidence/verification.json",

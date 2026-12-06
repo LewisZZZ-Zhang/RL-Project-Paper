@@ -153,8 +153,8 @@
     "only_pdf_page_11_changed_in_wording_revision": true
   },
   "pdf": {
-    "pages": 19,
-    "sha256": "c343cdea290fb86507d0b7d7f59f2161cd55f9cdfb07c0fb671bc0f870d54ea4"
+    "pages": 20,
+    "sha256": "869b4a0487328b3812e5d2841d7c76d557fe7ab670a79e8f20faf208c975b42d"
   },
   "wording_revision": {
     "base_commit": "078008a3b0b8c452e56c350221b4f36b4ab30943",
@@ -169,5 +169,10 @@
     "changed_pdf_pages": [
       11
     ]
+  },
+  "placement_revision": {
+    "evidence": "evidence/heldout_placement_review.json",
+    "section": "5.1",
+    "slide_page": 8
   }
 }
