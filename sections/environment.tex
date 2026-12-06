@@ -19,7 +19,7 @@ The policy acts on two RGB images and eight proprioceptive features:
 \end{equation}
 The end-effector position $x_t^{\mathrm{eef}}$ and axis-angle orientation $\omega_t^{\mathrm{eef}}$ each have three components; $g_t$ contains the two gripper finger positions. These sensor observations provide a partial view of the simulator state, and the policy uses the current observation at each step.
 
-Both cameras render $256\times256$ RGB. Images are rotated by $180^\circ$, bilinearly resized to $224\times224$, and normalized with ImageNet statistics. Robot features use running training means and variances. The seven-dimensional action consists of three end-effector position increments, three orientation increments, and a gripper command. The \texttt{OSC\_POSE} controller executes bounded commands at 20\,Hz, with maximum commanded increments of 0.05\,m and 0.5\,rad.
+Both cameras render $256\times256$ RGB. Images are rotated by $180^\circ$, bilinearly resized to $224\times224$, and normalized with ImageNet statistics. Each of the eight robot-state features is standardized by subtracting its running mean and dividing by its running standard deviation. The statistics are updated during training rollouts and frozen during evaluation. The seven-dimensional action consists of three end-effector position increments, three orientation increments, and a gripper command. The \texttt{OSC\_POSE} controller executes bounded commands at 20\,Hz, with maximum commanded increments of 0.05\,m and 0.5\,rad.
 
 \begin{figure}[htbp]
 \centering
