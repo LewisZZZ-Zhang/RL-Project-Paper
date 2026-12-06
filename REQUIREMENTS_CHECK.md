@@ -6,7 +6,8 @@ Reviewed on 2026-12-06 against the repository copies of the [formal instructions
 
 | Requirement | Location in the rewritten report |
 |---|---|
-| Introduction and choice justification | Section 1 motivates clipping-range sensitivity and explains the choice of PPO and LIBERO using ready-built environments, demonstrations, official success predicates, saved starts, and contrasting task coordination demands. |
+| Environment choice justification | Section 1 has a dedicated **Environment choice justification** paragraph: LIBERO provides ready-built MuJoCo environments, demonstrations, robot sensors and objects, saved initial states, and official success checks. The following paragraph explains the contrasting coordination demands of drawer closing and opening. |
+| Algorithm choice justification | Section 1 has a dedicated **Algorithm choice justification** paragraph: PPO supports a stochastic continuous-action policy, and clipping moderates reinforcement during repeated updates. This motivates studying how update size affects learning in the two manipulation tasks. |
 | Environment definition and MDP | Section 2 defines the tasks, observations, actions, transition model, initial-state distribution, discount, rewards, and termination. It distinguishes deterministic simulator transitions from partial policy observations. |
 | Algorithm understanding and pseudocode | Section 3 explains the Gaussian policy, GAE, clipping behavior, and joint optimization. Algorithm 1 gives the complete control flow in 17 numbered steps, with explicit likelihood ratios and actor/critic losses; detailed definitions are in the surrounding text and implementation table. |
 | Fixed settings and hyperparameter comparison | Section 4 lists the eight clips, fixed PPO settings, task budgets, checkpoints, and five training seeds. Each task has a separate controlled comparison. |
