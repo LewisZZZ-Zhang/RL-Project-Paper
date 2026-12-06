@@ -1,11 +1,11 @@
 {
   "date": "2026-12-06",
   "base_commit": "ea3c3812a14561f02a41cb72fc4709546c9fcf95",
-  "scope": "Complete English report rewrite, followed by expanded environment/algorithm rationale, discussion, and a dedicated limitations section. The algorithm was subsequently expanded to include all implemented equations and update steps.",
+  "scope": "English report rewrite with expanded discussion and limitations; the current algorithm section is condensed to three occupied pages focused on PPO clipping.",
   "plan_review": "REWRITE_PLAN_REVIEW.md",
   "pdf": {
-    "pages": 24,
-    "sha256": "ebceb8e8f464a558e3cf431bce718dd53f06bd42fa4326ed806f24c2fcc0ab26"
+    "pages": 20,
+    "sha256": "7bd491cae85b5edc4970bd1b0fba631e0f3c858aa7a721ac0c2207b0be87d6ad"
   },
   "review_rounds": [
     {
@@ -77,6 +77,16 @@
         "Algorithmic limitations tied to results"
       ],
       "evidence": "evidence/algorithm_understanding_review.json"
+    },
+    {
+      "focus": "Condense the algorithm to 2\u20133 pages with PPO clipping as the focus",
+      "base_commit": "36cbe92c7dd848112d0cf48a831f9fd1314db57c",
+      "changes": [
+        "Reduced nine method subsections to four and seven occupied pages to three.",
+        "Removed repeated model details and general derivations; retained core algorithm mechanisms and pseudocode.",
+        "Preserved the latest Overleaf author change and all experimental results."
+      ],
+      "evidence": "evidence/algorithm_focus_review.json"
     }
   ],
   "technical_checks": {
@@ -90,7 +100,8 @@
       "data/final_per_seed.csv",
       "data/final_groups.csv",
       "evidence/algorithm_expansion_review.json",
-      "evidence/algorithm_understanding_review.json"
+      "evidence/algorithm_understanding_review.json",
+      "evidence/algorithm_focus_review.json"
     ],
     "details": [
       "Full simulator state, deterministic transition, observations, action/controller and termination defined.",
@@ -122,22 +133,19 @@
       17,
       18,
       19,
-      20,
-      21,
-      22,
-      23,
-      24
+      20
     ],
     "full_size_pages_inspected": [
+      4,
       5,
       6,
-      7,
-      8,
-      9,
-      10,
       16
     ],
     "final_changed_pages_reinspected": [
+      1,
+      2,
+      3,
+      4,
       5,
       6,
       7,
@@ -153,13 +161,9 @@
       17,
       18,
       19,
-      20,
-      21,
-      22,
-      23,
-      24
+      20
     ],
-    "portrait_pages": 24,
+    "portrait_pages": 20,
     "result_tables_separate_from_result_figures": true,
     "complete_configuration_figures_in_order": [
       "Z",
@@ -171,18 +175,20 @@
       "E",
       "D"
     ],
-    "clipping_explanation_pages": [
-      7,
-      8
+    "method_pages": [
+      4,
+      5,
+      6
     ],
+    "clipping_explanation_page": 5,
     "seed_count_comparison_pages": [
-      13,
-      14
+      9,
+      10
     ],
-    "matched_episode_page": 15,
-    "conclusion_and_references_page": 17,
-    "limitations_page": 16,
-    "detailed_latest_review": "evidence/algorithm_understanding_review.json"
+    "matched_episode_page": 11,
+    "conclusion_and_references_page": 13,
+    "limitations_page": 12,
+    "detailed_latest_review": "evidence/algorithm_focus_review.json"
   },
   "immutable_artifacts": {
     "data_figures_tables_scripts_slides_unchanged": true,

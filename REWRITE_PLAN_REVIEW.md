@@ -2,7 +2,7 @@
 
 Reviewed on 2026-12-06. Scope: the complete English report, including its abstract, main text, captions, and appendices.
 
-The review covered the research narrative, algorithm explanation, interpretation of results, evidence, writing, and page layout. The current report has 24 pages, including the complete algorithm section, expanded discussion, and dedicated Limitations section. Its PDF hash and numerical checks are recorded in [verification.json](evidence/verification.json).
+The review covered the research narrative, algorithm explanation, interpretation of results, evidence, writing, and page layout. The current report has 20 pages, including the focused algorithm section, expanded discussion, and dedicated Limitations section. Its PDF hash and numerical checks are recorded in [verification.json](evidence/verification.json).
 
 | Approved plan | Gap addressed in the rewrite | Final location and check |
 |---|---|---|
@@ -38,14 +38,10 @@ The follow-up revision adds the reasons for selecting LIBERO, PPO, and the two t
 
 The discussion now has six subsections: non-monotonic performance, task-dependent preferred clips, seed reliability, training-budget effects, reward/completion and interaction cost, and initial-state generalization. Interpretation is tied to the corresponding recorded outcomes. Section 6 collects algorithmic limitations and limitations concerning task/reward scope, optimization settings, sampling resolution, and physical transfer. New measurements and source checks are recorded in [discussion_expansion_review.json](evidence/discussion_expansion_review.json).
 
-## Complete algorithm expansion
+## Focused algorithm section
 
-Section 3 now contains nine subsections covering the visual representation, Gaussian policy, rollout collection, value targets and GAE, clipped actor objective, joint actor–critic loss, minibatch optimization, policy diagnostics, and complete pseudocode. Equations specify the actual implementation, including sampled versus executed commands, per-minibatch sample-SD normalization, success/timeout/rollout boundaries, entropy coefficient zero, shared projection gradients, and all optimizer settings. Diagnostic definitions appear once in Section 3.8.
+The current Section 3 has four subsections: actor–critic policy, rollout and advantage estimation, PPO clipping, and optimization/diagnostics. It occupies pages 4–6, including the original architecture figure and a six-step algorithm; page 6 contains only the end of the method before the experimental setup begins. Body font size, margins, and the architecture asset are unchanged.
 
-The Gaussian formulas, 240 clipping cases and their gradients, GAE boundary handling, and gradient-clipped Adam updates passed numerical checks against SB3 2.4.1 and PyTorch. The final PDF preserves the original results and figures; the method spans pages 4–10 with all equations and complete pseudocode. See [algorithm_expansion_review.json](evidence/algorithm_expansion_review.json).
+The figure carries the model dimensions and parameter counts. The text retains the Gaussian policy, GAE and return target, likelihood ratio, complete clipped actor objective, joint loss, and diagnostic definitions. It explains positive/negative advantage saturation, the equal initial actor gradient, and how clip, learning rate, and epochs interact. Critic variance reduction and the GAE tradeoff remain in concise prose. Initialization, normalization, and diagnostic aggregation are consolidated in the existing implementation table.
 
-## Algorithm understanding: design reasons and tradeoffs
-
-The report now explains why PPO alternates limited batch reuse with fresh interaction; why a value baseline preserves the expected policy gradient and can reduce variance; how GAE at lambda 0 and 1 connects short bootstrapped estimates to longer sampled returns; and how clipping range, learning rate, and epoch count jointly influence policy change. Section 3.5 explains why all positive clip values give the same first actor gradient when inputs, parameters, and the minibatch are fixed. Section 6 connects interaction, exploration, and estimation limits to the observed opening failures and seed variation.
-
-All eight clip values passed the equal-initial-gradient check. The GAE endpoint formulas passed 18 cases spanning successful termination, timeout, and rollout boundaries. The baseline identity was checked algebraically. See [algorithm_understanding_review.json](evidence/algorithm_understanding_review.json).
+Layer-by-layer model equations, Gaussian density/entropy expansions, the baseline proof, GAE endpoint derivations, clipping derivative cases, and Adam derivations were removed from the report. Earlier equation-verification records remain historical evidence. Current content and page checks are in [algorithm_focus_review.json](evidence/algorithm_focus_review.json).

@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-06",
+  "base_commit": "36cbe92c7dd848112d0cf48a831f9fd1314db57c",
+  "scope": "Condense the algorithm to the user-requested 2\u20133 pages, emphasizing PPO clipping.",
+  "preserved_remote_change": {
+    "author": "Tianluo Zhang",
+    "origin_commit": "36cbe92c7dd848112d0cf48a831f9fd1314db57c"
+  },
+  "length": {
+    "previous_method_pages": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "current_method_pages": [
+      4,
+      5,
+      6
+    ],
+    "page_6_method_content": "Six-step algorithm at the top, followed by experimental setup.",
+    "maximum_pages_requested": 3,
+    "passed": true,
+    "main_body_font_pt": 11,
+    "page_margins": "1 inch, unchanged",
+    "architecture_asset": "figures/actor_critic_architecture.pdf, unchanged"
+  },
+  "subsections": [
+    "Actor\u2013critic policy",
+    "Rollouts and advantage estimation",
+    "PPO clipping",
+    "Optimization and diagnostics"
+  ],
+  "retained": [
+    "Original architecture figure",
+    "Gaussian policy and sampled/executed command distinction",
+    "Fixed rollout references and fresh interaction",
+    "TD residual, GAE, raw critic targets and standardized actor advantages",
+    "Success/timeout/rollout boundary semantics",
+    "Critic variance reduction and GAE tradeoff",
+    "Full likelihood-ratio clipped actor objective",
+    "Positive/negative advantage saturation and corrective gradients",
+    "Equal first actor gradient under matched inputs and parameters",
+    "Clip/learning-rate/epoch interaction",
+    "Joint actor\u2013critic loss with entropy coefficient zero",
+    "Approximate KL and clip fraction",
+    "Complete six-step pseudocode"
+  ],
+  "removed": [
+    "Repeated dimensions and parameter counts in model prose",
+    "Layer-by-layer forward equations",
+    "Gaussian log-density and entropy expansions",
+    "Baseline integral proof",
+    "Expanded GAE and lambda endpoint derivations",
+    "Piecewise clipped objective and gradient formulas that repeat the prose",
+    "Adam and global-gradient-clipping algebra"
+  ],
+  "consolidated_in_existing_appendix_table": [
+    "Orthogonal initialization gains and biases",
+    "Initial Gaussian log standard deviations",
+    "Per-minibatch advantage normalization",
+    "Diagnostic aggregation across minibatches/epochs"
+  ],
+  "pdf": {
+    "pages": 20,
+    "sha256": "7bd491cae85b5edc4970bd1b0fba631e0f3c858aa7a721ac0c2207b0be87d6ad"
+  },
+  "visual_review": {
+    "all_pages_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "full_size_pages": [
+      4,
+      5,
+      6,
+      16
+    ],
+    "portrait_pages": 20,
+    "layout_warnings": []
+  },
+  "immutable_artifacts": {
+    "data_figures_tables_scripts_slides_unchanged": true,
+    "results_limitations_conclusion_unchanged": true
+  },
+  "artifact_verification": "evidence/verification.json",
+  "earlier_equation_checks": [
+    "evidence/algorithm_expansion_review.json",
+    "evidence/algorithm_understanding_review.json"
+  ]
+}

@@ -44,6 +44,10 @@ Reward scale & Raw task reward\\
 Controller & Fixed impedance; $k_p=150$; damping ratio 1; decoupled position/orientation control\\
 Controller interpolation & Disabled\\
 Encoder weights & \texttt{ResNet18\_Weights.IMAGENET1K\_V1}\\
+Trainable initialization & Orthogonal: gain $\sqrt{2}$ for projections/hidden layers, 0.01 for actor output, 1 for critic output; zero biases\\
+Gaussian exploration & Seven state-independent log standard deviations, initialized to 0\\
+Advantage normalization & Per-minibatch sample SD, denominator offset $10^{-8}$; raw GAE targets for the critic\\
+Diagnostic aggregation & Pre-update minibatch estimates; KL averaged over the final epoch, clip fraction over all epochs\\
 \bottomrule\end{tabularx}
 \end{table}
 
