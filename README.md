@@ -3,7 +3,7 @@
 The report studies **eight PPO clipping ranges across two tasks and five training seeds**. Each finding uses the relevant evidence from this 80-policy sweep: full success profiles, task and budget comparisons, seed outcomes, and policy-update diagnostics.
 
 - [Paper PDF](main.pdf) · [LaTeX entry](main.tex)
-- [Current Google Slides](https://docs.google.com/presentation/d/12PMG29gd-y77a7cBq7rskVNhFI4bm8u6NR42OR4XC6c/edit) — 21 main slides and 12 appendix slides, aligned with the current paper. [PDF snapshot](presentation/google_slides.pdf) · [Complete English speaker notes](presentation/speaker_notes.md) · [Page map](presentation/README.md). The native presentation retains the original looping GIFs.
+- [Current Google Slides](https://docs.google.com/presentation/d/12PMG29gd-y77a7cBq7rskVNhFI4bm8u6NR42OR4XC6c/edit) — 25 main slides and 12 appendix slides, aligned with the current paper. [PDF snapshot](presentation/google_slides.pdf) · [Complete English speaker notes](presentation/speaker_notes.md) · [Page map](presentation/README.md). The native presentation retains the original looping GIFs.
 - [Drive project folder](https://drive.google.com/drive/folders/1FWLJxks5JNp-_I1EoK-sp6FiZPwq3sLl) · [Videos and data](https://drive.google.com/drive/folders/1bF_iKhoGwwCN7MG7H-KFtqllSLuueLEH)
 - [Course requirements review](REQUIREMENTS_CHECK.md) · [Rewrite plan review](REWRITE_PLAN_REVIEW.md) · [Artifact verification](evidence/verification.json)
 
