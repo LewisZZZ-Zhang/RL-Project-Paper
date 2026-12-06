@@ -5,7 +5,7 @@
   "plan_review": "REWRITE_PLAN_REVIEW.md",
   "pdf": {
     "pages": 20,
-    "sha256": "869b4a0487328b3812e5d2841d7c76d557fe7ab670a79e8f20faf208c975b42d"
+    "sha256": "1041c1f1dafed36059c9cbb09b7b6cac6d6355bbc23692f1145cc892e384ce3a"
   },
   "review_rounds": [
     {
@@ -148,6 +148,18 @@
         "Removed repeated held-out commentary from later notes and the paper conclusion."
       ],
       "evidence": "evidence/heldout_placement_review.json"
+    },
+    {
+      "focus": "Expand and refocus the abstract around the research question and full discussion findings",
+      "base_commit": "21180d1f15dfae09d8fe2a29040a8f42b8b80558",
+      "changes": [
+        "Introduce the research question and contrasting task demands.",
+        "Describe evaluation on both training initial states and held-out initial states, together with comparable success.",
+        "Retain the three main findings: non-monotonic performance, task-dependent best observed clip, and training reliability.",
+        "Add budget-dependent ranking and the distinction between progress reward and task completion.",
+        "Summarize the discussion approach briefly and close with the practical clip-selection conclusion."
+      ],
+      "evidence": "evidence/abstract_revision_review.json"
     }
   ],
   "technical_checks": {
@@ -206,13 +218,7 @@
       12
     ],
     "final_changed_pages_reinspected": [
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13
+      1
     ],
     "portrait_pages": 20,
     "result_tables_separate_from_result_figures": true,
@@ -238,7 +244,7 @@
     "matched_episode_page": 11,
     "conclusion_and_references_page": 13,
     "limitations_page": 12,
-    "detailed_latest_review": "evidence/heldout_placement_review.json",
+    "detailed_latest_review": "evidence/abstract_revision_review.json",
     "method_explanation_pages": [
       4,
       5
