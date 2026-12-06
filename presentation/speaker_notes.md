@@ -196,7 +196,7 @@ The final clip fraction is only 8.5 percent. At epsilon one, its interval is zer
 We next compare the update settings preferred by the two tasks.
 
 BACKUP DETAILS
-The common KL axis retains the complete mean ± SD bands, including the earlier large spike at clip 1.0. Final logged values are five-seed means. The diagnostic table in the appendix reports the corresponding values together.
+The KL panel displays 0–10; values and uncertainty bands above 10 extend beyond the plotting area. Final logged values are five-seed means. The diagnostic table in the appendix reports the corresponding values together.
 
 SOURCES
 Paper Section 5.2; figures/discussion/large_updates.pdf; data/curves/D-open and F-open.

@@ -43,6 +43,9 @@ for mode in ['paper','slides']:
  for name,groups in [('small_updates',['Z','G','F']),('large_updates',['F','D'])]:
   fig,axs=plt.subplots(1,2,figsize=size,layout='constrained')
   for g in groups:success(axs[0],g);kl(axs[1],g,groups)
+  if name == 'large_updates':
+   # Display the requested 0--10 KL window; retain the original curves and SD bands.
+   axs[1].set_ylim(0,10);axs[1].set_yticks(np.arange(0,11,2))
   axs[0].set_title('Opening: evaluation success');axs[1].set_title('Opening: policy-update size')
   finish(fig,axs,name,mode)
  fig,axs=plt.subplots(1,2,figsize=size,layout='constrained')
