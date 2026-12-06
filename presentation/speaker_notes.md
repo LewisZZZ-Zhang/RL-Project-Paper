@@ -126,7 +126,7 @@ State the algorithm choice and its connection to the research question.
 SOURCES (not spoken)
 Paper Section 1, Algorithm choice justification; Section 3; Schulman et al., Proximal Policy Optimization Algorithms, 2017.
 
-## 9. PPO: the training algorithm
+## 9. Algorithm 1. Visual PPO-Clip
 
 TIMING
 02:03–02:15 · 12 seconds
@@ -135,7 +135,7 @@ SPEAKER SCRIPT
 We collect a rollout, estimate advantages and return targets, then repeatedly update actor and critic on that batch. The updated policy collects fresh experience.
 
 VISUAL CUE (not spoken)
-Follow the numbered loop; do not read the minibatch counts.
+Follow the outer collect–update loop; point to the purple clipped actor loss. Explain the flow without reading each pseudocode line.
 
 SOURCES (not spoken)
 Paper Section 3 and Algorithm 1; Section 4; Appendix B.

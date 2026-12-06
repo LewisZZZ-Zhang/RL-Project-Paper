@@ -3,6 +3,7 @@
 The [native Google Slides](https://docs.google.com/presentation/d/12PMG29gd-y77a7cBq7rskVNhFI4bm8u6NR42OR4XC6c) is the editable presentation. It contains **25 main slides and one reference page**. The 10-minute script gives most of the time to results and discussion; method pages explain the essential ideas briefly.
 
 - [PDF snapshot](google_slides.pdf)
+- [Algorithm-page verification](../evidence/slides_algorithm_revision_review.json)
 - [Timed English speaker notes](speaker_notes.md)
 - [Timing and preservation review](../evidence/slides_ten_minute_review.json)
 - [Earlier rubric coverage review](../evidence/slides_rubric_revision_review.json)
@@ -23,7 +24,7 @@ The planned page time totals **9:45**, plus **0:15** for delivery variation. Spe
 | 6 | Visual PPO actor–critic | 15 s | 1:13–1:28 |
 | 7 | Rewards for the two tasks | 20 s | 1:28–1:48 |
 | 8 | Why PPO? | 15 s | 1:48–2:03 |
-| 9 | PPO: the training algorithm | 12 s | 2:03–2:15 |
+| 9 | Algorithm 1. Visual PPO-Clip | 12 s | 2:03–2:15 |
 | 10 | From rewards to PPO updates | 15 s | 2:15–2:30 |
 | 11 | What does clipping change? | 20 s | 2:30–2:50 |
 | 12 | Eight clip values, 80 trained policies | 25 s | 2:50–3:15 |
@@ -49,7 +50,7 @@ The planned page time totals **9:45**, plus **0:15** for delivery variation. Spe
 | Environment: choice justification | Page 4 explains why LIBERO, MuJoCo simulation, saved starts, official success checks and contrasting drawer behaviors fit the study. |
 | Environment: definition | Pages 3 and 5–7 cover task demonstrations, the MDP, observations, continuous actions, model and separate reward definitions. |
 | Algorithm: choice justification | Page 8 connects continuous control and moderated policy updates to the clipping study. |
-| Algorithm: understanding | Pages 9–11 show the PPO loop, GAE, critic targets, joint loss and clipping for positive and negative advantages. The scripts explain these roles without reading the equations aloud. |
+| Algorithm: understanding | Page 9 presents Algorithm 1 with explicit rollout and minibatch loops, GAE, likelihood ratios, the clipped actor loss, value loss and Adam update. Pages 10–11 explain value/advantage estimation and clipping for positive and negative advantages. The scripts explain these roles without reading the equations aloud. |
 | Results: performance, interpretation and limitations | Pages 12–25 cover protocol, initial-state evaluation, the sweep, task and seed differences, diagnostics, budget effects, failure cases, limitations and conclusion. |
 | Presentation and paper: clarity and completeness | The presentation moves from problem and method to evidence and interpretation. The scripts include cumulative timings and visual cues. |
 | Code | Page 26 links the code and explains the SB3 reuse and project contributions in its notes. Code quality is assessed in the code repository. |
