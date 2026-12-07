@@ -60,3 +60,8 @@ Consolidated the abstract ending, introduction, task description, model/PPO expl
 ## 2026-12-07 — Restore choice justifications
 
 Restored both choice justifications verbatim from commit 43e9902, including the environment paragraph on the contrasting demands of drawer closing and opening. Preserved the shortened introduction opening and ending, the other front-section edits, and the removal of the duplicate task-observation figure. Moved the unchanged Algorithm 1 block to the end of Section 3.3 so it fits on page 5, avoiding a large gap introduced by the restored text. The rebuilt report has 18 portrait pages. Reviewed the restored introduction and full page contact sheet; all algorithm contents, formulas, figures, and experimental results are unchanged.
+
+
+## 2026-12-07 — Abstract compaction
+
+Shortened the abstract while explicitly retaining all three main findings: non-monotonic success, different best observed clips across tasks, and seed-dependent training reliability. Preserved the two peak success rates and the seen/held-out result. Removed detailed action sequences, checkpoint-ranking examples, and the reward/completion example from the abstract. Inspected the rendered cover; the text of PDF pages 2–18 matches the prior report exactly. All section files are unchanged, and compilation and report verification pass.

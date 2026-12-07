@@ -19,7 +19,7 @@
   "pdfs": {
     "main.pdf": {
       "pages": 18,
-      "sha256": "51dbb0b6355cae7622f5e22f6badfdf33a612cc5861f82803acdb996841e0aea"
+      "sha256": "1dfec07331a44d97c60b74f6f051c53b478c5ccabf347756350ba9cb51da7da9"
     }
   },
   "scope": "Integrity, arithmetic, source references, and readable PDF checks; visual review recorded separately; no statistical significance or actual presentation completion asserted."
