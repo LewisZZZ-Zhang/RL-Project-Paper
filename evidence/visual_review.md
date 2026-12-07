@@ -65,3 +65,8 @@ Restored both choice justifications verbatim from commit 43e9902, including the 
 ## 2026-12-07 — Abstract compaction
 
 Shortened the abstract while explicitly retaining all three main findings: non-monotonic success, different best observed clips across tasks, and seed-dependent training reliability. Preserved the two peak success rates and the seen/held-out result. Removed detailed action sequences, checkpoint-ranking examples, and the reward/completion example from the abstract. Inspected the rendered cover; the text of PDF pages 2–18 matches the prior report exactly. All section files are unchanged, and compilation and report verification pass.
+
+
+## 2026-12-07 — Appendix starts on page 11
+
+Added a page break after the references and an explicit Appendix heading. Section A, Complete numerical results, now begins on page 11, followed by the remaining numerical tables, implementation details, supplementary analyses, and all eight configuration figures. The references end on page 10. The document remains 18 portrait pages. Inspected pages 10–12; section source files, table data, figure assets, and equations are unchanged. Compilation, references, and numerical verification pass.
