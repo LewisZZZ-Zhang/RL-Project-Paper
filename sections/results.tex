@@ -64,8 +64,10 @@ The individual learning curves show how this variability develops (Fig.~\ref{fig
 \end{figure}
 
 \begin{samepage}
-\subsection{Reward and task completion}
-A matched opening example illustrates the distinction between progress and completion (Fig.~\ref{fig:failure}). With the same training seed and evaluation start, clip 0.1 succeeds in 34 actions with return $+0.896$. Clip 0.3 earns $+0.557$ for partial opening but reaches the 400-action timeout. Dense reward credits useful movement, while official success checks whether the drawer crosses the completion threshold. Together, these measures distinguish partial progress from a policy that reliably finishes the task.
+\subsection{Reward, completion, and episode length}
+Higher return does not necessarily mean a higher task success rate. Opening at clips 0.2 and 0.3 has identical mean success, 70.8\%, but mean returns of 0.490 and 0.579. Return combines drawer movement, approach shaping, and time spent, whereas success measures how often the drawer reaches the required opening position. These results show why return and success provide complementary information about the learned behavior.
+
+Figure~\ref{fig:failure} illustrates how partial opening contributes to return. Both policies were trained with seed 2201 and evaluated from held-out initial state 30. At clip 0.1, the robot completes the task in 34 actions with return $+0.896$. At clip 0.3, it opens the drawer 88.9\% of the distance needed for completion and earns $+0.557$, but reaches the 400-action timeout. The policy has learned to move the drawer, yet leaves the final part of the task unfinished.
 \par
 \end{samepage}
 
@@ -80,3 +82,5 @@ A matched opening example illustrates the distinction between progress and compl
 \caption{Final camera views from matched opening episodes, showing the external and wrist observations for each policy.}
 \label{fig:failure}
 \end{figure}
+
+Completion also affects the average number of actions per attempt (Table~\ref{tab:durations}). Opening at 0.05 averages 52.1 actions with 0.4\% timeouts, compared with 140.8 actions and 22.4\% timeouts at 0.025. Closing at 0.5 averages 43.5 actions, compared with 214.1 at 0.01. These means include 400-action timeouts, so reliable completion also reduces the average number of actions per attempt.

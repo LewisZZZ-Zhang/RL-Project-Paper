@@ -175,7 +175,7 @@
     "reliability": "All 80 seed outcomes and G/F seed trajectories",
     "small_clip_learning": "Z/G/F success and KL curves",
     "large_clip_learning": "F/D success and KL curves",
-    "reward_vs_completion": "A/C matched opening episodes",
+    "reward_vs_completion": "B/C aggregate returns at equal success, A/C matched opening episodes, and F/G opening plus E/Z closing action counts and timeouts",
     "task_specific_final_performance": "F/E final success for each task at its fixed budget, interpreted alongside coordination demands",
     "clipping_and_learning_dynamics": "F/E checkpoint curves and final KL explain stronger initial reinforcement versus more gradual policy improvement"
   }
