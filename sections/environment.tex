@@ -1,62 +1,51 @@
 \section{Tasks and problem formulation}
 \subsection{Environment and MDP}
-A Panda arm with a parallel gripper learns to close or open the top drawer of a cabinet in two LIBERO scenes (Fig.~\ref{fig:tasks}). LIBERO defines the tasks and initial states, robosuite supplies the robot and controller, and MuJoCo simulates the physics.
+A Panda arm with a parallel gripper performs two LIBERO-90 tasks. Their official language instructions and scene IDs are:
+\begin{itemize}
+\item \textbf{Closing:} ``close the top drawer of the cabinet'' (\texttt{KITCHEN\_SCENE10}).
+\item \textbf{Opening:} ``open the top drawer of the cabinet'' (\texttt{KITCHEN\_SCENE1}).
+\end{itemize}
+LIBERO defines the tasks and initial states, robosuite supplies the robot and controller, and MuJoCo simulates the physics. Full task identifiers appear in Appendix~\ref{app:reproduce}.
 
-The simulator defines a Markov decision process (MDP) $(\mathcal S,\mathcal A,P,r,\rho_0,\gamma)$. Its state $s_t$ contains robot and object configurations and velocities, controller state, and the initial drawer position $q_0$ used by the reward. For fixed task parameters, transitions are deterministic:
+The simulator is a Markov decision process (MDP) $(\mathcal S,\mathcal A,P,r,\rho_0,\gamma)$. Its state $s_t$ includes robot and object configurations and velocities, controller state, and the initial drawer position $q_0$ used by the reward. For fixed task parameters, transitions are deterministic:
 \begin{equation}
  s_{t+1}=f(s_t,a_t).
 \end{equation}
-Each episode is one task attempt. Its initial state is chosen uniformly from the training pool ($\rho_0$). After a brief initialization to stabilize the simulation, the policy takes up to 400 actions. Official success ends the episode; reaching the action limit causes a timeout. The learning objective is expected discounted return,
+Each episode samples an initial state from $\rho_0$, the uniform distribution over the training pool. After initialization, the policy acts until official success or a 400-action timeout. It maximizes expected discounted return,
 \begin{equation}
  J(\theta)=\E_{\pi_\theta}\left[\sum_{t\geq0}\gamma^t r_t\right],\qquad \gamma=0.99.
 \end{equation}
 
 \subsection{Observations and actions}\label{sec:observations}
-The policy acts on two RGB images and eight robot-state values:
+The policy uses the current external and wrist RGB images and eight robot-state values:
 \begin{equation}
  o_t=(I_t^{\mathrm{external}},I_t^{\mathrm{wrist}},z_t),\qquad
  z_t=[x_t^{\mathrm{eef}},\omega_t^{\mathrm{eef}},g_t]\in\mathbb R^8.
 \end{equation}
-The end effector is the gripper at the tip of the arm. Its position $x_t^{\mathrm{eef}}$ has three components. Its orientation $\omega_t^{\mathrm{eef}}$ is a three-dimensional axis-angle vector: the direction specifies the rotation axis and the length specifies the angle. The two gripper finger positions form $g_t$. The policy uses the current observation at each step.
+The robot vector contains the gripper's 3D position $x_t^{\mathrm{eef}}$, 3D axis-angle orientation $\omega_t^{\mathrm{eef}}$, and two finger positions $g_t$. The orientation vector's direction gives the rotation axis and its length gives the angle.
 
-Both cameras render $256\times256$ RGB. Images are rotated by $180^\circ$, bilinearly resized to $224\times224$, and normalized with ImageNet statistics. Each of the eight robot-state features is standardized by subtracting its running mean and dividing by its running standard deviation. The statistics are updated as training observations are collected and frozen during evaluation.
+Both cameras render $256\times256$ RGB images, which are rotated by $180^\circ$, bilinearly resized to $224\times224$, and normalized with ImageNet statistics. Each robot feature is standardized by subtracting its running training mean and dividing by its running standard deviation.
 
-The seven-dimensional action consists of three end-effector position increments, three orientation increments, and a gripper command. An operational-space controller (\texttt{OSC\_POSE}) converts these pose increments into robot motion at 20\,Hz, with maximum commanded increments of 0.05\,m and 0.5\,rad.
-
-\begin{figure}[htbp]
-\centering
-\begin{minipage}{.48\linewidth}\centering
-\includegraphics[width=\linewidth]{figures/close-start.png}\\[-1pt]
-\small Closing
-\end{minipage}\hfill
-\begin{minipage}{.48\linewidth}\centering
-\includegraphics[width=\linewidth]{figures/open-start.png}\\[-1pt]
-\small Opening
-\end{minipage}
-\caption{Camera observations in the two drawer tasks. Each pair contains the external view on the left and wrist view on the right.}
-\label{fig:tasks}
-\end{figure}
+The seven-dimensional action contains three end-effector position increments, three orientation increments, and a gripper command. The \texttt{OSC\_POSE} operational-space controller executes these at 20\,Hz, with maximum commanded increments of 0.05\,m and 0.5\,rad.
 
 \subsection{Rewards and success conditions}\label{sec:rewards}
-The drawer position at step $t$ is $q_t$; $q_0$ is its position before the robot begins the task. Position is measured in meters along the drawer's sliding axis, and pulling the drawer outward decreases $q_t$. Each task uses continuous progress feedback and its own official completion condition.
+Let $q_t$ be the drawer position in meters along its sliding axis and $q_0$ its position before the task begins. Pulling outward decreases $q_t$.
 
 \paragraph{Closing reward.}
-Each action earns reward for the additional distance it closes the drawer. Progress is 0 at the starting position, 0.5 halfway to closure, and 1 at the threshold, $q=0$:
+The reward credits additional closure and includes a per-action cost. Progress is 0 at the starting position and 1 at the closing threshold, $q=0$:
 \begin{align}
  p_t^{\mathrm{close}}&=\clip\left(\frac{q_t-q_0}{0-q_0},0,1\right),\label{eq:progress-close}\\
  r_t^{\mathrm{close}}&=(p_{t+1}^{\mathrm{close}}-p_t^{\mathrm{close}})-10^{-4}.
  \label{eq:close-reward}
 \end{align}
-For example, a push that raises progress from 40\% to 45\% earns $0.05-0.0001=0.0499$. Holding the drawer still earns $-0.0001$, and reversing progress incurs a larger penalty. The action cost favors faster completion. LIBERO declares success when $q>0$.
+A push that raises progress from 40\% to 45\% earns $0.05-0.0001=0.0499$. The action cost favors faster completion. Official success occurs when $q>0$.
 
 \paragraph{Opening reward.}
-The opening reward encourages reaching the handle and pulling outward. Progress is 0 at the start and 1 at the opening threshold, $q=-0.14$\,m:
+The reward combines opening progress, a per-action cost, and feedback for approaching the handle. Progress is 0 at the start and 1 at $q=-0.14$\,m:
 \begin{align}
  p_t^{\mathrm{open}}&=\clip\left(\frac{q_t-q_0}{-0.14\,\mathrm m-q_0},0,1\right),\label{eq:progress-open}\\
  r_t^{\mathrm{open}}&=(p_{t+1}^{\mathrm{open}}-p_t^{\mathrm{open}})-10^{-4}
              +0.25(\gamma\widetilde\Phi_{t+1}-\Phi_t),\label{eq:open-reward}\\
  \Phi_t&=\frac{1}{1+d_t/(0.10\,\mathrm m)}.
 \end{align}
-Here $d_t$ is the distance from the gripper's grasp center to the handle's center. The proximity score $\Phi_t$ rises as this distance shrinks, reaching 1 at the handle. With $\gamma=0.99$, an approach action from 20\,cm to 15\,cm contributes about $+0.0157$ from this term, even while the drawer stays still. Once the drawer moves, increasing opening progress from 40\% to 45\% contributes 0.05 from the progress term. Each action costs 0.0001; waiting at a fixed handle distance also makes the approach term negative.
-
-The discounted change in proximity is potential-based reward shaping~\cite{shaping}, scaled by 0.25. LIBERO declares success when $q<-0.14$\,m. We set $\widetilde\Phi_{t+1}=0$ on success; otherwise, including at a timeout, we compute it from the actual gripper--handle distance.
+Here $d_t$ is the distance between the gripper's grasp center and the handle's center. The proximity score $\Phi_t$ rises toward 1 as the gripper approaches. Its discounted change provides potential-based reward shaping~\cite{shaping}: approaching from 20\,cm to 15\,cm contributes about $+0.0157$, even while the drawer stays still. Each action costs 0.0001. Official success occurs when $q<-0.14$\,m; then $\widetilde\Phi_{t+1}=0$. Otherwise, including at a timeout, it is computed from the actual gripper--handle distance.

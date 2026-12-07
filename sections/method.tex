@@ -1,8 +1,6 @@
 \section{Model and PPO}\label{sec:method}
-PPO alternates between collecting a batch of experience, called a rollout, and updating an actor--critic policy. Our focus is how the clipping range regulates repeated updates on each batch.
-
 \subsection{Actor--critic policy}
-Figure~\ref{fig:architecture} specifies the model. A frozen ImageNet-pretrained ResNet-18~\cite{resnet} encodes both cameras. Trainable projection layers compress the image features, which are concatenated with the normalized robot state and passed to separate actor and critic multilayer perceptrons (MLPs). The actor predicts action means; the critic estimates discounted future reward. Both losses update the shared projection layers.
+A frozen ImageNet-pretrained ResNet-18~\cite{resnet} encodes both camera views (Fig.~\ref{fig:architecture}). Trainable projections compress the features, which are concatenated with normalized robot state. Separate actor and critic multilayer perceptrons (MLPs) produce action means and estimated return; both losses update the shared projections.
 
 \begin{figure}[!htbp]
 \centering\includegraphics[width=\linewidth]{figures/actor_critic_architecture.pdf}
@@ -10,48 +8,48 @@ Figure~\ref{fig:architecture} specifies the model. A frozen ImageNet-pretrained 
 \label{fig:architecture}
 \end{figure}
 
-The Gaussian policy learns seven standard deviations $\sigma$, one per action dimension, shared across all observations:
+With learned standard deviations $\sigma$ (one per action dimension), shared across observations, the Gaussian policy is
 \begin{equation}
  \pi_\theta(u\mid o)=\mathcal N\!\left(\mu_\theta(o),\operatorname{diag}(\sigma^2)\right),
  \qquad u_t\sim\pi_\theta(\cdot\mid o_t),\quad a_t=\clip(u_t,-1,1).
  \label{eq:gaussian-policy}
 \end{equation}
-Sampling provides exploration. PPO stores the sampled command $u_t$ and its log probability; the controller executes $a_t$. Evaluation uses the actor's mean action, limited to $[-1,1]$, with fixed weights and normalization. Initialization and preprocessing settings appear in Appendix~\ref{app:reproduce}.
+Training samples $u_t$ for exploration. PPO uses its log probability, while the controller executes the clipped command $a_t$.
 
 \subsection{Rollouts and advantage estimation}
-Each iteration collects experience with $\pi_{\mathrm{old}}$, keeping its stored log probabilities and value estimates fixed during optimization. PPO reuses this batch for several optimization passes, then collects a fresh rollout with the updated policy~\cite{ppo}.
+Each iteration collects a batch of experience (a rollout) with $\pi_{\mathrm{old}}$. PPO reuses it for multiple optimization passes (epochs), keeping old log probabilities and value estimates fixed, then collects a fresh rollout~\cite{ppo}.
 
-An advantage measures whether an action performs better or worse than expected. The critic provides a baseline that reduces gradient variance and estimates the remaining reward when a recorded trajectory ends before task completion. Generalized advantage estimation (GAE)~\cite{gae} computes
+The critic estimates remaining return and provides a baseline for advantages, which measure whether an action performs better or worse than expected. This baseline reduces variance in policy-gradient estimates. Generalized advantage estimation (GAE)~\cite{gae} computes
 \begin{align}
  \delta_t&=r_t+\gamma b_tV_{\mathrm{old}}(o_{t+1})-V_{\mathrm{old}}(o_t),\label{eq:td-residual}\\
  \widehat A_t&=\delta_t+\gamma\lambda c_t\widehat A_{t+1},\qquad
  \widehat R_t=\widehat A_t+V_{\mathrm{old}}(o_t).\label{eq:gae}
 \end{align}
-The indicator $b_t$ is zero on success, when no future reward remains, and one otherwise. At a timeout, the critic estimates the remaining reward from the final observation. The indicator $c_t$ is zero at episode or rollout boundaries and one otherwise, so advantage calculation stays within the same episode and collected batch.
+The temporal-difference residual $\delta_t$ compares reward plus the next value estimate with the current value; GAE accumulates these residuals. Here $b_t=0$ on success and 1 otherwise. At a timeout, the critic estimates remaining return from the final observation. The indicator $c_t=0$ at episode or rollout boundaries and 1 otherwise, keeping GAE recursion within each recorded episode.
 
-We use $\gamma=0.99$ and $\lambda=0.95$. Smaller $\lambda$ relies more on critic predictions, generally reducing variance while increasing sensitivity to value error; larger $\lambda$ uses more sampled future outcomes. This propagates credit from later drawer motion to preparatory actions. The critic fits the return target $\widehat R_t$. For each optimization step, we use a subset of the rollout called a minibatch; the actor uses advantages $\widetilde A_t$ standardized by their mean and standard deviation within that minibatch.
+GAE propagates later rewards to preparatory actions. Smaller $\lambda$ relies more on critic predictions, generally reducing variance while increasing sensitivity to value error; larger $\lambda$ uses more sampled outcomes. The critic learns to predict $\widehat R_t$. Each update uses a rollout subset, or minibatch; actor advantages $\widetilde A_t$ are standardized by their minibatch mean and standard deviation, reducing sensitivity to the scale of returns.
 
 \subsection{PPO clipping}
-The likelihood ratio compares a stored command under the current and rollout policies:
+The likelihood ratio compares a stored command under the current and rollout policies. It reweights sampled actions as their likelihood changes during optimization:
 \begin{equation}
  \rho_t(\theta)=\frac{\pi_\theta(u_t\mid o_t)}{\pi_{\mathrm{old}}(u_t\mid o_t)}.
  \label{eq:likelihood-ratio}
 \end{equation}
-An advantage-weighted update increases the probability of better-than-expected actions and decreases that of worse-than-expected actions. Repeatedly optimizing the same finite batch can strongly reinforce noisy estimates as the policy moves away from its rollout behavior. PPO-Clip~\cite{ppo} moderates this reinforcement through the actor loss
+PPO reinforces positive-advantage actions and reduces the likelihood of negative-advantage actions. Reusing a finite rollout can magnify errors in estimated advantages. The clipped objective moderates reinforcement as the policy changes~\cite{ppo}:
 \begin{equation}
  \boxed{\mathcal L_\pi(\theta)=-\E_t\!\left[
  \min\!\left(\rho_t\widetilde A_t,
  \clip(\rho_t,1-\epsilon,1+\epsilon)\widetilde A_t\right)\right].}
  \label{eq:actor-loss}
 \end{equation}
-Here $\E_t$ is the empirical minibatch average, and $\epsilon$ is the clipping range varied in our experiments. Its effect depends on the advantage sign:
+Here $\E_t$ is the empirical minibatch average, and $\epsilon$ is the clipping range varied in our experiments:
 \begin{itemize}[leftmargin=1.5em]
 \item $\widetilde A_t>0$: the sample's objective contribution plateaus once $\rho_t>1+\epsilon$.
 \item $\widetilde A_t<0$: it plateaus once $\rho_t<1-\epsilon$.
 \end{itemize}
-Thus the objective stops rewarding further favorable probability changes beyond the threshold. The loss continues to penalize decreasing the probability of positive-advantage actions or increasing that of negative-advantage actions. A smaller $\epsilon$ reaches the plateaus sooner; a larger value allows stronger reinforcement during repeated optimization.
+A smaller $\epsilon$ reaches these plateaus sooner. For positive advantages, decreasing the action likelihood is still penalized; for negative advantages, increasing it is still penalized.
 
-For matched parameters, data, and minibatches, the initial ratio is 1 and all positive clip values give the same first actor gradient. Their effects diverge as subsequent updates approach different thresholds. Learning rate scales each parameter step; the number of optimization passes determines how often the batch is reused. Together they influence how quickly ratios reach the clipping thresholds. Gradients from other samples and critic updates to the shared projection layers can move ratios beyond these thresholds. We measure the resulting policy change with approximate Kullback--Leibler (KL) divergence.
+For identical initial parameters and minibatches, $\rho_t=1$ and all positive clip values give the same first actor gradient. Later updates diverge as ratios approach the clipping thresholds. The learning rate scales each update; the epoch count controls how often the rollout is reused. Gradients from other samples and critic updates to shared projections can move ratios beyond the thresholds.
 
 \subsection{Optimization and diagnostics}\label{sec:diagnostics}
 We use Stable-Baselines3 (SB3) 2.4.1~\cite{sb3,sb3code} to jointly minimize
@@ -60,14 +58,15 @@ We use Stable-Baselines3 (SB3) 2.4.1~\cite{sb3,sb3code} to jointly minimize
              +0.5\,\E_t\!\left[(V_\theta(o_t)-\widehat R_t)^2\right].
  \label{eq:ppo}
 \end{equation}
-The entropy coefficient is zero. Each rollout contains 4,096 environment interactions. We split it into minibatches of 512 and make ten passes (epochs) through the batch, giving 80 Adam updates. Table~\ref{tab:settings} lists the fixed optimization settings.
+The entropy coefficient is zero; Table~\ref{tab:settings} specifies the remaining optimization settings.
 
-For $\ell_t=\log\rho_t$, the recorded diagnostics are
+Algorithm~\ref{alg:ppo} summarizes training.
+\input{sections/ppo_algorithm}
+
+We record approximate Kullback--Leibler (KL) divergence and clip fraction. For $\ell_t=\log\rho_t$,
 \begin{equation}
  \widehat D_{\mathrm{KL}}=\E_t[(e^{\ell_t}-1)-\ell_t],
  \qquad f_{\mathrm{clip}}=\E_t[\mathds{1}\{|\rho_t-1|>\epsilon\}].
  \label{eq:diagnostics}
 \end{equation}
-Approximate KL measures divergence from the rollout policy to the current policy; clip fraction counts ratios outside the chosen interval. Reading them alongside success and reward connects policy updates to task learning. Algorithm~\ref{alg:ppo} summarizes the procedure.
-
-\input{sections/ppo_algorithm}
+KL measures divergence from the rollout policy to the current policy; clip fraction counts ratios outside the chosen interval.

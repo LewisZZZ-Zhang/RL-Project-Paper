@@ -1,16 +1,16 @@
 # Paper requirements review
 
-Reviewed on 2026-12-06 against the repository copies of the [formal instructions](data/course_requirements/RL_Fall_2026_Final_Project_Instructions.md) and [classroom notes](data/course_requirements/FinalProject-20260103.md).
+Reviewed on 2026-12-07 against the repository copies of the [formal instructions](data/course_requirements/RL_Fall_2026_Final_Project_Instructions.md) and [classroom notes](data/course_requirements/FinalProject-20260103.md).
 
 ## Content coverage
 
 | Requirement | Location in the rewritten report |
 |---|---|
-| Environment choice justification | Section 1 has a dedicated **Environment choice justification** paragraph: LIBERO provides ready-built MuJoCo environments, demonstrations, robot sensors and objects, saved initial states, and official success checks. The following paragraph explains the contrasting coordination demands of drawer closing and opening. |
+| Environment choice justification | Section 1 has a dedicated **Environment choice justification** paragraph: LIBERO provides ready-built MuJoCo environments, demonstrations, robot sensors and objects, saved initial states, and official success checks. It also explains the contrasting coordination demands of drawer closing and opening. |
 | Algorithm choice justification | Section 1 has a dedicated **Algorithm choice justification** paragraph: PPO supports a stochastic continuous-action policy, and clipping moderates reinforcement during repeated updates. This motivates studying how update size affects learning in the two manipulation tasks. |
-| Environment definition and MDP | Section 2 defines the tasks, observations, actions, transition model, initial-state distribution, discount, rewards, and termination. It distinguishes deterministic simulator transitions from partial policy observations. |
+| Environment definition and MDP | Section 2 defines the tasks, observations, actions, transition model, initial-state distribution, discount, rewards, and termination. It states the deterministic simulator transitions and separately defines the camera and robot-state observations available to the policy. |
 | Algorithm understanding and pseudocode | Section 3 explains the Gaussian policy, GAE, clipping behavior, and joint optimization. Algorithm 1 gives the complete control flow in 17 numbered steps, with explicit likelihood ratios and actor/critic losses; detailed definitions are in the surrounding text and implementation table. |
-| Fixed settings and hyperparameter comparison | Section 4 lists the eight clips, fixed PPO settings, task budgets, checkpoints, and five training seeds. Each task has a separate controlled comparison. |
+| Fixed settings and hyperparameter comparison | Section 4 lists the eight clips, fixed PPO settings, task budgets, and five training seeds; Appendix B lists the four exact checkpoint steps for each task. Each task has a separate controlled comparison. |
 | Mean and standard deviation over at least five training runs | Five seeds are used for every task/configuration. Section 4 defines aggregation; result tables and curve bands report sample SD across seeds. |
 | Training and test reward together | Appendix C has all eight configuration figures. Each task's reward panel includes training, all-50-start evaluation, and the held-out 20-start subset. |
 | Two sanity-check plots per configuration | Each task/configuration has approximate-KL and clip-fraction panels. Section 3.4 defines them; Appendix B records their aggregation, and Section 5 interprets them alongside performance. |
@@ -35,4 +35,4 @@ The expanded algorithm equations were checked against the pinned project source 
 
 The algorithm-understanding follow-up adds design reasoning beside the equations and links algorithmic limitations to the recorded failures. The baseline identity, GAE endpoint formulas, and identical initial actor gradients across clip values are reviewed in [algorithm_understanding_review.json](evidence/algorithm_understanding_review.json).
 
-The method explanation remains unchanged on PDF pages 4–5. Algorithm 1 is a 17-line pseudocode block occupying about half a page on page 6. It retains rollout collection, GAE targets, minibatch normalization, likelihood ratios, clipped actor loss, critic loss, and optimization loops. Supporting definitions remain in the text and implementation table. See [algorithm_compact_review.json](evidence/algorithm_compact_review.json).
+The front-section revision consolidates repeated prose while preserving all 15 numbered equations and the complete 17-line Algorithm 1. Environment and algorithm choice justifications remain separate paragraphs. The rewards retain separate formulas, success conditions, and intuitive examples. Section 2 gives the official task instructions and scene identifiers, replacing the repeated camera-observation figure. Exact checkpoint steps and training-curve aggregation appear in Appendix B. The report has 17 portrait pages; all numerical and reference checks pass. See [front_compaction_review.json](evidence/front_compaction_review.json).

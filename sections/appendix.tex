@@ -63,6 +63,9 @@ Diagnostic aggregation & Pre-update minibatch estimates; KL averaged over the fi
 \end{longtable}
 \endgroup
 
+\paragraph{Checkpoints and curve aggregation.}
+Checkpoints follow complete PPO updates at closing steps 61,440/\allowbreak122,880/\allowbreak184,320/\allowbreak249,856 and opening steps 196,608/\allowbreak393,216/\allowbreak589,824/\allowbreak786,432. For training curves, we divide environment steps into intervals of 16,384 and average the returns of episodes completed in each interval, separately for each seed. Group curves report mean and sample SD across the five seed averages.
+
 The \href{https://github.com/LewisZZZ-Zhang/rl_project/tree/submission-eight-clips}{code repository} provides training configurations and reproduction instructions. The \href{https://github.com/LewisZZZ-Zhang/RL-Project-Paper}{report repository} provides result tables, curve data, figures, and build scripts. Experiment evidence is pinned to commit \texttt{e84d1a44279f38d11151849c128e2501aa28daee}.
 
 \paragraph{Code and assistance.}

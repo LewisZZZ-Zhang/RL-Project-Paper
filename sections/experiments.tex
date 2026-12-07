@@ -1,6 +1,6 @@
 \section{Experimental setup}
 \subsection{Configurations and training}
-We train a separate policy for every task, clipping range, and seed: eight ranges, two tasks, and five seeds give 80 policies. Within each task, architecture, reward, and training budget stay fixed. Closing and opening use their respective scenes, rewards, and budgets. Preliminary runs on the training starts established these fixed settings.
+Eight clips, two tasks, and five seeds give 80 separately trained policies. Within each task, architecture, reward, and budget remain fixed at settings chosen using training starts (Table~\ref{tab:settings}).
 
 \begin{table}[!htbp]
 \centering\small
@@ -20,11 +20,11 @@ Value clipping / KL early stopping & Disabled / disabled\\
 \bottomrule\end{tabularx}
 \end{table}
 
-Seeds 2201--2205 initialize the Python, NumPy, and PyTorch generators for trainable weights, Gaussian actions, and minibatch order. Environment worker $j$ uses $\texttt{seed}+j$ for resets and initial-state sampling. Runs with the same task and seed begin with identical policy weights across clip values. Their learned policies then determine subsequent training experience.
+Seeds 2201--2205 initialize the Python, NumPy, and PyTorch generators for weights, Gaussian actions, and minibatch order. Environment worker $j$ uses $\texttt{seed}+j$ for resets and initial-state sampling. Runs with the same task and seed begin with identical weights across clip values.
 
-We save policy checkpoints after complete PPO updates at closing steps 61,440/\allowbreak122,880/\allowbreak184,320/\allowbreak249,856 and opening steps 196,608/\allowbreak393,216/\allowbreak589,824/\allowbreak786,432.
+We evaluate four checkpoints per run, including the final policy; Appendix~\ref{app:reproduce} lists their exact steps.
 
 \subsection{Evaluation and statistics}\label{sec:evaluation}
-Each training episode randomly selects one of the 30 official initial states with IDs 0--29; states can be selected repeatedly. After training, each of the four saved checkpoints is evaluated once on each of IDs 0--49, covering 30 training-pool starts and 20 held-out starts. Evaluation uses the actor's mean action limited to $[-1,1]$, fixed environment seed 7, and frozen network and normalization parameters. Images follow the training preprocessing pipeline. Final scores use the policy saved at the end of training.\par
+Each training episode independently samples one of the 30 official initial states, IDs 0--29. Each saved checkpoint is evaluated once on all 50 states, IDs 0--49, including 20 held-out starts. Evaluation uses the actor's mean action clipped to $[-1,1]$, environment seed 7, frozen network and normalization parameters, and the training image preprocessing. Final scores use the policy saved at training's end.
 
-We measure official success and episode return, the sum of rewards over one attempt without discounting. For each seed, evaluation scores average over its 50 trials; held-out scores use the 20-start subset. For training curves, we divide environment steps into intervals of 16,384 and average the returns of episodes completed in each interval, separately for each seed. Group statistics then give equal weight to the five seeds and report their mean and sample standard deviation (SD). Evaluation curves connect the four measured checkpoints. Appendix~\ref{app:split} contains the full result tables.
+We report official success and undiscounted return (the sum of rewards in an attempt). Each seed's metrics average over its 50 trials; held-out metrics use the 20-start subset. Group results report mean and sample standard deviation (SD) across five equally weighted seeds. Evaluation curves connect the four checkpoints; training-curve aggregation is specified in Appendix~\ref{app:reproduce}.

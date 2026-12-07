@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-07",
+  "base_commit": "43e99024f982b3c6f97a44519581066a61d177d8",
+  "scope": "Paper front sections; remove duplicated task-observation figure and state official instructions in text",
+  "changes": [
+    "Consolidate repeated motivation, model, PPO, and evaluation explanations",
+    "Preserve separate environment and algorithm justifications",
+    "Preserve independent complete rewards with intuitive examples",
+    "Move exact checkpoint steps and training-curve aggregation to Appendix B",
+    "Replace task-observation figure with official instructions and scene IDs",
+    "Place the unchanged algorithm immediately after the joint loss within Section 3.4"
+  ],
+  "official_tasks": [
+    {
+      "commit": "f78abd68ee283de9f9be3c8f7e2a9ad60246e95c",
+      "path": "libero/libero/bddl_files/libero_90/KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet.bddl",
+      "language_instruction": "close the top drawer of the cabinet",
+      "source_sha256": "a0824cbe6b3146c00984f5a01307a3e39aac9ddc434ee4ff040b5536a0c48bbc"
+    },
+    {
+      "commit": "f78abd68ee283de9f9be3c8f7e2a9ad60246e95c",
+      "path": "libero/libero/bddl_files/libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet.bddl",
+      "language_instruction": "open the top drawer of the cabinet",
+      "source_sha256": "d4f8f86fec0d4fe418f8c063792d07d179a71f06fb799dc5132ca06896e16ac1"
+    }
+  ],
+  "preservation_checks": {
+    "all_15_numbered_equations_unchanged": true,
+    "algorithm_discussion_limitations_conclusion_unchanged": true,
+    "data_figure_files_and_numerical_tables_unchanged": true,
+    "hyperparameter_table_unchanged": true,
+    "duplicate_camera_figure_removed": true,
+    "official_instructions_verified_against_pinned_libero": true
+  },
+  "numerical_verification": true,
+  "before_pages": 18,
+  "after_pages": 17,
+  "pdf_sha256": "6f200e653861aaf9eab620ec68c8883f0b1e418688da83d28517054cac40a1c7",
+  "visual_review": {
+    "all_pages_rendered_and_contact_sheet_inspected": true,
+    "front_pages_inspected_at_readable_scale": true,
+    "body_pages_with_blank_gaps_over_70pt": [],
+    "results_start_page": 6,
+    "architecture_figure_number": 2
+  },
+  "slides_modified": false
+}
