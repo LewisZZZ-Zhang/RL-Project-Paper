@@ -70,3 +70,8 @@ Shortened the abstract while explicitly retaining all three main findings: non-m
 ## 2026-12-07 — Appendix starts on page 11
 
 Added a page break after the references and an explicit Appendix heading. Section A, Complete numerical results, now begins on page 11, followed by the remaining numerical tables, implementation details, supplementary analyses, and all eight configuration figures. The references end on page 10. The document remains 18 portrait pages. Inspected pages 10–12; section source files, table data, figure assets, and equations are unchanged. Compilation, references, and numerical verification pass.
+
+
+## 2026-12-07 — Discussion organized around clipping mechanisms and final outcomes
+
+Rewrote Results and discussion as three sections on non-monotonic performance, task-specific best observed clipping ranges, and seed reliability. Intermediate opening results at clips 0.5 and 0.05 now support an analysis of stronger initial reinforcement and more gradual policy improvement; removed the evaluation-time selection and ranking argument. Final comparisons retain each task's common training budget. Moved small-clip diagnostics, seed learning curves, and matched success/timeout images into the main discussion. All seven analysis figures are in the main text; the eight full configuration figures remain in Appendix C. Preserved both choice justifications, all equations and algorithm contents, every result, and all figure assets and axis ranges. Reviewed all pages and enlarged discussion pages 7–10. References are on page 11; Appendix starts on page 12. The report remains 18 portrait pages. Numerical claims were recomputed from saved results; compilation, provenance, numerical, and reference checks pass.

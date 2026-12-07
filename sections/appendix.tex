@@ -71,36 +71,7 @@ The \href{https://github.com/LewisZZZ-Zhang/rl_project/tree/submission-eight-cli
 \paragraph{Code and assistance.}
 The project uses LIBERO and MuJoCo/robosuite for simulation, PyTorch/torchvision for the networks, and SB3 for PPO. Our code implements observation processing, rewards, visual projections, experiment execution, evaluation, and analysis. Codex assisted coding, experiment operation, verification, figures, and writing.
 
-\section{Supplementary analysis and learning curves}\label{app:supplement}\label{app:curves}
-\paragraph{Interpreting clip fraction at $\epsilon=1$.}
-The clipping interval is $[0,2]$. Gaussian likelihood ratios are positive, so clip fraction counts only ratios above 2. Ratios far below 1 also contribute strongly to approximate KL. This explains the large KL and low clip fraction measured for opening at clip 1.0.
-
-\begingroup\setlength{\intextsep}{5pt}
-\begin{figure}[H]
-\centering\includegraphics[width=\linewidth]{figures/discussion/small_updates.pdf}
-\caption{Opening at small clipping ranges: success at four checkpoints and approximate KL during training. Lines show five-seed means; shading shows sample SD.}
-\label{fig:smallupdates}
-\end{figure}
-
-\begin{figure}[H]
-\centering\includegraphics[width=\linewidth]{figures/discussion/seed_learning.pdf}
-\caption{Opening success by training seed at clips 0.025 and 0.05. Each line connects the four saved-checkpoint evaluations.}
-\label{fig:seedlearning}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\begin{minipage}{.48\linewidth}\centering
-\includegraphics[width=\linewidth]{figures/open-a-end.png}\\\small Clip 0.1 (A): success; 34 actions
-\end{minipage}\hfill
-\begin{minipage}{.48\linewidth}\centering
-\includegraphics[width=\linewidth]{figures/open-c-end.png}\\\small Clip 0.3 (C): timeout; 400 actions
-\end{minipage}
-\caption{Final camera views from the matched opening episodes, showing the external and wrist observations for each policy.}
-\label{fig:failure}
-\end{figure}
-\endgroup
-
+\section{Complete learning and diagnostic curves}\label{app:supplement}\label{app:curves}
 Figures~\ref{fig:extremez}--\ref{fig:extremed} show one configuration each: closing left, opening right; rows are return, approximate KL, and clip fraction. Return curves cover training, all 50 evaluation starts, and 20 held-out starts; bands show sample SD across five seeds. Time axes match within tasks; return and clip-fraction scales match across tasks and configurations. Each configuration's KL scale covers both tasks' full mean $\pm$ SD bands.
 
 \begin{figure}[p]

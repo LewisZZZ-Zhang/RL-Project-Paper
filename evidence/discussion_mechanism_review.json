@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-07",
+  "base_commit": "ba9909ef102e692190ce8fdb31906af798c243e1",
+  "discussion_sections": [
+    "Performance is non-monotonic in clipping range",
+    "Different tasks favor different clipping ranges",
+    "Clipping affects reliability across training seeds"
+  ],
+  "discussion_figures_in_main_text": [
+    "fig:failure",
+    "fig:largeupdates",
+    "fig:seedlearning",
+    "fig:seeds",
+    "fig:smallupdates",
+    "fig:success",
+    "fig:tasklearning"
+  ],
+  "interpretation_focus": "Final performance at fixed within-task budgets; intermediate success and KL explain clipping-driven policy updates, rather than selecting configurations at different evaluation times.",
+  "main_claims_preserved": 3,
+  "numerical_claims_recomputed": true,
+  "data_tables_and_figure_files_unchanged": true,
+  "algorithm_and_both_justifications_unchanged": true,
+  "eight_complete_configuration_figures_retained": true,
+  "pdf_pages": 18,
+  "appendix_start_page": 12,
+  "visual_review": "Full contact sheet and enlarged discussion pages 7\u201310 inspected. Supporting figures precede Limitations. Figure sizes, fonts, and axis ranges are unchanged.",
+  "pdf_sha256": "72ccb36ffd8e352ba0911bc56503967914521710121e31e63dacdd8ddf1aa662"
+}

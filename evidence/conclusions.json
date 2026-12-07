@@ -14,7 +14,7 @@
     {
       "claim": "Performance does not improve monotonically with PPO clipping range.",
       "evidence": "figures/final_success.pdf; data/final_groups.csv",
-      "interpretation": "Narrow clipping limits favorable likelihood-ratio changes earlier; very wide clipping permits large policy shifts. Opening checkpoint success and KL support slow learning versus failure to acquire reliable behavior at the two extremes."
+      "interpretation": "Final success is non-monotonic within each task at its fixed budget. Success and KL curves connect weak narrow-clip improvement, stronger initial reinforcement at 0.5, sustained opening improvement at 0.05, and ineffective large updates at 1.0."
     },
     {
       "claim": "The best observed clipping range differs between the two task settings.",
@@ -29,13 +29,13 @@
         "success_percent": 99.6
       },
       "evidence": "tables/final_results.tex; figures/discussion/task_learning.pdf; evidence/discussion_evidence.json",
-      "interpretation": "Opening coordinates approach, handle engagement and pulling. Smaller updates can preserve this sequence; closing tolerates larger changes. Task learning curves show early and final rankings differ."
+      "interpretation": "Closing benefits from reinforcing a relatively direct push; opening requires preserving approach and contact while improving pulling. Final task-specific success and measured policy changes support this interpretation of the different preferred clipping ranges."
     },
     {
       "claim": "Clipping range affects reliability across training seeds, as well as average performance.",
       "evidence": "figures/seed_reliability.pdf; figures/discussion/seed_learning.pdf; data/final_per_seed.csv",
       "scope": "All opening seeds are near failure at Z/D, but closing retains successful seeds there. No smooth sequence of seed collapses is established.",
-      "interpretation": "On-policy collection feeds seed-dependent experience back into subsequent learning. G seed 2205 has zero success at every measured checkpoint; all F seeds finish at 98\u2013100%."
+      "interpretation": "On-policy collection feeds seed-dependent experience back into subsequent learning. G seed 2205 has zero success at every measured checkpoint; all F seeds finish at 98–100%."
     }
   ],
   "success_counts_out_of_50": {
@@ -172,10 +172,11 @@
   },
   "comparisons_by_question": {
     "non_monotonicity": "Full eight-value success profiles for both tasks",
-    "task_and_budget_dependence": "F/E task learning curves and final success",
     "reliability": "All 80 seed outcomes and G/F seed trajectories",
     "small_clip_learning": "Z/G/F success and KL curves",
     "large_clip_learning": "F/D success and KL curves",
-    "reward_vs_completion": "A/C matched opening episodes"
+    "reward_vs_completion": "A/C matched opening episodes",
+    "task_specific_final_performance": "F/E final success for each task at its fixed budget, interpreted alongside coordination demands",
+    "clipping_and_learning_dynamics": "F/E checkpoint curves and final KL explain stronger initial reinforcement versus more gradual policy improvement"
   }
 }
