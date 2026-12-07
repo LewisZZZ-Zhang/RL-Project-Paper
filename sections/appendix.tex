@@ -1,29 +1,32 @@
 \section{Complete numerical results}\label{app:split}
-\begin{table}[H]
-\centering\small
-\caption{Full-budget success percentages and undiscounted episode returns: mean $\pm$ sample SD across five training seeds, each evaluated on 50 starts.}
-\label{tab:final}\input{tables/final_results}
-\end{table}
+\begingroup
+\small\setlength{\LTcapwidth}{\linewidth}
+\def\reporttablecaption{Full-budget success percentages and undiscounted episode returns: mean $\pm$ sample SD across five training seeds, each evaluated on 50 starts.}
+\def\reporttablelabel{\label{tab:final}}
+\input{tables/final_results}
+\endgroup
 
-\begin{table}[H]
-\centering\small
-\caption{Successful evaluation trials out of 50 for each trained policy.}
+\begingroup
+\small\setlength{\LTcapwidth}{\linewidth}
+\def\reporttablecaption{Successful evaluation trials out of 50 for each trained policy.}
+\def\reporttablelabel{}
 \input{tables/seeds}
-\end{table}
+\endgroup
 
-\begin{table}[H]
-\centering\small
-\caption{Success percentages on the 30 training-pool and 20 held-out starts: mean $\pm$ sample SD across five training seeds.}
-\label{tab:initial-split}\input{tables/initial_state_split}
-\end{table}
+\begingroup
+\small\setlength{\LTcapwidth}{\linewidth}
+\def\reporttablecaption{Success percentages on the 30 training-pool and 20 held-out starts: mean $\pm$ sample SD across five training seeds.}
+\def\reporttablelabel{\label{tab:initial-split}}
+\input{tables/initial_state_split}
+\endgroup
 
-\begin{table}[H]
-\centering\small
-\caption{Mean episode length and timeout rate across all evaluation trials, averaged within each seed and then across seeds. Length counts policy actions, including 400-action timeouts; one action represents 0.05\,s of nominal control time.}
-\label{tab:durations}\input{tables/durations}
-\end{table}
+\begingroup
+\small\setlength{\LTcapwidth}{\linewidth}
+\def\reporttablecaption{Mean episode length and timeout rate across all evaluation trials, averaged within each seed and then across seeds. Length counts policy actions, including 400-action timeouts; one action represents 0.05\,s of nominal control time.}
+\def\reporttablelabel{\label{tab:durations}}
+\input{tables/durations}
+\endgroup
 
-\clearpage
 \section{Implementation details}\label{app:reproduce}
 The two LIBERO tasks are
 \begin{itemize}
@@ -32,12 +35,20 @@ The two LIBERO tasks are
 \end{itemize}
 Training used RTX 6000 Ada 48\,GB GPUs, Python 3.10, PyTorch 2.7.1+cu126, torchvision 0.22.1, SB3 2.4.1, NumPy 1.23.5, MuJoCo 2.3.7, and robosuite 1.4.0. The LIBERO version is commit \texttt{f78abd68ee283de9f9be3c8f7e2a9ad60246e95c}.
 
-\begin{table}[H]
-\centering\small
+\begingroup
+\small\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}p{.30\linewidth}p{\dimexpr.70\linewidth-2\tabcolsep\relax}@{}}
 \caption{Additional implementation settings.}
-\label{tab:implementation}
-\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\label{tab:implementation}\\
+\toprule
 Component & Setting\\\midrule
+\endfirsthead
+\multicolumn{2}{c}{\tablename\ \thetable\ (continued)}\\
+\toprule Component & Setting\\\midrule
+\endhead
+\midrule\multicolumn{2}{r}{\footnotesize Continued on next page}\\
+\endfoot
+\bottomrule\endlastfoot
 Adam & $\beta_1=0.9$, $\beta_2=0.999$, $\varepsilon=10^{-5}$; weight decay 0\\
 Robot normalization & $\varepsilon=10^{-8}$; normalized features clipped to $[-10,10]$\\
 Reward scale & Raw task reward\\
@@ -49,8 +60,8 @@ Trainable initialization & Orthogonal: gain $\sqrt{2}$ for projections/hidden la
 Gaussian exploration & Seven state-independent log standard deviations, initialized to 0\\
 Advantage normalization & Per-minibatch sample SD, denominator offset $10^{-8}$; raw GAE targets for the critic\\
 Diagnostic aggregation & Pre-update minibatch estimates; KL averaged over the final epoch, clip fraction over all epochs\\
-\bottomrule\end{tabularx}
-\end{table}
+\end{longtable}
+\endgroup
 
 The \href{https://github.com/LewisZZZ-Zhang/rl_project/tree/submission-eight-clips}{code repository} provides training configurations and reproduction instructions. The \href{https://github.com/LewisZZZ-Zhang/RL-Project-Paper}{report repository} provides result tables, curve data, figures, and build scripts. Experiment evidence is pinned to commit \texttt{e84d1a44279f38d11151849c128e2501aa28daee}.
 

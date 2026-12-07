@@ -1,5 +1,17 @@
-\begin{tabular}{@{}lcc@{}}\toprule
+\begin{longtable}{@{}lcc@{}}
+\caption{\reporttablecaption}\reporttablelabel\\
+\toprule
 Condition & Training pool (0--29) & Held out (30--49)\\\midrule
+\endfirsthead
+\multicolumn{3}{c}{\tablename\ \thetable\ (continued)}\\
+\toprule
+Condition & Training pool (0--29) & Held out (30--49)\\\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\footnotesize Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
 Close, 0.01 (Z) & $66.7 \pm 36.9$ & $66.0 \pm 40.2$ \\
 Close, 0.025 (G) & $76.0 \pm 26.2$ & $87.0 \pm 14.0$ \\
 Close, 0.05 (F) & $87.3 \pm 14.2$ & $92.0 \pm 11.5$ \\
@@ -16,4 +28,4 @@ Open, 0.2 (B) & $70.0 \pm 41.6$ & $72.0 \pm 42.8$ \\
 Open, 0.3 (C) & $71.3 \pm 40.4$ & $70.0 \pm 41.2$ \\
 Open, 0.5 (E) & $72.7 \pm 43.0$ & $70.0 \pm 44.7$ \\
 Open, 1 (D) & $0.7 \pm 1.5$ & $0.0 \pm 0.0$ \\
-\bottomrule\end{tabular}
+\end{longtable}

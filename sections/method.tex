@@ -4,7 +4,7 @@ PPO alternates between collecting a batch of experience, called a rollout, and u
 \subsection{Actor--critic policy}
 Figure~\ref{fig:architecture} specifies the model. A frozen ImageNet-pretrained ResNet-18~\cite{resnet} encodes both cameras. Trainable projection layers compress the image features, which are concatenated with the normalized robot state and passed to separate actor and critic multilayer perceptrons (MLPs). The actor predicts action means; the critic estimates discounted future reward. Both losses update the shared projection layers.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering\includegraphics[width=\linewidth]{figures/actor_critic_architecture.pdf}
 \caption{Visual actor--critic: network dimensions, parameter counts, and gradient paths.}
 \label{fig:architecture}

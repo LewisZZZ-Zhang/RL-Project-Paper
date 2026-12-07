@@ -18,8 +18,8 @@
   "matched_zg_frame_provenance_verified": true,
   "pdfs": {
     "main.pdf": {
-      "pages": 20,
-      "sha256": "b8506fcd3c36eb95dfaa253b74ba1d574e4a2d58b393c294fac34042dabed2a4"
+      "pages": 19,
+      "sha256": "c752060b7db4cc6786e0f30dbb2a5c66421615a0770c9fd6c9cd466901b03a54"
     }
   },
   "scope": "Integrity, arithmetic, source references, and readable PDF checks; visual review recorded separately; no statistical significance or actual presentation completion asserted."

@@ -1,5 +1,17 @@
-\begin{tabular}{@{}llcc@{}}\toprule
+\begin{longtable}{@{}llcc@{}}
+\caption{\reporttablecaption}\reporttablelabel\\
+\toprule
 Task & Clip (group) & Success (\%) & Episode return\\\midrule
+\endfirsthead
+\multicolumn{4}{c}{\tablename\ \thetable\ (continued)}\\
+\toprule
+Task & Clip (group) & Success (\%) & Episode return\\\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\footnotesize Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
 Close & 0.01 (Z) & $66.4 \pm 38.2$ & $0.822 \pm 0.240$ \\
 Close & 0.025 (G) & $80.4 \pm 21.2$ & $0.967 \pm 0.030$ \\
 Close & 0.05 (F) & $89.2 \pm 13.0$ & $0.982 \pm 0.021$ \\
@@ -16,4 +28,4 @@ Open & 0.2 (B) & $70.8 \pm 42.1$ & $0.490 \pm 0.593$ \\
 Open & 0.3 (C) & $70.8 \pm 40.4$ & $0.579 \pm 0.431$ \\
 Open & 0.5 (E) & $71.6 \pm 43.5$ & $0.523 \pm 0.561$ \\
 Open & 1 (D) & $0.4 \pm 0.9$ & $-0.260 \pm 0.031$ \\
-\bottomrule\end{tabular}
+\end{longtable}

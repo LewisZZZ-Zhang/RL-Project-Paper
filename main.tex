@@ -4,7 +4,17 @@
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,booktabs,graphicx,array,tabularx}
-\usepackage{enumitem,float}
+\usepackage{enumitem,float,longtable}
+% Permit nearby figure/table placement without stranding the following text.
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.65}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
 \newfloat{algorithm}{htbp}{loa}
 \floatname{algorithm}{Algorithm}
 \usepackage[font=small,labelfont=bf]{caption}
@@ -45,7 +55,6 @@ We study how the clipping range in Proximal Policy Optimization (PPO) affects ta
 \input{sections/limitations}
 \input{sections/conclusion}
 {\small\input{references}}
-\clearpage
 \appendix
 \input{sections/appendix}
 \end{document}

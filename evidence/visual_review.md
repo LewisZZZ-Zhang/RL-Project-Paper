@@ -38,3 +38,7 @@ Report20pages, slides12pages. Reviewed report contact sheets for pages1–18 and
 ## Uniform configuration figures (2026-12-03)
 
 Replaced mixed A/B-by-task composites with eight uniform configuration figures in clip order Z/G/F/A/B/C/E/D. Every PDF contains only its own configuration, closing left and opening right, with reward/KL/clip-fraction rows; checked PDF text for all eight files. Inspected the rendered portrait appendix page containing configuration A and its neighboring F figure. Captions and result references now follow the same layout. All80runs and underlying numerical evidence are unchanged. Recompiled19-page portrait paper and passed existing numeric/reference checks; slides use the unchanged final-success summary.
+
+## 2026-12-07 — Report pagination
+
+Rebuilt the report with flexible placement for body figures and tables, removed unnecessary page and paragraph barriers, and converted appendix tables to longtable with repeated continuation headers. The algorithm remains in the method section. All 19 portrait pages were rendered and visually reviewed, including all eight configuration figures. The previous 20-page PDF's large gaps on pages 8, 10, 13, 14, and 15 are resolved. Body text, equations, algorithm contents, all 64 numerical table rows, implementation settings, captions, and figure files are unchanged. The report verifier passes; the compiled PDF contains no unresolved references or LaTeX overflow warnings.

@@ -15,9 +15,18 @@ def write(name, text):
         'seeds.tex': ('lrrrrr', 'Condition & 2201 & 2202 & 2203 & 2204 & 2205'),
     }
     spec, header = headers[name]
-    body = r'\begin{tabular}{@{}' + spec + r'@{}}\toprule' + '\n'
-    body += header + r'\\\midrule' + '\n' + text + '\n'
-    body += r'\bottomrule\end{tabular}' + '\n'
+    columns = len(spec)
+    body = r'\begin{longtable}{@{}' + spec + r'@{}}' + '\n'
+    body += r'\caption{\reporttablecaption}\reporttablelabel\\' + '\n'
+    body += r'\toprule' + '\n' + header + r'\\\midrule' + '\n'
+    body += r'\endfirsthead' + '\n'
+    body += rf'\multicolumn{{{columns}}}{{c}}{{\tablename\ \thetable\ (continued)}}\\' + '\n'
+    body += r'\toprule' + '\n' + header + r'\\\midrule' + '\n'
+    body += r'\endhead' + '\n'
+    body += r'\midrule' + '\n'
+    body += rf'\multicolumn{{{columns}}}{{r}}{{\footnotesize Continued on next page}}\\' + '\n'
+    body += r'\endfoot' + '\n' + r'\bottomrule' + '\n' + r'\endlastfoot' + '\n'
+    body += text + '\n' + r'\end{longtable}' + '\n'
     (ROOT / 'tables' / name).write_text(body)
 
 
