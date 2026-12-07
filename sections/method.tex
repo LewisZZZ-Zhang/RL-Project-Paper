@@ -51,6 +51,9 @@ A smaller $\epsilon$ reaches these plateaus sooner. For positive advantages, dec
 
 For identical initial parameters and minibatches, $\rho_t=1$ and all positive clip values give the same first actor gradient. Later updates diverge as ratios approach the clipping thresholds. The learning rate scales each update; the epoch count controls how often the rollout is reused. Gradients from other samples and critic updates to shared projections can move ratios beyond the thresholds.
 
+Algorithm~\ref{alg:ppo} summarizes training.
+\input{sections/ppo_algorithm}
+
 \subsection{Optimization and diagnostics}\label{sec:diagnostics}
 We use Stable-Baselines3 (SB3) 2.4.1~\cite{sb3,sb3code} to jointly minimize
 \begin{equation}
@@ -59,9 +62,6 @@ We use Stable-Baselines3 (SB3) 2.4.1~\cite{sb3,sb3code} to jointly minimize
  \label{eq:ppo}
 \end{equation}
 The entropy coefficient is zero; Table~\ref{tab:settings} specifies the remaining optimization settings.
-
-Algorithm~\ref{alg:ppo} summarizes training.
-\input{sections/ppo_algorithm}
 
 We record approximate Kullback--Leibler (KL) divergence and clip fraction. For $\ell_t=\log\rho_t$,
 \begin{equation}
