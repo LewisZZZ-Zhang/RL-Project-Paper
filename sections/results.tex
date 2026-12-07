@@ -1,5 +1,5 @@
 \section{Results and discussion}
-Success is generally comparable on training-pool and held-out initial states (Table~\ref{tab:initial-split}). Opening at clip 0.05 achieves 99.3\% and 100\%, respectively; closing at 0.5 achieves 97.3\% and 98\%. Successful policies therefore generalize to unseen starts within these scenes. We use success over all 50 starts for the comparisons below.
+Success is generally comparable on training-pool and held-out initial states (Table~\ref{tab:initial-split}). Opening at clip 0.05 achieves 99.3\% and 100\%, respectively; closing at 0.5 achieves 97.3\% and 98\%. Successful policies therefore generalize to unseen starts within these scenes. The poorest opening configurations remain weak on both subsets, indicating difficulty learning the task across the evaluated starts. We use success over all 50 starts for the comparisons below.
 
 \subsection{Performance across clipping ranges}
 Success varies non-monotonically with clipping range (Fig.~\ref{fig:success}). Closing peaks at 0.5 with $(97.6\pm1.7)\%$ success, while opening peaks at 0.05 with $(99.6\pm0.9)\%$. At the smallest and largest clips, opening falls to 3.2\% and 0.4\%, and closing to 66.4\% and 75.2\%. Closing has a broader high-performing region, maintaining at least 94\% mean success from 0.1 through 0.5. Opening is more sensitive to the update setting.
@@ -10,24 +10,24 @@ Success varies non-monotonically with clipping range (Fig.~\ref{fig:success}). C
 \label{fig:success}
 \end{figure}
 
-\paragraph{Small clips slow improvement.}
-Opening at 0.01 remains unsuccessful through the first three checkpoints. Its final approximate KL is 0.0055, compared with 0.0287 at 0.05 (Appendix Fig.~\ref{fig:smallupdates}). Narrow clipping makes the objective saturate after small favorable probability changes, reinforcing useful sampled actions conservatively. The small distribution changes and late onset of success indicate insufficient learning progress within this budget.
+\paragraph{Very small clips slow improvement.}
+Opening at 0.01 remains unsuccessful through the first three checkpoints, whereas 0.05 reaches 64.0\% success by the third checkpoint. Final approximate KL is 0.0055 at 0.01, compared with 0.0287 at 0.05 (Appendix Fig.~\ref{fig:smallupdates}). Narrow clipping makes the objective saturate after small favorable probability changes, reinforcing useful sampled actions conservatively. The small distribution changes and late onset of success indicate insufficient learning progress within this budget.
 
-\paragraph{Large clips produce extensive changes with weak completion.}
-At clip 1.0, opening's final approximate KL reaches 2.976 while success remains near zero (Fig.~\ref{fig:largeupdates}). Repeated optimization can strongly favor actions rewarded in the current batch and also alter other actions controlled by the same network. The combination of large distribution changes and persistently low success supports interpreting these updates as too aggressive for opening. Intermediate clips provide a more productive balance between reinforcing useful actions and maintaining behavior learned in earlier rollouts.
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering\includegraphics[width=\linewidth]{figures/discussion/large_updates.pdf}
 \caption{Opening at clips 0.05 and 1.0: checkpoint success and approximate KL, with five-seed means and sample SD. The KL panel shows the range 0--10.}
 \label{fig:largeupdates}
 \end{figure}
 
+\paragraph{Wide clipping permits aggressive updates.}
+At clip 1.0, opening's final approximate KL reaches 2.976 while success remains near zero (Fig.~\ref{fig:largeupdates}). Repeated optimization can strongly reinforce actions with positive estimated advantages and also alter other actions controlled by the same network. Because these advantages come from a finite rollout and critic estimates, strong reinforcement can amplify errors in the estimated benefits of sampled actions. The combination of large distribution changes and persistently low success supports interpreting these updates as too aggressive for opening. Intermediate clips provide a more productive balance between reinforcing useful actions and maintaining behavior learned in earlier rollouts.
+
 Clip fraction also depends on the interval width: it is 8.5\% at clip 1.0 and 73.2\% at 0.05. Its interpretation therefore requires the accompanying KL and success results (Appendix~\ref{app:supplement}).
 
 \subsection{Task demands and training budget}
-The learning curves show different benefits from the two tasks' preferred clips (Fig.~\ref{fig:tasklearning}). Closing at 0.5 reaches 74.4\% success at the first checkpoint, compared with 29.2\% at 0.05, and retains the higher final score. Closing rewards a relatively direct push: reinforcing an effective motion can improve much of the task at once. This helps explain why larger updates work well in this setting.
+The learning curves show different benefits from the two tasks' preferred clips (Fig.~\ref{fig:tasklearning}). Closing at 0.5 reaches 74.4\% success at the first checkpoint, compared with 29.2\% at 0.05, and retains the higher final score. Closing rewards a relatively direct push: reinforcing an effective motion can improve much of the task at once. This helps explain why closing benefits from clip 0.5 in this sweep.
 
-Opening requires approach, contact, and continued pulling as the drawer moves. In the recorded behavior, the robot creates an initial opening and then repositions its hand inside to extend it. Improving later movements depends on retaining the actions that establish contact. The smaller preferred clip is consistent with more gradual updates that develop this coordinated sequence. Together, the task behavior and learning curves explain why the most effective update setting differs between the two tasks.
+Opening requires approach, contact, and continued pulling as the drawer moves. In the recorded behavior, the robot creates an initial opening and then repositions its hand inside to extend it. Improving later movements depends on retaining the actions that establish contact: a useful pull must occur after the hand reaches a suitable position. Final approximate KL for opening is 0.785 at clip 0.5, compared with 0.0287 at 0.05 (Appendix Figs.~\ref{fig:midclipe} and~\ref{fig:midclipf}). Thus the smaller clip also corresponds to smaller measured policy changes. Together with the observed behavior, this supports an interpretation in which gradual updates help develop later movements while preserving the earlier actions needed to reach them.
 
 \begin{figure}[!htbp]
 \centering\includegraphics[width=\linewidth]{figures/discussion/task_learning.pdf}
@@ -35,18 +35,20 @@ Opening requires approach, contact, and continued pulling as the drawer moves. I
 \label{fig:tasklearning}
 \end{figure}
 
-The preferred setting also depends on when it is evaluated. At 393,216 opening steps, clip 0.5 leads 0.05 by 54.4\% to 5.6\% success. By 589,824 steps, the ranking reverses: 0.05 reaches 64.0\%, versus 58.0\% at 0.5, and its lead grows through the final checkpoint. The wider clip learns faster initially, while the smaller clip benefits more from continued training. Selecting from early results would therefore favor a different configuration from selecting at the full budget.
+The preferred setting also depends on when it is evaluated. At about 0.39M opening steps, clips 0.5 and 0.05 achieve 54.4\% and 5.6\% success, respectively. By 0.59M steps, their ranking reverses: 0.05 reaches 64.0\%, versus 58.0\% at 0.5, and its lead grows through the final checkpoint. The wider clip learns faster initially, while the smaller clip benefits more from continued training. Selecting between these two configurations from early results would favor a different setting from selecting at the full budget. The full trajectories reveal both learning speed and the quality reached with continued interaction.
 
 \subsection{Reliability across training seeds}
 Opening at 0.025 produces 48, 50, 49, 47, and 0 successes out of 50 across its five seeds. The 77.6\% mean combines four strong policies and one failed run. At 0.05, all five seeds reach 98--100\% success (Fig.~\ref{fig:seeds}). The failed 0.025 run stays at zero throughout the four checkpoints (Appendix Fig.~\ref{fig:seedlearning}).
 
-\begin{figure}[!htbp]
+Several intermediate opening settings mix strong and weak runs; both extremes produce uniformly poor results. Closing retains successful seeds at the extremes, but its success SD rises to 38.2 and 34.4 percentage points, compared with 1.7 at its best setting. Initialization and sampled actions create different early experiences. Clipping shapes how strongly each batch changes action probabilities; the resulting policy then determines which states and actions appear in the next rollout. This feedback can amplify early differences between seeds. The heatmap therefore distinguishes settings that occasionally produce a strong policy from those that learn successfully across all five training runs.
+
+\begin{figure}[H]
 \centering\includegraphics[width=\linewidth]{figures/seed_reliability.pdf}
 \caption{Final successful trials out of 50 for all 80 trained policies. Each cell corresponds to one task, clipping range, and training seed.}
 \label{fig:seeds}
 \end{figure}
 
-Several intermediate opening settings mix strong and weak runs; both extremes produce uniformly poor results. Closing retains successful seeds at the extremes, but its success SD rises to 38.2 and 34.4 percentage points, compared with 1.7 at its best setting. Initialization and sampled actions create different early experiences; policy updates then change which experiences are collected next. Clipping affects this feedback, helping explain differences in training outcomes. Seed-level results thus reveal how consistently a configuration learns a useful policy.
-
 \subsection{Reward and task completion}
-A matched opening example illustrates the distinction between progress and completion (Appendix Fig.~\ref{fig:failure}). With the same training seed and evaluation start, clip 0.1 succeeds in 34 actions with return $+0.896$. Clip 0.3 earns $+0.557$ for partial opening but reaches the 400-action timeout. Dense reward credits useful movement, while official success checks whether the drawer crosses the completion threshold. Reporting both connects learning progress to task achievement. Higher completion rates also reduce the average action count by avoiding long timeouts; Table~\ref{tab:durations} reports these costs across all configurations.
+A matched opening example illustrates the distinction between progress and completion (Appendix Fig.~\ref{fig:failure}). With the same training seed and evaluation start, clip 0.1 succeeds in 34 actions with return $+0.896$. Clip 0.3 earns $+0.557$ for partial opening but reaches the 400-action timeout. Dense reward credits useful movement, while official success checks whether the drawer crosses the completion threshold. Together, these measures distinguish partial progress from a policy that reliably finishes the task.
+
+Completion also affects the interaction cost. Opening at 0.05 averages 52.1 actions per attempt, compared with 140.8 at 0.025 (Table~\ref{tab:durations}). These averages include 400-action timeouts, so avoiding failed attempts helps explain the lower cost. Reporting success alongside return and episode length connects what the policy learns with how effectively it completes the task.
