@@ -68,8 +68,37 @@ The \href{https://github.com/LewisZZZ-Zhang/rl_project/tree/submission-eight-cli
 \paragraph{Code and assistance.}
 The project uses LIBERO and MuJoCo/robosuite for simulation, PyTorch/torchvision for the networks, and SB3 for PPO. Our code implements observation processing, rewards, visual projections, experiment execution, evaluation, and analysis. Codex assisted coding, experiment operation, verification, figures, and writing.
 
-\section{Learning curves and policy diagnostics}\label{app:curves}
-Each figure contains one clipping configuration, with closing on the left and opening on the right. Rows show episode return, approximate KL, and clip fraction. Reward curves show training, evaluation on all 50 starts, and the held-out 20-start subset; shading shows sample SD across five seeds. Time axes share a range within each task. Return and clip fraction share vertical scales across configurations. Approximate-KL scales are shared between tasks within each figure and cover the full mean $\pm$ SD band.
+\section{Supplementary analysis and learning curves}\label{app:supplement}\label{app:curves}
+Figures~\ref{fig:smallupdates} and~\ref{fig:seedlearning} show the detailed learning trajectories for small clips and individual seeds. Figure~\ref{fig:failure} shows the matched success and timeout episodes discussed in the main text.
+
+\paragraph{Interpreting clip fraction at $\epsilon=1$.}
+The clipping interval is $[0,2]$. Gaussian likelihood ratios are positive, so clip fraction counts only ratios above 2. Large decreases in likelihood can remain inside this interval while contributing strongly to approximate KL. This explains how opening at clip 1.0 can have a low clip fraction (8.5\%) alongside a large final approximate KL (2.976).
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{figures/discussion/small_updates.pdf}
+\caption{Opening at small clipping ranges: success at four checkpoints and approximate KL during training. Lines show five-seed means; shading shows sample SD.}
+\label{fig:smallupdates}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{figures/discussion/seed_learning.pdf}
+\caption{Opening success by training seed at clips 0.025 and 0.05. Each line connects the four saved-checkpoint evaluations.}
+\label{fig:seedlearning}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}{.48\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/open-a-end.png}\\\small Clip 0.1 (A): success; 34 actions
+\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/open-c-end.png}\\\small Clip 0.3 (C): timeout; 400 actions
+\end{minipage}
+\caption{Final camera views from the matched opening episodes, showing the external and wrist observations for each policy.}
+\label{fig:failure}
+\end{figure}
+
+Figures~\ref{fig:extremez}--\ref{fig:extremed} each contain one clipping configuration, with closing on the left and opening on the right. Rows show episode return, approximate KL, and clip fraction. Reward curves show training, evaluation on all 50 starts, and the held-out 20-start subset; shading shows sample SD across five seeds. Time axes share a range within each task. Return and clip fraction share vertical scales across configurations. Approximate-KL scales are shared between tasks within each figure and cover the full mean $\pm$ SD band.
 
 \begin{figure}[p]
 \centering\includegraphics[width=\textwidth]{figures/config_z.pdf}

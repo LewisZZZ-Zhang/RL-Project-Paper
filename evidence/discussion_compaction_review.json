@@ -1,0 +1,40 @@
+{
+  "base_commit": "f07816d92aa1f700fbaf3e0a57675a0f9164ce55",
+  "request": "Shorten Results and discussion to around three pages, following the approved consolidation plan.",
+  "body_word_count_approx_before": 1505,
+  "body_word_count_approx_after": 781,
+  "main_discussion_figures": [
+    "fig:success",
+    "fig:largeupdates",
+    "fig:tasklearning",
+    "fig:seeds"
+  ],
+  "moved_to_appendix_unchanged": [
+    "fig:smallupdates",
+    "fig:seedlearning",
+    "fig:failure"
+  ],
+  "preserved_findings": [
+    "Non-monotonic success across clipping ranges",
+    "Different best observed clips across tasks",
+    "Seed-dependent training reliability"
+  ],
+  "preserved_discussion": [
+    "Initial-state generalization check",
+    "Small- and large-clip behavior and PPO diagnostics",
+    "Task coordination and budget-dependent ranking",
+    "Matched reward/completion failure example"
+  ],
+  "unchanged_artifacts": [
+    "All figure files and captions",
+    "All saved experimental data and tables",
+    "Method and equations",
+    "Abstract",
+    "Limitations",
+    "Conclusion"
+  ],
+  "pdf_pages": 18,
+  "discussion_location": "Page 7, final paragraph; pages 8-9; upper part of page 10.",
+  "validation": "Clean LaTeX build, report numeric/reference verifier, unchanged-artifact comparison, contact sheet and enlarged-page visual review.",
+  "pdf_sha256": "834ee8db16abf5612009bc9d220f029e963f29d83cf37e83f5d7b270221fb63b"
+}
