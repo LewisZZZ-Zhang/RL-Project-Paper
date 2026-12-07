@@ -41,20 +41,22 @@ The seven-dimensional action consists of three end-effector position increments,
 The drawer position at step $t$ is $q_t$; $q_0$ is its position before the robot begins the task. Position is measured in meters along the drawer's sliding axis, and pulling the drawer outward decreases $q_t$. Each task uses continuous progress feedback and its own official completion condition.
 
 \paragraph{Closing reward.}
-Closing progress increases from 0 at the initial position to 1 at the closing threshold, $q=0$. The reward is
+Each action earns reward for the additional distance it closes the drawer. Progress is 0 at the starting position, 0.5 halfway to closure, and 1 at the threshold, $q=0$:
 \begin{align}
  p_t^{\mathrm{close}}&=\clip\left(\frac{q_t-q_0}{0-q_0},0,1\right),\label{eq:progress-close}\\
  r_t^{\mathrm{close}}&=(p_{t+1}^{\mathrm{close}}-p_t^{\mathrm{close}})-10^{-4}.
  \label{eq:close-reward}
 \end{align}
-Positive progress rewards pushing the drawer toward closure. The per-action penalty favors faster completion. LIBERO declares success when $q>0$.
+For example, a push that raises progress from 40\% to 45\% earns $0.05-0.0001=0.0499$. Holding the drawer still earns $-0.0001$, and reversing progress incurs a larger penalty. The action cost favors faster completion. LIBERO declares success when $q>0$.
 
 \paragraph{Opening reward.}
-Opening progress increases from 0 at the initial position to 1 at the opening threshold, $q=-0.14$\,m. The reward is
+The opening reward encourages reaching the handle and pulling outward. Progress is 0 at the start and 1 at the opening threshold, $q=-0.14$\,m:
 \begin{align}
  p_t^{\mathrm{open}}&=\clip\left(\frac{q_t-q_0}{-0.14\,\mathrm m-q_0},0,1\right),\label{eq:progress-open}\\
  r_t^{\mathrm{open}}&=(p_{t+1}^{\mathrm{open}}-p_t^{\mathrm{open}})-10^{-4}
              +0.25(\gamma\widetilde\Phi_{t+1}-\Phi_t),\label{eq:open-reward}\\
  \Phi_t&=\frac{1}{1+d_t/(0.10\,\mathrm m)}.
 \end{align}
-Here $d_t$ is the distance between the gripper's grasp center and the handle's center. The progress increment rewards opening, and the per-action penalty favors faster completion. The function $\Phi_t$ increases as the gripper approaches the handle; its discounted change provides feedback before the drawer moves. This is potential-based reward shaping~\cite{shaping}, with $\gamma=0.99$. LIBERO declares success when $q<-0.14$\,m. We set $\widetilde\Phi_{t+1}=0$ on success; otherwise, including at a timeout, we compute it from the actual gripper--handle distance.
+Here $d_t$ is the distance from the gripper's grasp center to the handle's center. The proximity score $\Phi_t$ rises as this distance shrinks, reaching 1 at the handle. With $\gamma=0.99$, an approach action from 20\,cm to 15\,cm contributes about $+0.0157$ from this term, even while the drawer stays still. Once the drawer moves, increasing opening progress from 40\% to 45\% contributes 0.05 from the progress term. Each action costs 0.0001; waiting at a fixed handle distance also makes the approach term negative.
+
+The discounted change in proximity is potential-based reward shaping~\cite{shaping}, scaled by 0.25. LIBERO declares success when $q<-0.14$\,m. We set $\widetilde\Phi_{t+1}=0$ on success; otherwise, including at a timeout, we compute it from the actual gripper--handle distance.
