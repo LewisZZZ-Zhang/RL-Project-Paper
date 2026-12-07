@@ -63,8 +63,11 @@ The individual learning curves show how this variability develops (Fig.~\ref{fig
 \label{fig:seedlearning}
 \end{figure}
 
-\paragraph{What unsuccessful behavior looks like.}
-A matched opening example connects the success metric to behavior (Fig.~\ref{fig:failure}). With the same training seed and evaluation start, clip 0.1 succeeds in 34 actions with return $+0.896$, whereas clip 0.3 earns $+0.557$ for partial opening and reaches the 400-action timeout. Dense reward credits useful movement; official success identifies completion of the full task. Reporting both distinguishes partial progress from a policy that reliably finishes.
+\begin{samepage}
+\subsection{Reward and task completion}
+A matched opening example illustrates the distinction between progress and completion (Fig.~\ref{fig:failure}). With the same training seed and evaluation start, clip 0.1 succeeds in 34 actions with return $+0.896$. Clip 0.3 earns $+0.557$ for partial opening but reaches the 400-action timeout. Dense reward credits useful movement, while official success checks whether the drawer crosses the completion threshold. Together, these measures distinguish partial progress from a policy that reliably finishes the task.
+\par
+\end{samepage}
 
 \begin{figure}[!htbp]
 \centering
